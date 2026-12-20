@@ -765,9 +765,9 @@ var AP = (function () {
   <h3>เป้าหมายและงานหลังคาบ</h3>
   <label>แผนนี้ช่วยให้เข้าใกล้เป้าหมายทั้งหน่วยอย่างไร และเป้าหมายของฉันในแผนที่ 9</label><textarea id="rGoal"></textarea>
   <div class="note"><b>ขั้นกลางหน่วยของงานรวบยอด</b> ครูแจกแบบเลือกชิ้นงานกลุ่มละ 1 แผ่น · กลุ่มเลือกชิ้นงานและผู้รับประโยชน์ กรอกนอกคาบ แล้วส่งก่อนคาบแผนที่ 9 · ครูอนุมัติและตรวจความปลอดภัยก่อนเริ่มแผนที่ 9 · เปลี่ยนชิ้นงานได้ 1 ครั้งภายในแผนที่ 10 เมื่อครูอนุมัติ</div>
-  <div class="row" style="margin-top:6px"><b>งานหลังคาบที่เลือก 1 งาน:</b>
+  <div class="row" style="margin-top:6px"><b>งานหลังคาบที่เลือก (ทุกคนเลือกปริศนาแคมของ งานอื่นทำเพิ่มได้):</b>
     <label><input type="radio" name="rTask" value="AI Prompt"> AI Prompt</label>
-    <label><input type="radio" name="rTask" value="ภารกิจออกแบบริมโขง"> ภารกิจออกแบบริมโขง</label>
+    <label><input type="radio" name="rTask" value="ปริศนาแคมของ"> ปริศนาแคมของ</label>
     <label><input type="radio" name="rTask" value="บันทึก F11"> บันทึกความรู้ช่วยชุมชน (F11)</label></div>
 
   <h3>ตารางคำทำนายสะสมของฉัน แผนที่ 1–14</h3>
@@ -786,15 +786,15 @@ var AP = (function () {
 
 <!-- ===== M ===== -->
 <section class="panel card" id="panelM">
-  <h2>งานหลังคาบ</h2>
+  <h2>งานหลังคาบ (ทุกคนทำปริศนาแคมของ ส่งก่อนคาบแผนที่ 9)</h2>
   <h3>AI Prompt: ให้ AI อธิบายคอมมิวเตเตอร์ แล้วตรวจด้วยหลักฐานจากคาบนี้</h3>
   <div class="row"><button id="btnPrompt">สร้าง Prompt จากข้อมูลของฉัน</button><button id="btnCopyPrompt" class="d">คัดลอก</button></div>
   <textarea id="mPrompt" style="min-height:130px"></textarea>
   <label>สิ่งที่ AI ตอบถูก / ผิด และหลักฐานที่ใช้ตรวจ</label><textarea id="mPromptCheck"></textarea>
-  <h3>ภารกิจออกแบบริมโขง</h3>
+  <h3>ปริศนาแคมของ</h3>
   <div class="mq" style="font-size:1.06rem;margin:2px 0 8px"><b>เข็มรู้ใจแบต:</b> ออกแบบขดลวด แม่เหล็ก และสปริงอย่างไร เข็มจึงเบน 50°–60° บอกแบตเครื่องพ่นยาก่อนออกนา</div>
   <div class="note"><b>เรื่องจริงจากหนองคาย:</b> หนองคายมีพื้นที่ปลูกข้าวกว่า 5.5 แสนไร่ และยางพาราราว 3.4 แสนไร่ ตามข้อมูลของสำนักงานเกษตรจังหวัดหนองคาย<br><b>สถานการณ์:</b> เกษตรกรใช้เครื่องพ่นยาที่ใช้แบตเตอรี่ ถ้าแบตเตอรี่อ่อน มอเตอร์ปั๊มหมุนอ่อนและพ่นไม่ทั่ว จึงอยากได้เครื่องตรวจแบตเตอรี่แบบเข็มที่ใช้แกลแวนอมิเตอร์</div>
-  <div class="note">เครื่องตรวจต้องให้เข็มเบน 50°–60° เมื่อกระแส 100 mA เพราะในแบบจำลองนี้ขดลวดอยู่ระหว่างขั้วแม่เหล็กผิวโค้งได้ไม่เกินประมาณ 68° ถ้าหมุนเกินนั้น สนามที่ขดลวดไม่เป็นแบบรัศมีแล้ว · ไปที่ขั้น S กดปุ่ม "โหมดอิสระ (ภารกิจออกแบบริมโขง)" ตั้ง I = 100 mA ทิศ + แล้วปรับ N A B k ภายใต้เงื่อนไข: B ไม่เกิน 100 mT (แม่เหล็กถาวรขนาดเล็ก) · A ไม่เกิน 4 cm² (ขดลวดต้องใส่ในเครื่องได้) · k ไม่น้อยกว่า 0.00005 N·m/rad (สปริงอ่อนเกินไปเสียง่าย) · ผ่านเมื่อเข็มเบน 50°–60° · กดบันทึกทุกแบบที่ลอง อย่างน้อย 4 แบบ แล้วเขียนข้อสรุป</div>
+  <div class="note">เครื่องตรวจต้องให้เข็มเบน 50°–60° เมื่อกระแส 100 mA เพราะในแบบจำลองนี้ขดลวดอยู่ระหว่างขั้วแม่เหล็กผิวโค้งได้ไม่เกินประมาณ 68° ถ้าหมุนเกินนั้น สนามที่ขดลวดไม่เป็นแบบรัศมีแล้ว · ไปที่ขั้น S กดปุ่ม "โหมดอิสระ (ปริศนาแคมของ)" ตั้ง I = 100 mA ทิศ + แล้วปรับ N A B k ภายใต้เงื่อนไข: B ไม่เกิน 100 mT (แม่เหล็กถาวรขนาดเล็ก) · A ไม่เกิน 4 cm² (ขดลวดต้องใส่ในเครื่องได้) · k ไม่น้อยกว่า 0.00005 N·m/rad (สปริงอ่อนเกินไปเสียง่าย) · ผ่านเมื่อเข็มเบน 50°–60° · กดบันทึกทุกแบบที่ลอง อย่างน้อย 4 แบบ แล้วเขียนข้อสรุป</div>
   <div class="row"><button id="btnStem" class="g">บันทึกแบบที่ตั้งอยู่ในขั้น S</button><button id="btnStemClear" class="d">ล้างรายการ</button></div>
   <div class="scroll"><table><thead><tr><th>ครั้งที่</th><th>N</th><th>A (cm²)</th><th>B (mT)</th><th>k (N·m/rad)</th><th>I (mA)</th><th>φ (°)</th><th>ผล</th></tr></thead><tbody id="tbStem"></tbody></table></div>
   <label>ข้อสรุป: แบบที่ผ่านใช้ค่าใด ถ้าต้องการให้เข็มเบนมากขึ้นควรปรับตัวแปรใดไปทางใด และทำไมสเกลของแกลแวนอมิเตอร์จึงแบ่งเท่ากัน</label><textarea id="mStem"></textarea>
@@ -947,7 +947,7 @@ function syncControls() {
 }
 $('presetS1').onclick = () => { Object.assign(sim, { free: false, mode: 'galv', ImA: 25, dir: 1, BmT: 10, N: 80, Acm2: 1, k: 0.00005, playing: false, omega: 0 }); syncControls(); update(); msg('ตั้งค่า S1 แล้ว: B = 10 mT · N = 80 · A = 1 cm² · k = 0.00005 N·m/rad · ปรับ I = 25 50 75 100 mA แล้วกดบันทึก จากนั้นคง I = 50 mA เปลี่ยน k เป็น 0.00010'); };
 $('presetS2').onclick = () => { Object.assign(sim, { free: false, mode: 'motor', ImA: 500, dir: 1, BmT: 100, N: 20, Acm2: 4, theta: 90, comm: 'off', playing: false, omega: 0 }); syncControls(); update(); msg('ตั้งค่า S2 แล้ว: I = 500 mA · B = 100 mT · N = 20 · A = 4 cm² · ปิดคอมมิวเตเตอร์ · กดปุ่มมุมทีละค่าแล้วบันทึก ทำซ้ำเมื่อเปิดคอมมิวเตเตอร์ แล้วตั้ง θ = 30° ในโหมดปิด กดดีดให้หมุนเร็ว รอจนขดลวดหยุด'); };
-$('presetFree').onclick = () => { Object.assign(sim, { free: true, mode: 'galv', ImA: 100, dir: 1, BmT: 10, N: 80, Acm2: 1, k: 0.00005, playing: false, omega: 0 }); syncControls(); update(); msg('โหมดอิสระ (ภารกิจออกแบบริมโขง): ค่าในโหมดนี้ไม่บันทึกลงตาราง S1 S2 และ F3 · เป้า: I = 100 mA ทิศ + เข็มเบน 50°–60° (ขดลวดยังอยู่ระหว่างขั้วแม่เหล็กผิวโค้ง) โดย B ไม่เกิน 100 mT · A ไม่เกิน 4 cm² · k ไม่น้อยกว่า 0.00005 N·m/rad · ปรับ N A B k แล้วไปกดบันทึกในแท็บงานหลังคาบ'); };
+$('presetFree').onclick = () => { Object.assign(sim, { free: true, mode: 'galv', ImA: 100, dir: 1, BmT: 10, N: 80, Acm2: 1, k: 0.00005, playing: false, omega: 0 }); syncControls(); update(); msg('โหมดอิสระ (ปริศนาแคมของ): ค่าในโหมดนี้ไม่บันทึกลงตาราง S1 S2 และ F3 · เป้า: I = 100 mA ทิศ + เข็มเบน 50°–60° (ขดลวดยังอยู่ระหว่างขั้วแม่เหล็กผิวโค้ง) โดย B ไม่เกิน 100 mT · A ไม่เกิน 4 cm² · k ไม่น้อยกว่า 0.00005 N·m/rad · ปรับ N A B k แล้วไปกดบันทึกในแท็บงานหลังคาบ'); };
 function msg(t) { $('ctrlMsg').textContent = t; $('ctrlMsg').classList.toggle('hide', !t); }
 
 /* ---------- readouts ---------- */
@@ -1405,7 +1405,7 @@ function stemCheck() {
 }
 $('btnStem').onclick = () => {
   if (needSignin()) return;
-  if (!sim.free) { alert('ไปที่ขั้น S แล้วกดปุ่ม "โหมดอิสระ (ภารกิจออกแบบริมโขง)" ก่อน'); return; }
+  if (!sim.free) { alert('ไปที่ขั้น S แล้วกดปุ่ม "โหมดอิสระ (ปริศนาแคมของ)" ก่อน'); return; }
   const c = stemCheck(); D.after.stemLog.push({ N: sim.N, A: sim.Acm2, B: sim.BmT, k: sim.k, I: sim.ImA, mode: sim.mode, deg: c.deg, pass: c.pass, why: c.why }); save(); renderStem();
 };
 $('btnStemClear').onclick = () => { if (!confirm('ล้างรายการภารกิจออกแบบ?')) return; D.after.stemLog = []; save(); renderStem(); };
