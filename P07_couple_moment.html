@@ -1399,7 +1399,7 @@ $('btnStem').onclick = () => {
   if (sim.mode !== 'free') { alert('ไปที่ขั้น S แล้วเลือกโหมดอิสระก่อน'); return; }
   const r = stemCheck(sim.N, sim.I, sim.l1, sim.l2, sim.B); D.after.stemLog.push({ N: sim.N, l1: sim.l1, l2: sim.l2, I: sim.I, B: sim.B, L: r.L, M: r.M, pass: r.pass, why: r.why }); save(); renderStem();
 };
-$('btnStemClear').onclick = () => { if (!confirm('ล้างรายการภารกิจออกแบบ?')) return; D.after.stemLog = []; save(); renderStem(); };
+$('btnStemClear').onclick = () => { if (!confirm('ล้างรายการปริศนาแคมของ?')) return; D.after.stemLog = []; save(); renderStem(); };
 function renderStem() {
   const L = D.after.stemLog;
   $('tbStem').innerHTML = L.map((r, i) => `<tr${r.pass ? ' style="background:#ecfdf5"' : ''}><td>${i + 1}</td><td>${r.N}</td><td>${r.l1.toFixed(1)}</td><td>${r.l2.toFixed(1)}</td><td>${r.I.toFixed(1)}</td><td>${r.B.toFixed(3)}</td><td>${r.L.toFixed(2)}</td><td>${(r.M * 1e3).toFixed(2)}</td><td class="l">${r.pass ? '✓ ' : '✗ '}${esc(r.why)}</td></tr>`).join('') || '<tr><td colspan="9">ยังไม่มีข้อมูล</td></tr>';
@@ -1450,7 +1450,7 @@ function renderSummary() {
   <tr><td class="l">E ผลขดลวดแขวน</td><td class="l">บันทึกผล ${EKEYS.filter(k => D.exp[k].res).length}/4 แถว · ผลซ้ำ ${EKEYS.filter(k => D.exp[k].rep).length}/4${D.exp.other ? ' · ใช้ผลกลุ่ม ' + (D.exp.otherGroup || 'อื่น') : ''} · ตรวจตนเอง ${D.exp.chk.filter(Boolean).length}/4 · คำอธิบาย ${yes(D.eExpl)}</td></tr>
   <tr><td class="l">A Quiz</td><td class="l">${D.quiz.submittedAt ? (D.quiz.correct * 0.5).toFixed(1) + ' / 5' : 'ยังไม่ส่ง'}</td></tr>
   <tr><td class="l">R ทำนายซ้ำ · ประเมินตนเอง</td><td class="l">${D.refl.lockedAt ? D.refl.t1 + '-' + D.refl.t2 : '–'} · ${D.refl.self.filter(Boolean).length}/5 ข้อ · งานหลังคาบ ${D.refl.task || '–'}</td></tr>
-  <tr><td class="l">งานหลังคาบ</td><td class="l">AI Prompt ${yes(D.after.promptCheck)} · ภารกิจออกแบบ ${D.after.stemLog.length} แบบ ${D.after.stemLog.some(r => r.pass) ? '(มีแบบที่ผ่าน)' : ''} · F11 ${yes(D.after.f11)}</td></tr>
+  <tr><td class="l">งานหลังคาบ</td><td class="l">AI Prompt ${yes(D.after.promptCheck)} · ปริศนาแคมของ ${D.after.stemLog.length} แบบ ${D.after.stemLog.some(r => r.pass) ? '(มีแบบที่ผ่าน)' : ''} · F11 ${yes(D.after.f11)}</td></tr>
   </tbody></table>`;
 }
 

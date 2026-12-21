@@ -1395,7 +1395,7 @@ $('btnStem').onclick = () => {
   if (sim.arr !== 'free') { alert('ไปที่ขั้น S แล้วเลือกโหมดอิสระก่อน'); return; }
   const B = rel(fieldAt(poles(), 0, 0)); D.after.stemLog.push({ d: sim.d, a1: sim.a1, a2: sim.a2, k: sim.k, B }); save(); renderStem();
 };
-$('btnStemClear').onclick = () => { if (!confirm('ล้างรายการภารกิจออกแบบ?')) return; D.after.stemLog = []; save(); renderStem(); };
+$('btnStemClear').onclick = () => { if (!confirm('ล้างรายการปริศนาแคมของ?')) return; D.after.stemLog = []; save(); renderStem(); };
 function renderStem() {
   const L = D.after.stemLog, best = L.length ? Math.max(...L.map(r => r.B)) : NaN;
   $('tbStem').innerHTML = L.map((r, i) => `<tr${r.B === best ? ' style="background:#ecfdf5"' : ''}><td>${i + 1}</td><td>${r.d}</td><td>${r.a1}°</td><td>${r.a2}°</td><td>×${r.k}</td><td>${f1(r.B)}</td></tr>`).join('') || '<tr><td colspan="6">ยังไม่มีข้อมูล</td></tr>';

@@ -807,7 +807,7 @@ var AP = (function () {
 <!-- ===== M ===== -->
 <section class="panel card" id="panelM">
   <h2>งานหลังคาบ (ทุกคนทำปริศนาแคมของ ส่งก่อนวันสอบหลังเรียน)</h2>
-  <div class="note">วิธีส่ง: ทำงานที่เลือกในแท็บนี้ → ไปที่แท็บ "ส่งไฟล์ (CSV)" กดดาวน์โหลดอีกครั้ง → ส่งในงาน <b>"งานหลังคาบ แผนที่ 14"</b> ของ Google Classroom · ถ้าทำที่บ้านด้วยเครื่องอื่น ให้ลงชื่อด้วยห้อง เลขที่ และกลุ่มเดิม</div>
+  <div class="note">วิธีส่ง: ทำงานที่เลือกในแท็บนี้ → ไปที่แท็บ "ส่งไฟล์ (CSV)" กดดาวน์โหลดอีกครั้ง → ส่งในงาน <b>"งานหลังคาบ แผนที่ 14"</b> ของ Google Classroom · ถ้าทำที่บ้านด้วยเครื่องอื่น ให้ลงชื่อด้วยห้อง เลขที่ และกลุ่มเดิม · ปริศนาแคมของได้คะแนนการนำไปใช้ 5 คะแนน ส่วนงานอื่นไม่นับคะแนน</div>
   <h3>AI Prompt: ให้ AI อธิบายการทำงานของหม้อแปลง แล้วตรวจด้วยหลักฐานจากคาบนี้</h3>
   <div class="row"><button id="btnPrompt">สร้าง Prompt จากข้อมูลของฉัน</button><button id="btnCopyPrompt" class="d">คัดลอก</button></div>
   <textarea id="mPrompt" style="min-height:130px"></textarea>
@@ -1485,7 +1485,7 @@ $('btnStem').onclick = () => {
   if (sim.mode !== 'free') { alert('ไปที่ขั้น S แล้วเลือกโหมดอิสระก่อน'); return; }
   const r = stemCheck(sim.free.Np, sim.free.Ns, sim.free.src); D.after.stemLog.push({ Np: r.Np, Ns: r.Ns, src: r.src, Vs: r.Vs, vpt: r.vpt, total: r.total, pass: r.pass, why: r.why }); save(); renderStem();
 };
-$('btnStemClear').onclick = () => { if (!confirm('ล้างรายการภารกิจออกแบบ?')) return; D.after.stemLog = []; save(); renderStem(); };
+$('btnStemClear').onclick = () => { if (!confirm('ล้างรายการปริศนาแคมของ?')) return; D.after.stemLog = []; save(); renderStem(); };
 function renderStem() {
   const L = D.after.stemLog;
   $('tbStem').innerHTML = L.map((r, i) => `<tr${r.pass ? ' style="background:#ecfdf5"' : ''}><td>${i + 1}</td><td>${r.src === 'ac' ? 'AC 230 V' : 'ไฟตรง 230 V'}</td><td>${r.Np}</td><td>${r.Ns}</td><td>${r.Vs.toFixed(2)}</td><td>${r.vpt.toFixed(3)}</td><td>${r.total}</td><td class="l">${r.pass ? '✓ ' : '✗ '}${esc(r.why)}</td></tr>`).join('') || '<tr><td colspan="8">ยังไม่มีข้อมูล</td></tr>';
@@ -1538,7 +1538,7 @@ function renderSummary() {
   <tr><td class="l">E ชุดหม้อแปลงขดลวดถอดได้</td><td class="l">บันทึกผล ${EKEYS.filter(k => D.exp[k].res).length}/5 แถว · ผลซ้ำ ${EKEYS.filter(k => D.exp[k].rep).length}/5 · ตรวจตนเอง ${D.exp.chk.filter(Boolean).length}/4 · คำอธิบาย ${yes(D.eExpl)}</td></tr>
   <tr><td class="l">A Quiz</td><td class="l">${D.quiz.submittedAt ? (D.quiz.correct * 0.5).toFixed(1) + ' / 5' : 'ยังไม่ส่ง'}</td></tr>
   <tr><td class="l">R ทำนายซ้ำ · ประเมินตนเอง</td><td class="l">${D.refl.lockedAt ? D.refl.t1 + '-' + D.refl.t2 : '–'} · ${D.refl.self.filter(Boolean).length}/5 ข้อ · งานหลังคาบ ${D.refl.task || '–'}</td></tr>
-  <tr><td class="l">งานหลังคาบ</td><td class="l">AI Prompt ${yes(D.after.promptCheck)} · ภารกิจออกแบบ ${D.after.stemLog.length} แบบ ${D.after.stemLog.some(r => r.pass) ? '(มีแบบที่ผ่าน)' : ''} · F11 ${yes(D.after.f11)}</td></tr>
+  <tr><td class="l">งานหลังคาบ</td><td class="l">AI Prompt ${yes(D.after.promptCheck)} · ปริศนาแคมของ ${D.after.stemLog.length} แบบ ${D.after.stemLog.some(r => r.pass) ? '(มีแบบที่ผ่าน)' : ''} · F11 ${yes(D.after.f11)}</td></tr>
   </tbody></table>`;
 }
 
