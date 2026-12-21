@@ -635,7 +635,7 @@ var AP = (function () {
     <b>ภารกิจ:</b>
     <button class="chip" data-mode="s1">S1 เปลี่ยนมุม θ</button>
     <button class="chip" data-mode="s2">S2 เปลี่ยน N I A B</button>
-    <button class="chip" data-mode="free">โหมดอิสระ (ปริศนาแคมของ)</button>
+    <button class="chip kk" data-mode="free" aria-label="ไขปริศนาแคมของ (งานหลังคาบ)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5a3 3 0 1 1 4 0h5v4a3 3 0 1 1 0 4v5H3z"/></svg>ไขปริศนาแคมของ<span class="kk-t">งานหลังคาบ</span></button>
   </div>
   <div class="note" id="missionNote" style="margin-top:0"></div>
   <div class="simwrap">
@@ -821,7 +821,7 @@ var AP = (function () {
   <h3>ปริศนาแคมของ</h3>
   <div class="mq" style="font-size:1.06rem;margin:2px 0 8px"><b>ลวดน้อย หมุนแรง:</b> มีลวด 4.0 m ต้องพันขดลวดแบบไหน มอเตอร์จำลองของสถานีสูบน้ำจึงหมุนได้แรงถึงเป้า</div>
   <div class="note"><b>เรื่องจริงจากหนองคาย:</b> หนองคายมีสถานีสูบน้ำด้วยไฟฟ้า 112 แห่ง ส่งน้ำให้พื้นที่เกษตรรวม 239,160 ไร่ เครื่องสูบน้ำหมุนด้วยมอเตอร์ไฟฟ้า<br><b>สถานการณ์:</b> นักเรียนทำมอเตอร์จำลองไปอธิบายให้กลุ่มผู้ใช้น้ำฟังว่ามอเตอร์หมุนได้อย่างไร แต่มีลวดอาบน้ำยาเหลือเพียง 4.0 m และต้องใช้แม่เหล็กชุดเดิม</div>
-  <div class="si">ไปที่ขั้น S กด "โหมดอิสระ (ปริศนาแคมของ)" แล้วปรับ N l₁ l₂ และ I ภายใต้เงื่อนไข (ค่าสมมติ): ลวดอาบน้ำยายาว 4.0 m (ความยาวที่ใช้ = 2N(l₁ + l₂) ไม่เกิน 4.0 m) · ด้านของขดลวดยาวไม่เกิน 6.0 cm เพื่อให้อยู่ระหว่างแม่เหล็กได้ · กระแสไม่เกิน 1.0 A · ใช้แม่เหล็กเดิม B = 0.050 T · ต้องการโมเมนต์สูงสุด (θ = 0°) อย่างน้อย 2.5 × 10⁻³ N·m · กดปุ่มด้านล่างทุกครั้งที่ลอง อย่างน้อย 4 แบบ ระบบตรวจเงื่อนไขให้</div>
+  <div class="si">ไปที่ขั้น S กด "ไขปริศนาแคมของ" แล้วปรับ N l₁ l₂ และ I ภายใต้เงื่อนไข (ค่าสมมติ): ลวดอาบน้ำยายาว 4.0 m (ความยาวที่ใช้ = 2N(l₁ + l₂) ไม่เกิน 4.0 m) · ด้านของขดลวดยาวไม่เกิน 6.0 cm เพื่อให้อยู่ระหว่างแม่เหล็กได้ · กระแสไม่เกิน 1.0 A · ใช้แม่เหล็กเดิม B = 0.050 T · ต้องการโมเมนต์สูงสุด (θ = 0°) อย่างน้อย 2.5 × 10⁻³ N·m · กดปุ่มด้านล่างทุกครั้งที่ลอง อย่างน้อย 4 แบบ ระบบตรวจเงื่อนไขให้</div>
   <div class="row"><button id="btnStem" class="g">บันทึกแบบปัจจุบัน</button><button id="btnStemClear" class="chip">ล้างรายการ</button></div>
   <div class="scroll"><table><thead><tr><th>ครั้ง</th><th>N</th><th>l₁ (cm)</th><th>l₂ (cm)</th><th>I (A)</th><th>B (T)</th><th>ลวดที่ใช้ (m)</th><th>M สูงสุด (× 10⁻³ N·m)</th><th>ผล</th></tr></thead><tbody id="tbStem"></tbody></table></div>
   <label>ข้อสรุปของฉัน: เมื่อลวดมีจำกัด ควรพันขดลวดรูปใด ขนาดเท่าใด และกี่รอบ จึงได้โมเมนต์มาก เพราะอะไร</label><textarea id="mStem"></textarea>
@@ -1106,7 +1106,7 @@ function syncCtrls() {
 const NOTES = {
   s1: 'ภารกิจ S1: ขดลวดเดิม (N 20 รอบ · I 1.0 A · l₁ 4.0 cm · l₂ 5.0 cm · B 0.050 T) เปลี่ยนมุม θ · กดปุ่มกรณี 1–7 เพื่อตั้งค่าและบันทึก · ลูกศรแดงคือแรงต่อด้าน PQ และ RS เส้นประสีม่วงคือแขนของโมเมนต์ (ระยะตั้งฉากจากแกนหมุนถึงแนวแรง) · กรณีที่ 1 และ 7 ใช้เทียบกับคำทำนาย · หลังบันทึกครบ ให้กดกรณีที่ 1 แล้วกด "ปล่อยให้ขดลวดหมุน" ดูว่าขดลวดหยุดที่ใด แล้วลองเปลี่ยนทิศกระแสในด้าน PQ',
   s2: 'ภารกิจ S2: ระนาบขดลวดขนานกับ B (θ = 0°) เปลี่ยนทีละปริมาณจากกรณีที่ 1 · กดปุ่มกรณี 1–6 เพื่อตั้งค่าและบันทึก · กรณี 2–5 ดูผลของ N I A และ B · กรณีที่ 6 พื้นที่เท่ากรณีที่ 1 แต่รูปยาวแคบ ให้ดูแรงและแขนของโมเมนต์',
-  free: 'โหมดอิสระ (ปริศนาแคมของ): ปรับ N I l₁ l₂ B และ θ ได้อิสระ · ค่าในโหมดนี้ไม่บันทึกลงตาราง S1 S2 และ F3 · ภาพแสดงความยาวลวดที่ใช้และผลตรวจเงื่อนไขภารกิจ ทุกครั้งที่ปรับ บันทึกแบบที่ลองได้ในแท็บ "งานหลังคาบ"'
+  free: 'ไขปริศนาแคมของ: ปรับ N I l₁ l₂ B และ θ ได้อิสระ · ค่าในโหมดนี้ไม่บันทึกลงตาราง S1 S2 และ F3 · ภาพแสดงความยาวลวดที่ใช้และผลตรวจเงื่อนไขภารกิจ ทุกครั้งที่ปรับ บันทึกแบบที่ลองได้ในแท็บ "งานหลังคาบ"'
 };
 function setMode(m) {
   stopAnim(); sim.mode = m; qsa('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
@@ -1396,7 +1396,7 @@ $('btnPrompt').onclick = () => {
 $('btnCopyPrompt').onclick = async () => { try { await navigator.clipboard.writeText($('mPrompt').value); alert('คัดลอกแล้ว'); } catch (e) { $('mPrompt').select(); alert('กด Ctrl+C เพื่อคัดลอก'); } };
 $('btnStem').onclick = () => {
   if (needSignin()) return;
-  if (sim.mode !== 'free') { alert('ไปที่ขั้น S แล้วเลือกโหมดอิสระก่อน'); return; }
+  if (sim.mode !== 'free') { alert('ไปที่ขั้น S แล้วกดปุ่ม "ไขปริศนาแคมของ" ก่อน'); return; }
   const r = stemCheck(sim.N, sim.I, sim.l1, sim.l2, sim.B); D.after.stemLog.push({ N: sim.N, l1: sim.l1, l2: sim.l2, I: sim.I, B: sim.B, L: r.L, M: r.M, pass: r.pass, why: r.why }); save(); renderStem();
 };
 $('btnStemClear').onclick = () => { if (!confirm('ล้างรายการปริศนาแคมของ?')) return; D.after.stemLog = []; save(); renderStem(); };
@@ -1604,6 +1604,16 @@ function drawE() {
 }
 (function () { function go() { try { drawE(); } catch (e) { console.error(e); } } go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); document.querySelectorAll('.tab[data-tab=E]').forEach(function (t) { t.addEventListener('click', function () { setTimeout(go, 0); }); }); })();
 /*PSEAR-VIS-ESCRIPT-END*/</script>
+<!--PSEAR-KK--><style>
+/* ปุ่มไขปริศนาแคมของ */
+.chip.kk{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(120deg,#0a6480 0%,#0c766f 58%,#9a5b10 100%)!important;color:#fff!important;border:0!important;border-radius:999px;padding:6px 7px 6px 12px;font-weight:700;letter-spacing:.2px;line-height:1.3;box-shadow:0 3px 10px rgba(10,100,128,.35),inset 0 1px 0 rgba(255,255,255,.28);text-shadow:0 1px 1px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s,filter .15s}
+.chip.kk svg{width:21px;height:21px;flex:none;fill:#ffd772;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.chip.kk .kk-t{font-size:.74rem;font-weight:600;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:1px 8px;text-shadow:none}
+.chip.kk:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(10,100,128,.42);filter:brightness(1.07)}
+.chip.kk.on{background:linear-gradient(120deg,#074a5f 0%,#095a55 58%,#7a470b 100%)!important;box-shadow:0 0 0 3px #ffd772,0 4px 12px rgba(10,100,128,.4)}
+.chip.kk:focus-visible{outline:3px solid #ffd772;outline-offset:2px}
+@media print{.chip.kk{background:#fff!important;color:#000!important;border:1.5px solid #000!important;box-shadow:none;text-shadow:none}.chip.kk svg{fill:#000}.chip.kk .kk-t{border-color:#000}}
+</style><!--/PSEAR-KK-->
 </body>
 
 </html>

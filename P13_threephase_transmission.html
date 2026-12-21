@@ -636,7 +636,7 @@ var AP = (function () {
     <b>ภารกิจ:</b>
     <button class="chip" data-mode="s1">S1 เครื่องกำเนิดไฟฟ้า 3 เฟส</button>
     <button class="chip" data-mode="s2">S2 การส่งไฟฟ้าไปโรงสีข้าว</button>
-    <button class="chip" data-mode="free">โหมดอิสระ (ปริศนาแคมของ)</button>
+    <button class="chip kk" data-mode="free" aria-label="ไขปริศนาแคมของ (งานหลังคาบ)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5a3 3 0 1 1 4 0h5v4a3 3 0 1 1 0 4v5H3z"/></svg>ไขปริศนาแคมของ<span class="kk-t">งานหลังคาบ</span></button>
   </div>
   <div class="note" id="missionNote" style="margin-top:0"></div>
   <div class="simwrap">
@@ -816,7 +816,7 @@ var AP = (function () {
   <h3>ปริศนาแคมของ</h3>
   <div class="mq" style="font-size:1.06rem;margin:2px 0 8px"><b>สายส่งไม่สูญเปล่า:</b> ส่งด้วยแรงดันเท่าไรและใช้สายแบบไหน ไฟฟ้า 20 kW จึงถึงโรงสีข้าวชุมชนโดยสูญเสียไม่เกินร้อยละ 2</div>
   <div class="note"><b>เรื่องจริงจากหนองคาย:</b> ข้าวเป็นพืชที่มีพื้นที่ปลูกมากที่สุดของหนองคาย ข้าวเปลือกที่เก็บเกี่ยวต้องผ่านโรงสีก่อนเป็นข้าวสาร<br><b>สถานการณ์:</b> โรงสีข้าวชุมชนอยู่ห่างจุดรับไฟ 5 km ต้องการกำลังไฟฟ้า 20 kW คณะกรรมการโรงสีต้องเลือกแรงดันที่ใช้ส่งและขนาดสายให้สูญเสียในสายน้อย โดยค่าสายไม่แพงเกินไป</div>
-  <div class="si">ไปที่ขั้น S กด "โหมดอิสระ (ปริศนาแคมของ)" แล้วเลือกแรงดันที่ใช้ส่งและขนาดสาย ภายใต้เงื่อนไข (ค่าสมมติ): ส่งกำลัง 20 kW · แรงดันส่ง 400–22 000 V (ปรับทีละ 100 V) · สายเล็ก ความต้านทานรวม 2.0 Ω หรือสายใหญ่ 0.50 Ω (ราคาสายใหญ่แพงกว่า) · กำลังที่สูญเสียในสายไม่เกินร้อยละ 2 ของกำลังที่ส่ง (400 W) · กด "บันทึกแบบปัจจุบัน" ทุกครั้งที่ลอง อย่างน้อย 3 แบบ</div>
+  <div class="si">ไปที่ขั้น S กด "ไขปริศนาแคมของ" แล้วเลือกแรงดันที่ใช้ส่งและขนาดสาย ภายใต้เงื่อนไข (ค่าสมมติ): ส่งกำลัง 20 kW · แรงดันส่ง 400–22 000 V (ปรับทีละ 100 V) · สายเล็ก ความต้านทานรวม 2.0 Ω หรือสายใหญ่ 0.50 Ω (ราคาสายใหญ่แพงกว่า) · กำลังที่สูญเสียในสายไม่เกินร้อยละ 2 ของกำลังที่ส่ง (400 W) · กด "บันทึกแบบปัจจุบัน" ทุกครั้งที่ลอง อย่างน้อย 3 แบบ</div>
   <div class="row"><button id="btnStem" class="g">บันทึกแบบปัจจุบัน</button><button id="btnStemClear" class="chip">ล้างรายการ</button></div>
   <div class="scroll"><table><thead><tr><th>ครั้ง</th><th>แรงดันส่ง (V)</th><th>สาย</th><th>R รวม (Ω)</th><th>I (A)</th><th>ΔV (V)</th><th>สูญเสีย (W)</th><th>ร้อยละที่สูญเสีย</th><th>ผล</th></tr></thead><tbody id="tbStem"></tbody></table></div>
   <label>ข้อสรุปของฉัน: แรงดันส่งต่ำสุดที่ผ่านของสายแต่ละขนาดอยู่ช่วงใด ทำไมแรงดันสูงขึ้นจึงสูญเสียน้อยลง ฉันเลือกแบบใดเพราะอะไร (คิดถึงราคาสายและความปลอดภัย) และถ้าส่งด้วยแรงดันสูงต้องทำอะไรก่อนจ่ายไฟให้โรงสี</label><textarea id="mStem"></textarea>
@@ -1078,7 +1078,7 @@ function freeK() { return { id: 0, P: LINE.P, V: sim.free.V, R: LINE.wires[sim.f
 const NOTES = {
   s1: 'ภารกิจ S1 เครื่องกำเนิดไฟฟ้า 3 เฟส: กดปุ่มกรณี 1–5 ทีละปุ่ม แม่เหล็กหมุน 1 รอบ (ภาพช้าลง) สื่อวาดกราฟอีเอ็มเอฟของขดลวดแต่ละชุดและกราฟกำลังรวมขณะหนึ่ง แล้วบันทึกลงตาราง S1 · ดูว่ายอดของแต่ละเฟสห่างกันเท่าใด และกำลังรวมขึ้นลงหรือคงตัว',
   s2: 'ภารกิจ S2 การส่งไฟฟ้าไปโรงสีข้าว: กดปุ่มกรณี 1–6 สื่อคำนวณกระแสในสาย แรงดันตกคร่อมสาย และกำลังที่สูญเสียเป็นความร้อน แล้วบันทึกลงตาราง S2 · เทียบกรณี 1 2 3 และ 6 ที่ส่งกำลังเท่ากันด้วยแรงดันต่างกัน',
-  free: 'โหมดอิสระ (ปริศนาแคมของ): เลือกแรงดันส่งและขนาดสาย แล้วกด "ดูผล" · ค่าในโหมดนี้ไม่บันทึกลงตาราง S1 S2 และ F3'
+  free: 'ไขปริศนาแคมของ: เลือกแรงดันส่งและขนาดสาย แล้วกด "ดูผล" · ค่าในโหมดนี้ไม่บันทึกลงตาราง S1 S2 และ F3'
 };
 const CTRL = {
   s1: 'ภาพแผนผัง แม่เหล็กหมุนอยู่กลาง ขดลวดอยู่กับที่ (คำถามตรวจสอบ 15.5 ข้อ 2) · อีเอ็มเอฟสูงสุดเฟสละ 230√2 V (ค่ายังผล 230 V) 50 Hz · โหลดเป็นตัวต้านทานเฟสละ 230 Ω · ค่าสมมติ',
@@ -1455,7 +1455,7 @@ $('btnPrompt').onclick = () => {
 $('btnCopyPrompt').onclick = async () => { try { await navigator.clipboard.writeText($('mPrompt').value); alert('คัดลอกแล้ว'); } catch (e) { $('mPrompt').select(); alert('กด Ctrl+C เพื่อคัดลอก'); } };
 $('btnStem').onclick = () => {
   if (needSignin()) return;
-  if (sim.mode !== 'free') { alert('ไปที่ขั้น S แล้วเลือกโหมดอิสระก่อน'); return; }
+  if (sim.mode !== 'free') { alert('ไปที่ขั้น S แล้วกดปุ่ม "ไขปริศนาแคมของ" ก่อน'); return; }
   const r = stemCheck(sim.free.V, sim.free.wire); D.after.stemLog.push({ V: r.V, wire: r.wire, R: r.R, I: r.I, dV: r.dV, loss: r.loss, pct: r.pct, pass: r.pass, why: r.why }); save(); renderStem();
 };
 $('btnStemClear').onclick = () => { if (!confirm('ล้างรายการปริศนาแคมของ?')) return; D.after.stemLog = []; save(); renderStem(); };
@@ -1664,6 +1664,16 @@ function drawE() {
 }
 (function () { function go() { try { drawE(); } catch (e) { console.error(e); } } go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); document.querySelectorAll('.tab[data-tab=E]').forEach(function (t) { t.addEventListener('click', function () { setTimeout(go, 0); }); }); })();
 /*PSEAR-VIS-ESCRIPT-END*/</script>
+<!--PSEAR-KK--><style>
+/* ปุ่มไขปริศนาแคมของ */
+.chip.kk{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(120deg,#0a6480 0%,#0c766f 58%,#9a5b10 100%)!important;color:#fff!important;border:0!important;border-radius:999px;padding:6px 7px 6px 12px;font-weight:700;letter-spacing:.2px;line-height:1.3;box-shadow:0 3px 10px rgba(10,100,128,.35),inset 0 1px 0 rgba(255,255,255,.28);text-shadow:0 1px 1px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s,filter .15s}
+.chip.kk svg{width:21px;height:21px;flex:none;fill:#ffd772;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.chip.kk .kk-t{font-size:.74rem;font-weight:600;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:1px 8px;text-shadow:none}
+.chip.kk:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(10,100,128,.42);filter:brightness(1.07)}
+.chip.kk.on{background:linear-gradient(120deg,#074a5f 0%,#095a55 58%,#7a470b 100%)!important;box-shadow:0 0 0 3px #ffd772,0 4px 12px rgba(10,100,128,.4)}
+.chip.kk:focus-visible{outline:3px solid #ffd772;outline-offset:2px}
+@media print{.chip.kk{background:#fff!important;color:#000!important;border:1.5px solid #000!important;box-shadow:none;text-shadow:none}.chip.kk svg{fill:#000}.chip.kk .kk-t{border-color:#000}}
+</style><!--/PSEAR-KK-->
 </body>
 
 </html>

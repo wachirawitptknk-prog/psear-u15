@@ -635,7 +635,7 @@ var AP = (function () {
     <b>ภารกิจ:</b>
     <button class="chip" data-mode="s1">S1 ลวดตรงเหนือเข็มทิศ</button>
     <button class="chip" data-mode="s2">S2 โซเลนอยด์วาล์วรดน้ำ</button>
-    <button class="chip" data-mode="free">โหมดอิสระ (ปริศนาแคมของ)</button>
+    <button class="chip kk" data-mode="free" aria-label="ไขปริศนาแคมของ (งานหลังคาบ)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5a3 3 0 1 1 4 0h5v4a3 3 0 1 1 0 4v5H3z"/></svg>ไขปริศนาแคมของ<span class="kk-t">งานหลังคาบ</span></button>
   </div>
   <div class="note" id="missionNote" style="margin-top:0"></div>
 
@@ -834,7 +834,7 @@ var AP = (function () {
   <h3>ปริศนาแคมของ</h3>
   <div class="mq" style="font-size:1.06rem;margin:2px 0 8px"><b>ขดลวดเรียกน้ำ:</b> พันขดลวดอย่างไร วาล์วรดน้ำแปลงผักริมตลิ่งโขงจึงเปิดได้ด้วยกระแสไม่เกิน 0.30 A</div>
   <div class="note"><b>เรื่องจริงจากหนองคาย:</b> หน้าแล้งชาวบ้านริมฝั่งโขงใช้ที่ดินริมตลิ่งปลูกพืช เช่น มะเขือเทศ ยาสูบ และพริก เพราะหนองคายมีน้ำในแม่น้ำโขงตลอดปี<br><b>สถานการณ์:</b> เกษตรกรอยากใช้วาล์วไฟฟ้าแบบโซเลนอยด์ในระบบรดน้ำที่ใช้แบตเตอรี่ วาล์วเปิดเมื่อสนามแม่เหล็กภายในขดลวดเข้มพอดึงแกนเหล็ก ถ้าใช้กระแสมากเกินไป แบตเตอรี่หมดเร็ว</div>
-  <div class="si">ไปที่ขั้น S กด "โหมดอิสระ (ปริศนาแคมของ)" แล้วปรับ N L และ I ให้วาล์วเปิด (B ภายใน ≥ 2.0 × 10⁻³ T) ภายใต้เงื่อนไข: I ไม่เกิน 0.30 A (ประหยัดแบตเตอรี่ของระบบ) · L ไม่น้อยกว่า 4.0 cm (ใส่แกนเหล็กของวาล์วได้) · N ไม่เกิน 500 รอบ · กดปุ่มด้านล่างทุกครั้งที่ลอง อย่างน้อย 4 แบบ ระบบตรวจเงื่อนไขให้</div>
+  <div class="si">ไปที่ขั้น S กด "ไขปริศนาแคมของ" แล้วปรับ N L และ I ให้วาล์วเปิด (B ภายใน ≥ 2.0 × 10⁻³ T) ภายใต้เงื่อนไข: I ไม่เกิน 0.30 A (ประหยัดแบตเตอรี่ของระบบ) · L ไม่น้อยกว่า 4.0 cm (ใส่แกนเหล็กของวาล์วได้) · N ไม่เกิน 500 รอบ · กดปุ่มด้านล่างทุกครั้งที่ลอง อย่างน้อย 4 แบบ ระบบตรวจเงื่อนไขให้</div>
   <div class="row"><button id="btnStem" class="g">บันทึกแบบปัจจุบัน</button><button id="btnStemClear" class="chip">ล้างรายการ</button></div>
   <div class="scroll"><table><thead><tr><th>ครั้ง</th><th>N</th><th>L (cm)</th><th>I (A)</th><th>B ภายใน (T)</th><th>ผล</th></tr></thead><tbody id="tbStem"></tbody></table></div>
   <label>ข้อสรุปของฉัน: ถ้าจำกัดกระแสไว้ไม่เกิน 0.30 A ต้องเลือก N และ L อย่างไร เพราะอะไร</label><textarea id="mStem"></textarea>
@@ -1092,7 +1092,7 @@ function syncCtrls() {
 const NOTES = {
   s1: 'ภารกิจ S1: สายไฟวางตามแนวเหนือ–ใต้ อยู่เหนือหรือใต้เข็มทิศ · กดปุ่มกรณี 1–7 เพื่อตั้งค่าและบันทึก · ภาพซ้ายมองจากด้านบน ภาพขวามองตามแนวลวด (ยืนทางทิศใต้ มองไปทางทิศเหนือ) จึงเห็นเส้นสนามเป็นวงกลมรอบลวด · กรณีที่ 1 ใช้เทียบกับคำทำนาย · กรณี 1 4 5 ดูผลของ r · กรณี 6 1 7 ดูผลของ I',
   s2: 'ภารกิจ S2: โซเลนอยด์ของวาล์วรดน้ำ (ค่าสมมติ) · กดปุ่มกรณี 1–6 เพื่อตั้งค่าและบันทึก · ใช้กฎมือขวาหาปลายที่เป็นขั้วเหนือจากทิศกระแสในขดลวดด้านหน้า แล้วตรวจกับภาพ · กรณี 1 2 ดูผลของ N · กรณี 1 3 ดูผลของ L · กรณี 1 5 ดูผลของการกลับทิศกระแส',
-  free: 'โหมดอิสระ (ปริศนาแคมของ): ปรับ N L และ I ได้อิสระ ค่าในโหมดนี้ไม่บันทึกลงตาราง S2 และตาราง F3 · ภาพแสดงผลตรวจเงื่อนไขภารกิจ ทุกครั้งที่ปรับ บันทึกแบบที่ลองได้ในแท็บ "งานหลังคาบ"'
+  free: 'ไขปริศนาแคมของ: ปรับ N L และ I ได้อิสระ ค่าในโหมดนี้ไม่บันทึกลงตาราง S2 และตาราง F3 · ภาพแสดงผลตรวจเงื่อนไขภารกิจ ทุกครั้งที่ปรับ บันทึกแบบที่ลองได้ในแท็บ "งานหลังคาบ"'
 };
 function setMode(m) {
   sim.mode = m; qsa('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
@@ -1398,7 +1398,7 @@ $('btnPrompt').onclick = () => {
 $('btnCopyPrompt').onclick = async () => { try { await navigator.clipboard.writeText($('mPrompt').value); alert('คัดลอกแล้ว'); } catch (e) { $('mPrompt').select(); alert('กด Ctrl+C เพื่อคัดลอก'); } };
 $('btnStem').onclick = () => {
   if (needSignin()) return;
-  if (sim.mode !== 'free') { alert('ไปที่ขั้น S แล้วเลือกโหมดอิสระก่อน'); return; }
+  if (sim.mode !== 'free') { alert('ไปที่ขั้น S แล้วกดปุ่ม "ไขปริศนาแคมของ" ก่อน'); return; }
   const r = stemCheck(sim.N, sim.L, sim.I2); D.after.stemLog.push({ N: sim.N, L: sim.L, I: sim.I2, B: r.B, pass: r.pass, why: r.why }); save(); renderStem();
 };
 $('btnStemClear').onclick = () => { if (!confirm('ล้างรายการปริศนาแคมของ?')) return; D.after.stemLog = []; save(); renderStem(); };
@@ -1613,6 +1613,16 @@ function drawE() {
 }
 (function () { function go() { try { drawE(); } catch (e) { console.error(e); } } go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); document.querySelectorAll('.tab[data-tab=E]').forEach(function (t) { t.addEventListener('click', function () { setTimeout(go, 0); }); }); })();
 /*PSEAR-VIS-ESCRIPT-END*/</script>
+<!--PSEAR-KK--><style>
+/* ปุ่มไขปริศนาแคมของ */
+.chip.kk{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(120deg,#0a6480 0%,#0c766f 58%,#9a5b10 100%)!important;color:#fff!important;border:0!important;border-radius:999px;padding:6px 7px 6px 12px;font-weight:700;letter-spacing:.2px;line-height:1.3;box-shadow:0 3px 10px rgba(10,100,128,.35),inset 0 1px 0 rgba(255,255,255,.28);text-shadow:0 1px 1px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s,filter .15s}
+.chip.kk svg{width:21px;height:21px;flex:none;fill:#ffd772;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.chip.kk .kk-t{font-size:.74rem;font-weight:600;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:1px 8px;text-shadow:none}
+.chip.kk:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(10,100,128,.42);filter:brightness(1.07)}
+.chip.kk.on{background:linear-gradient(120deg,#074a5f 0%,#095a55 58%,#7a470b 100%)!important;box-shadow:0 0 0 3px #ffd772,0 4px 12px rgba(10,100,128,.4)}
+.chip.kk:focus-visible{outline:3px solid #ffd772;outline-offset:2px}
+@media print{.chip.kk{background:#fff!important;color:#000!important;border:1.5px solid #000!important;box-shadow:none;text-shadow:none}.chip.kk svg{fill:#000}.chip.kk .kk-t{border-color:#000}}
+</style><!--/PSEAR-KK-->
 </body>
 
 </html>
