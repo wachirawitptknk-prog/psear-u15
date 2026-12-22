@@ -589,7 +589,7 @@ var AP = (function () {
     <span id="signinStatus" class="status"></span>
     <button id="btnNewUser" class="d" style="margin-left:auto">ผู้ใช้คนใหม่ (ล้างข้อมูลเครื่องนี้)</button>
   </div>
-  <div class="note" style="margin-bottom:0">นิยามมุมที่ใช้ทั้งสื่อ (ตามหนังสือเรียน สสวท. หัวข้อ 15.1.2): <b>θ คือมุมระหว่างสนามแม่เหล็ก B กับระนาบของขดลวด</b> และ <b>Φ = BA sin θ</b> · ถ้าวัดมุมจากเส้นที่ตั้งฉากกับระนาบ มุมนั้นเท่ากับ 90° − θ และต้องใช้ cos แทน sin · หน่วย SI: B เทสลา (T) · A ตารางเมตร (m²) · Φ เวเบอร์ (Wb = T·m²) · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
+  <div class="note" style="margin-bottom:0">นิยามมุมที่ใช้ทั้งสื่อ (ตามหนังสือเรียน สสวท. หัวข้อ 15.1.2): <b>θ คือมุมระหว่างสนามแม่เหล็ก B กับระนาบของขดลวด</b><span id="angF" hidden> และ <b>Φ = BA sin θ</b> · ถ้าวัดมุมจากเส้นที่ตั้งฉากกับระนาบ มุมนั้นเท่ากับ 90° − θ และต้องใช้ cos แทน sin</span><span id="angH"> · สูตรของฟลักซ์จะแสดงในกรอบนี้หลังล็อกคำทำนาย</span> · หน่วย SI: B เทสลา (T) · A ตารางเมตร (m²) · Φ เวเบอร์ (Wb = T·m²) · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -954,6 +954,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
+  $('angF').hidden = !locked; $('angH').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1191,8 +1192,8 @@ $('btnRecT').onclick = () => {
 ['sQ1', 'sQ2'].forEach(id => $(id).addEventListener('change', () => { D[id] = $(id).value; save(); renderF3(); }));
 function renderS() {
   $('tbS1').innerHTML = S1ANG.map(a => { const r = D.s1[a]; return `<tr><td>${a}°</td><td>${90 - a}°</td><td>${r ? (Math.abs(Math.sin(a * DEG)) < 1e-12 ? '0' : Math.sin(a * DEG).toFixed(2)) : ''}</td><td>${r ? sciU(r.phi, 3) : ''}</td></tr>`; }).join('');
-  $('tbS2').innerHTML = `<tr><td class="l">(ก) α = 0° ระยะที่ไฟเพิ่งดับ</td><td>${D.s2.dOff != null ? D.s2.dOff.toFixed(1) + ' mm' : ''}</td><td>${dOff(0).toFixed(2)} mm (สไลเดอร์ละเอียด 0.1 mm จึงอ่านได้ ${(Math.ceil(dOff(0) * 10) / 10).toFixed(1)} mm)</td></tr>
-  <tr><td class="l">(ข) d = 5.0 mm มุม α ที่ไฟเพิ่งดับ</td><td>${D.s2.thOff != null ? D.s2.thOff.toFixed(1) + '°' : ''}</td><td>${thOff(5).toFixed(1)}° (สไลเดอร์ละเอียด 0.5° จึงอ่านได้ ${(Math.ceil(thOff(5) * 2) / 2).toFixed(1)}°)</td></tr>`;
+  $('tbS2').innerHTML = `<tr><td class="l">(ก) α = 0° ระยะที่ไฟเพิ่งดับ</td><td>${D.s2.dOff != null ? D.s2.dOff.toFixed(1) + ' mm' : ''}</td><td>${D.s2.dOff != null ? `${dOff(0).toFixed(2)} mm (สไลเดอร์ละเอียด 0.1 mm จึงอ่านได้ ${(Math.ceil(dOff(0) * 10) / 10).toFixed(1)} mm)` : 'แสดงหลังบันทึก'}</td></tr>
+  <tr><td class="l">(ข) d = 5.0 mm มุม α ที่ไฟเพิ่งดับ</td><td>${D.s2.thOff != null ? D.s2.thOff.toFixed(1) + '°' : ''}</td><td>${D.s2.thOff != null ? `${thOff(5).toFixed(1)}° (สไลเดอร์ละเอียด 0.5° จึงอ่านได้ ${(Math.ceil(thOff(5) * 2) / 2).toFixed(1)}°)` : 'แสดงหลังบันทึก'}</td></tr>`;
   $('sQ1').value = D.sQ1; $('sQ2').value = D.sQ2; renderSlope(); drawGraph();
 }
 function simResultTxt() { if (!D.s1[90] || !D.s1[60]) return ''; return `Φ ที่ θ = 60° (ระนาบทำมุม 60° กับ B) = ${sciU(D.s1[60].phi, 3)} Wb = ${(D.s1[60].phi / D.s1[90].phi).toFixed(2)} เท่าของ Φ ที่ θ = 90° ระนาบตั้งฉากกับ B (${sciU(D.s1[90].phi, 3)} Wb)`; }
