@@ -613,8 +613,8 @@ var AP = (function () {
   <div class="q">
     <b>ชั้นที่ 1</b> เมื่อกล่องควบคุมจ่ายกระแสในสายจากทิศใต้ไปทิศเหนือ ปลาย N ของเข็มทิศใต้สายจะเป็นอย่างไร
     <label class="opt"><input type="radio" name="pChoice" value="ก"> ก. ไม่เบน ยังชี้ตามแนวสาย เพราะสนามรอบสายมีทิศตามแนวสาย</label>
-    <label class="opt"><input type="radio" name="pChoice" value="ข"> ข. เบนไปทางทิศตะวันตก</label>
-    <label class="opt"><input type="radio" name="pChoice" value="ค"> ค. เบนไปทางทิศตะวันออก</label>
+    <label class="opt"><input type="radio" name="pChoice" value="ข"> ข. เบนไปทางทิศตะวันตก เพราะสนามใต้สายชี้ไปทางทิศตะวันตก</label>
+    <label class="opt"><input type="radio" name="pChoice" value="ค"> ค. เบนไปทางทิศตะวันออก เพราะสนามใต้สายชี้ไปทางทิศตะวันออก</label>
     <label class="opt"><input type="radio" name="pChoice" value="ง"> ง. หมุนกลับไปชี้ทิศใต้ เพราะกระแสผลักเข็มไปตามทิศการไหล</label>
   </div>
   <div class="q"><b>ชั้นที่ 2</b> เหตุผล (บอกว่าคิดว่าสนามรอบสายมีทิศอย่างไร และทำไม)<textarea id="pReason"></textarea></div>
@@ -950,7 +950,7 @@ $('btnSignin').onclick = () => {
 };
 $('btnNewUser').onclick = () => {
   if (!confirm('ล้างข้อมูลทั้งหมดของผู้ใช้คนปัจจุบันในเครื่องนี้? ควรดาวน์โหลด CSV ส่งครูก่อน')) return;
-  D = blank(); save(); renderAll();
+  D = blank(); save(); renderAll(); drawSim();
 };
 
 /* ---------- stage tabs + time stamps ---------- */
@@ -1104,6 +1104,7 @@ function setMode(m) {
   syncCtrls(); drawSim();
 }
 qsa('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+const relOK = () => D.ratio.result === 'ตรง'; // ความสัมพันธ์แสดงหลังนักเรียนสรุป "กี่เท่า" ถูกครบ
 function drawSim() { if (sim.mode === 's1') drawS1(); else drawS2(); }
 
 /* ---------- S1 drawing: top view + view along the wire ---------- */
@@ -1139,7 +1140,7 @@ function drawS1() {
   $('roBw').textContent = sciU(Bw, 2) + ' T';
   $('roDir').textContent = Bw > 0 ? 'ทิศ' + ewTxt(ew) : '-';
   $('roNeedle').textContent = needleTxt(deg);
-  $('roCalc').textContent = `แบบจำลอง: B แปรผันตรงกับ I และแปรผกผันกับ r → I = ${sim.I.toFixed(1)} A r = ${sciU(r, 2)} m ได้ B = ${sciU(Bw, 2)} T · มุมเบน = arctan(${sciU(Bw, 2)} ÷ ${sciU(BE, 2)}) = ${Math.abs(deg).toFixed(1)}°`;
+  $('roCalc').textContent = `แบบจำลอง: ${relOK() ? 'B แปรผันตรงกับ I และแปรผกผันกับ r → ' : ''}I = ${sim.I.toFixed(1)} A r = ${sciU(r, 2)} m ได้ B = ${sciU(Bw, 2)} T · มุมเบน = arctan(${sciU(Bw, 2)} ÷ ${sciU(BE, 2)}) = ${Math.abs(deg).toFixed(1)}°${relOK() ? '' : ' · ความสัมพันธ์ของ B กับ I และ r แสดงเมื่อตรวจข้อสรุป "กี่เท่า" ใต้ตารางแล้วตรงครบทุกช่อง'}`;
 }
 $('s1Btns').innerHTML = S1C.map(k => `<button class="chip" data-s1="${k.id}">${k.id}: ${k.I.toFixed(1)} A · ${dirTxt(k.dir)} · ลวด${posTxt(k.pos)} · r ${k.r.toFixed(1)} cm</button>`).join('');
 qsa('[data-s1]').forEach(b => b.onclick = () => {
@@ -1182,7 +1183,7 @@ function drawS2() {
   txt(c, sciU(s.B, 3) + ' T', bx + bw + 12, by, '#132235', 14, 'left', true);
   if (sim.mode === 'free') { const k = stemCheck(sim.N, sim.L, sim.I2); tag(c, `เงื่อนไขภารกิจ: ${k.pass ? '✓ ' : '✗ '}${k.why}`, 34, 350, k.pass ? '#0f766e' : '#c62828', 13); }
   $('ro2B').textContent = sciU(s.B, 3) + ' T'; $('ro2Pole').textContent = on ? 'ปลาย' + s.north : '-'; $('ro2State').textContent = s.open ? 'เปิด (แกนเหล็กถูกดูด)' : 'ปิด';
-  $('ro2Calc').textContent = `แบบจำลอง: B แปรผันตรงกับ N และ I และแปรผกผันกับ L → N = ${sim.N} I = ${sim.I2.toFixed(2)} A L = ${sciU(sim.L / 100, 2)} m ได้ B = ${sciU(s.B, 3)} T`;
+  $('ro2Calc').textContent = `แบบจำลอง: ${relOK() ? 'B แปรผันตรงกับ N และ I และแปรผกผันกับ L → ' : ''}N = ${sim.N} I = ${sim.I2.toFixed(2)} A L = ${sciU(sim.L / 100, 2)} m ได้ B = ${sciU(s.B, 3)} T${relOK() ? '' : ' · ความสัมพันธ์ของ B กับ N I และ L แสดงเมื่อตรวจข้อสรุป "กี่เท่า" ใต้ตารางแล้วตรงครบทุกช่อง'}`;
 }
 $('s2Btns').innerHTML = S2C.map(k => `<button class="chip" data-s2="${k.id}">${k.id}: N ${k.N} · L ${k.L.toFixed(1)} cm · I ${k.I.toFixed(2)} A · ด้านหน้า${k.sdir > 0 ? 'ลง' : 'ขึ้น'}</button>`).join('');
 qsa('[data-s2]').forEach(b => b.onclick = () => {
@@ -1201,7 +1202,7 @@ $('btnCheckRatio').onclick = () => {
   if (!ratioReady()) { alert('บันทึก S1 กรณี 1 4 5 6 7 และ S2 กรณี 1 2 3 ก่อน'); return; }
   Object.keys(RATIO).forEach(k => D.ratio[k] = $(RATIO[k][0]).value.trim());
   const all = Object.keys(RATIO).every(k => isFinite(parseNum(D.ratio[k])));
-  D.ratio.result = !all ? '' : (Object.keys(RATIO).every(k => near(parseNum(D.ratio[k]), RATIO[k][1], 2)) ? 'ตรง' : 'ไม่ตรง'); save(); renderRatio();
+  D.ratio.result = !all ? '' : (Object.keys(RATIO).every(k => near(parseNum(D.ratio[k]), RATIO[k][1], 2)) ? 'ตรง' : 'ไม่ตรง'); save(); renderRatio(); drawSim();
 };
 function renderRatio() {
   Object.keys(RATIO).forEach(k => $(RATIO[k][0]).value = D.ratio[k]);
@@ -1605,17 +1606,17 @@ function drawE() {
   compass(c, 250, 140, 62, 0);
   c.save(); c.globalAlpha = 0.85; AP.rod(c, 250, 40, 250, 232, 5); c.restore();
   EQ.lab(c, '(ก)–(ค) ลวดตรง', 104, 112, 'center', '#b45309'); EQ.lab(c, 'แนวเหนือ–ใต้', 104, 138, 'center', '#b45309'); EQ.lab(c, 'อยู่เหนือเข็มทิศ', 104, 164, 'center', '#b45309');
-  EQ.aaPack(c, 380, 150, 2, 72); EQ.pushSwitch(c, 500, 172);
-  EQ.lead(c, [[250, 40], [360, 44], [380, 158]], '#dc2626'); EQ.lead(c, [[452, 176], [482, 174]], '#1f2937'); EQ.lead(c, [[518, 174], [540, 230], [252, 232]], '#1f2937');
-  EQ.lab(c, 'ถ่าน', 416, 206); EQ.lab(c, 'สวิตช์กด', 500, 206);
+  EQ.aaPack(c, 380, 168, 1, 72); EQ.pushSwitch(c, 500, 172);
+  EQ.lead(c, [[250, 40], [360, 44], [380, 176]], '#dc2626'); EQ.lead(c, [[452, 176], [482, 174]], '#1f2937'); EQ.lead(c, [[518, 174], [540, 230], [252, 232]], '#1f2937');
+  EQ.lab(c, 'ถ่าน 1 ก้อน', 416, 206); EQ.lab(c, 'สวิตช์กด', 500, 206);
   c.save(); c.setLineDash([6, 5]); c.strokeStyle = 'rgba(80,60,30,0.45)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(590, 40); c.lineTo(590, 236); c.stroke(); c.restore();
   // (ง)–(จ) nail solenoid with a compass near the nail head
   AP.rod(c, 640, 118, 860, 118, 7, 'steel'); c.save(); c.fillStyle = SC.lin(c, 0, 102, 0, 134, [[0, '#d6dbe1'], [0.5, '#9aa3ae'], [1, '#6b7280']]); SC.rr(c, 858, 102, 8, 32, 2); c.fill(); c.restore();
   c.save(); c.fillStyle = '#8a939e'; c.beginPath(); c.moveTo(640, 114); c.lineTo(626, 118); c.lineTo(640, 122); c.closePath(); c.fill(); c.restore();
   EQ.coilH(c, 680, 118, 140, 5, 15, 15, '#c46a28');
   EQ.compassSmall(c, 912, 118, 22);
-  EQ.aaPack(c, 650, 176, 2, 72); EQ.pushSwitch(c, 800, 196);
-  EQ.lead(c, [[680, 132], [668, 168], [650, 180]], '#dc2626'); EQ.lead(c, [[722, 190], [782, 198]], '#1f2937'); EQ.lead(c, [[818, 198], [840, 170], [820, 132]], '#1f2937');
+  EQ.aaPack(c, 650, 184, 1, 72); EQ.pushSwitch(c, 800, 196);
+  EQ.lead(c, [[680, 132], [668, 168], [650, 191]], '#dc2626'); EQ.lead(c, [[722, 191], [782, 198]], '#1f2937'); EQ.lead(c, [[818, 198], [840, 170], [820, 132]], '#1f2937');
   EQ.lab(c, '(ง)–(จ) โซเลนอยด์แกนตะปู', 750, 60, 'center', '#b45309'); EQ.lab(c, 'เข็มทิศใกล้หัวตะปู', 912, 170);
   EQ.note(c, 'ภาพประกอบ ไม่ตามสัดส่วน · ภาพแสดงก่อนกดสวิตช์ · ทิศการพันให้ดูจากตะปูชุดจริง', W, H);
 }
