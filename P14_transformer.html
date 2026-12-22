@@ -587,7 +587,7 @@ var AP = (function () {
     <span id="signinStatus" class="status"></span>
     <button id="btnNewUser" class="d" style="margin-left:auto">ผู้ใช้คนใหม่ (ล้างข้อมูลเครื่องนี้)</button>
   </div>
-  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: <b>หม้อแปลง</b> มีขดลวด 2 ขดพันบนแกนเหล็กเดียวกัน ขดที่ต่อกับแหล่งจ่ายเรียกว่า <b>ขดปฐมภูมิ</b> (จำนวนรอบ N_p แรงดัน V_p กระแส I_p) ขดที่ต่อกับเครื่องใช้ไฟฟ้าเรียกว่า <b>ขดทุติยภูมิ</b> (N_s V_s I_s) · ไฟกระแสสลับในขดปฐมภูมิทำให้ฟลักซ์แม่เหล็กในแกนเปลี่ยนตลอดเวลา ฟลักซ์ที่เปลี่ยนผ่านขดทุติยภูมิจึงเหนี่ยวนำให้เกิดอีเอ็มเอฟ (กฎของฟาราเดย์ แผนที่ 9) · <b>V_s/V_p = N_s/N_p</b> (คู่มือครูเขียน ε2/ε1 = N2/N1) N_s มากกว่า N_p เป็นหม้อแปลงขึ้น น้อยกว่าเป็นหม้อแปลงลง · หม้อแปลงในอุดมคติไม่สูญเสียพลังงาน <b>P_p = P_s หรือ I_pV_p = I_sV_s</b> · ไฟตรงที่คงตัวทำให้ฟลักซ์คงตัว ขดทุติยภูมิจึงไม่มีอีเอ็มเอฟ · หน่วย SI: แรงดัน โวลต์ (V) กระแส แอมแปร์ (A) กำลัง วัตต์ (W) ความต้านทาน โอห์ม (Ω) ฟลักซ์แม่เหล็ก เวเบอร์ (Wb) เวลา วินาที (s) 1 ms = 10⁻³ s ความถี่ เฮิรตซ์ (Hz) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
+  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: <b>หม้อแปลง</b> มีขดลวด 2 ขดพันบนแกนเหล็กเดียวกัน ขดที่ต่อกับแหล่งจ่ายเรียกว่า <b>ขดปฐมภูมิ</b> (จำนวนรอบ N_p แรงดัน V_p กระแส I_p) ขดที่ต่อกับเครื่องใช้ไฟฟ้าเรียกว่า <b>ขดทุติยภูมิ</b> (N_s V_s I_s)<span class="fLock" hidden> · ไฟกระแสสลับในขดปฐมภูมิทำให้ฟลักซ์แม่เหล็กในแกนเปลี่ยนตลอดเวลา ฟลักซ์ที่เปลี่ยนผ่านขดทุติยภูมิจึงเหนี่ยวนำให้เกิดอีเอ็มเอฟ (กฎของฟาราเดย์ แผนที่ 9) · <b>V_s/V_p = N_s/N_p</b> (คู่มือครูเขียน ε2/ε1 = N2/N1) N_s มากกว่า N_p เป็นหม้อแปลงขึ้น น้อยกว่าเป็นหม้อแปลงลง · หม้อแปลงในอุดมคติไม่สูญเสียพลังงาน <b>P_p = P_s หรือ I_pV_p = I_sV_s</b> · ไฟตรงที่คงตัวทำให้ฟลักซ์คงตัว ขดทุติยภูมิจึงไม่มีอีเอ็มเอฟ</span><span class="fHint"> · หลักการทำงานและสูตรของหม้อแปลงจะแสดงในกรอบนี้หลังล็อกคำทำนาย</span> · หน่วย SI: แรงดัน โวลต์ (V) กระแส แอมแปร์ (A) กำลัง วัตต์ (W) ความต้านทาน โอห์ม (Ω) ฟลักซ์แม่เหล็ก เวเบอร์ (Wb) เวลา วินาที (s) 1 ms = 10⁻³ s ความถี่ เฮิรตซ์ (Hz) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -614,7 +614,7 @@ var AP = (function () {
     <label class="opt"><input type="radio" name="pChoice" value="ก"> ก. แปลงตามอัตราส่วนจำนวนรอบ เหมือนตอนใช้ไฟกระแสสลับ</label>
     <label class="opt"><input type="radio" name="pChoice" value="ข"> ข. เท่ากับ 6 V เพราะไฟตรงผ่านแกนเหล็กไปถึงขดทุติยภูมิได้โดยตรง</label>
     <label class="opt"><input type="radio" name="pChoice" value="ค"> ค. มากกว่าตอนใช้ไฟกระแสสลับ เพราะไฟตรงไม่กลับทิศ</label>
-    <label class="opt"><input type="radio" name="pChoice" value="ง"> ง. เป็นศูนย์</label>
+    <label class="opt"><input type="radio" name="pChoice" value="ง"> ง. เป็นศูนย์ เพราะฟลักซ์ในแกนเหล็กคงตัว</label>
   </div>
   <div class="q"><b>ชั้นที่ 2</b> เหตุผล (อ้างกฎของฟาราเดย์ที่ทบทวน อะแดปเตอร์ที่ครูให้ดู หรือประสบการณ์)<textarea id="pReason"></textarea></div>
   <div class="q"><b>ความมั่นใจ</b>
@@ -629,6 +629,7 @@ var AP = (function () {
 
 <!-- ===== S ===== -->
 <section class="panel card" id="panelS">
+  <div class="note" id="sGate" hidden>ยังไม่ได้ล็อกคำทำนาย ให้กลับไปล็อกคำทำนายในแท็บ P ก่อนเริ่มจำลอง เพื่อให้เทียบผลกับความคิดเดิมของตนเองได้</div>
   <h2>ขั้นที่ 2 จำลอง</h2>
   <div class="row" style="margin-bottom:8px">
     <b>ภารกิจ:</b>
@@ -709,13 +710,13 @@ var AP = (function () {
     <tbody id="tbE"></tbody></table></div>
   <div class="row" style="margin-top:6px"><b>ค่าที่อ่านได้ (ครั้งที่ 1):</b> <label>(ก) V_p <input id="e_vpA" style="width:52px"> V V_s <input id="e_vsA" style="width:52px"> V</label> <label>(ข) V_p <input id="e_vpB" style="width:52px"> V V_s <input id="e_vsB" style="width:52px"> V</label> <label>(ค) V_p <input id="e_vpC" style="width:52px"> V V_s <input id="e_vsC" style="width:52px"> V</label> <label>(ง) V_s ขณะไฟตรงคงตัว (ย่าน AC V) <input id="e_vsD" style="width:52px"> V (ย่าน DC V) <input id="e_vsDd" style="width:52px"> V</label></div>
   <div class="si" id="eCalc" style="margin-top:4px"></div>
-  <div class="si">สื่อตรวจ "ตรงหรือไม่" จากผลครั้งที่ 1: (ก) V_s ประมาณครึ่งหนึ่งของ V_p · (ข) ประมาณ 2 เท่า · (ค) ประมาณ 1/4 · (ง) ใกล้ 0 V ขณะไฟตรงคงตัว · (จ) เข็มแกลแวนอมิเตอร์เบนชั่วขณะตอนเปิดและตอนปิดสวิตช์คนละทิศ ขณะไฟคงตัวอยู่ที่ 0 · ชุดจริงมักได้ V_s/V_p น้อยกว่า N_s/N_p เล็กน้อย (ฟลักซ์รั่วและการสูญเสียในแกน) ครูดูตัวเลขในใบกิจกรรม</div>
+  <div class="si">สื่อตรวจ "ตรงหรือไม่" จากผลครั้งที่ 1<span class="eAll" hidden>: (ก) V_s ประมาณครึ่งหนึ่งของ V_p · (ข) ประมาณ 2 เท่า · (ค) ประมาณ 1/4 · (ง) ใกล้ 0 V ขณะไฟตรงคงตัว · (จ) เข็มแกลแวนอมิเตอร์เบนชั่วขณะตอนเปิดและตอนปิดสวิตช์คนละทิศ ขณะไฟคงตัวอยู่ที่ 0 · ชุดจริงมักได้ V_s/V_p น้อยกว่า N_s/N_p เล็กน้อย (ฟลักซ์รั่วและการสูญเสียในแกน)</span><span class="eAllH"> เกณฑ์ที่ใช้เทียบจะแสดงหลังเลือกผลจริงครบทุกกรณี</span> ครูดูตัวเลขในใบกิจกรรม</div>
   <div class="row" style="margin-top:6px"><label><input type="checkbox" id="eOther"> ใช้ข้อมูลของกลุ่มอื่น (ระบุกลุ่ม)</label> <input id="eOtherGroup" style="width:80px"></div>
   <div class="q"><b>ตรวจการทดลองของฉัน (P14.1)</b>
     <label class="opt"><input type="checkbox" class="chk" data-i="0"> บอกผลที่คาดก่อนทำทุกกรณี</label>
     <label class="opt"><input type="checkbox" class="chk" data-i="1"> ทำทุกกรณี 2 ครั้ง</label>
     <label class="opt"><input type="checkbox" class="chk" data-i="2"> คำนวณ V_s/V_p ของ (ก) (ข) (ค) แล้วเทียบกับ N_s/N_p</label>
-    <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายได้ว่าทำไม (ง) ได้ V_s ใกล้ 0 V โดยอ้างฟลักซ์ในแกน</label>
+    <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายผลของ (ง) ได้ โดยอ้างฟลักซ์ในแกน</label>
     <div class="si">ครูตรวจตารางผลในใบกิจกรรมซ้ำอีกครั้ง ช่องนี้เป็นการตรวจตนเอง</div>
   </div>
   <h3>ตรวจคำตอบ AI</h3>
@@ -982,7 +983,7 @@ function renderStatus() {
 /* ---------- P: review + locked two-tier prediction (F2) ---------- */
 function radioVal(name) { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ''; }
 function setRadio(name, v) { qsa(`input[name="${name}"]`).forEach(r => r.checked = (r.value === String(v))); }
-const PRED_TXT = { 'ก': 'ก. แปลงตามอัตราส่วนจำนวนรอบ เหมือนตอนใช้ไฟกระแสสลับ', 'ข': 'ข. เท่ากับ 6 V เพราะไฟตรงผ่านแกนเหล็กไปถึงขดทุติยภูมิได้โดยตรง', 'ค': 'ค. มากกว่าตอนใช้ไฟกระแสสลับ เพราะไฟตรงไม่กลับทิศ', 'ง': 'ง. เป็นศูนย์' };
+const PRED_TXT = { 'ก': 'ก. แปลงตามอัตราส่วนจำนวนรอบ เหมือนตอนใช้ไฟกระแสสลับ', 'ข': 'ข. เท่ากับ 6 V เพราะไฟตรงผ่านแกนเหล็กไปถึงขดทุติยภูมิได้โดยตรง', 'ค': 'ค. มากกว่าตอนใช้ไฟกระแสสลับ เพราะไฟตรงไม่กลับทิศ', 'ง': 'ง. เป็นศูนย์ เพราะฟลักซ์ในแกนเหล็กคงตัว' };
 const RV_KEY = { a: '1.5 V (ε = NΔΦ/Δt)', b: 'เป็นศูนย์ เพราะ ΔΦ/Δt = 0' };
 function rvOk() { return D.rv.a === RV_KEY.a && D.rv.b === RV_KEY.b; }
 function renderRv() {
@@ -996,6 +997,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
+  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1291,7 +1293,12 @@ const ESIM = {
 };
 const CAUSES = ['', 'ไม่มี (ผลตรงกัน)', 'ตั้งมัลติมิเตอร์ผิดย่าน', 'แกนเหล็กประกบไม่แน่น', 'ต่อผิดขด (สลับปฐมภูมิกับทุติยภูมิ)', 'แรงดันจริงของหม้อแปลงโวลต์ต่ำต่างจากป้าย', 'สายต่อหลวม', 'อื่น ๆ (เขียนรายละเอียด)'];
 const opts = arr => arr.map(v => `<option value="${v}">${v || 'เลือก'}</option>`).join('');
-$('tbE').innerHTML = EKEYS.map(k => `<tr><td class="l">${EROWS[k][0]}</td><td><select id="e_${k}_rule">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_res">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_rep">${opts(EROWS[k][1])}</select></td><td class="l">${ESIM[k]}</td><td id="e_${k}_match">-</td><td><select id="e_${k}_cause">${opts(CAUSES)}</select><input id="e_${k}_note" placeholder="รายละเอียด" style="width:140px;margin-top:4px"></td></tr>`).join('');
+$('tbE').innerHTML = EKEYS.map(k => `<tr><td class="l">${EROWS[k][0]}</td><td><select id="e_${k}_rule">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_res">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_rep">${opts(EROWS[k][1])}</select></td><td class="l" style="min-width:104px"><span id="e_${k}_sim" hidden>${ESIM[k]}</span><span id="e_${k}_simH" class="si">แสดงหลังเลือกผลจริง</span></td><td id="e_${k}_match">-</td><td><select id="e_${k}_cause" style="max-width:185px">${opts(CAUSES)}</select><input id="e_${k}_note" placeholder="รายละเอียด" style="width:140px;margin-top:4px"></td></tr>`).join('');
+function renderESim() {      // the simulation's result for a row appears after that row's real result is chosen
+  EKEYS.forEach(k => { const seen = !!$(`e_${k}_res`).value; $(`e_${k}_sim`).hidden = !seen; $(`e_${k}_simH`).hidden = seen; });
+  const all = EKEYS.every(k => $(`e_${k}_res`).value); qsa('.eAll').forEach(e => e.hidden = !all); qsa('.eAllH').forEach(e => e.hidden = all);
+}
+$('tbE').addEventListener('change', renderESim);
 const EFIELDS = ['rule', 'res', 'rep', 'cause', 'note'];
 EKEYS.forEach(k => EFIELDS.forEach(f => { const el = $(`e_${k}_${f}`); if (el) el.addEventListener('change', () => { D.exp[k][f] = el.value; save(); renderE(); renderStatus(); }); }));
 const VKEYS = ['vpA', 'vsA', 'vpB', 'vsB', 'vpC', 'vsC', 'vsD', 'vsDd'];
@@ -1319,6 +1326,7 @@ function renderE() {
   qsa('.chk').forEach(c => c.checked = !!D.exp.chk[+c.dataset.i]); $('eOther').checked = !!D.exp.other; $('eOtherGroup').value = D.exp.otherGroup || '';
   $('eExpl').value = D.eExpl; renderECalc();
   D.ai.flags.forEach((f, i) => { $('aiF' + i).checked = f; $('aiS' + i).value = D.ai.sim[i]; $('aiR' + i).value = D.ai.real[i]; $('aiEv' + i).classList.toggle('hide', !f); });
+  renderESim();
 }
 const AI_SENT = ['หม้อแปลงมีขดลวด 2 ขดพันบนแกนเหล็กเดียวกัน ฟลักซ์ที่เปลี่ยนจากขดปฐมภูมิผ่านแกนเหล็กไปเหนี่ยวนำให้เกิดอีเอ็มเอฟในขดทุติยภูมิ', 'อะแดปเตอร์แกนเหล็กใช้กับไฟตรงจากแบตเตอรี่ได้เช่นกัน เพียงแต่แรงดันที่ได้จะน้อยกว่าตอนใช้ไฟกระแสสลับเล็กน้อย', 'หม้อแปลงขึ้นที่เพิ่มแรงดันเป็น 10 เท่า จะให้กำลังไฟฟ้าออกมามากขึ้น 10 เท่าด้วย จึงช่วยให้โรงไฟฟ้าใช้เชื้อเพลิงน้อยลง', 'กระแสไฟฟ้าไหลผ่านแกนเหล็กจากขดปฐมภูมิไปยังขดทุติยภูมิ แกนเหล็กจึงต้องเป็นตัวนำไฟฟ้าที่ดี'];
 $('aiBox').innerHTML = AI_SENT.map((s, i) => `<div class="q"><div class="sentence"><input type="checkbox" id="aiF${i}"><label for="aiF${i}" style="font-weight:400">ประโยคที่ ${i + 1}: "${s}" <span class="si">(ทำเครื่องหมายถ้าผิด)</span></label></div><div id="aiEv${i}" class="grid2 hide"><div><label>หลักฐานจากการจำลอง</label><textarea id="aiS${i}"></textarea></div><div><label>หลักฐานจากการทดลอง</label><textarea id="aiR${i}"></textarea></div></div></div>`).join('');
@@ -1432,7 +1440,7 @@ function goalParts(u) { const a = !!(u && u.pre !== '' && u.target !== '' && u.c
 function renderGoalShow() {
   const g = myGoal();
   if (!signedIn()) { $('goalShow').textContent = 'ลงชื่อเข้าใช้เพื่อดูเป้าหมายที่ตั้งไว้'; return; }
-  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากใบตั้งเป้าหมายของตนเอง'; return; }
+  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากที่เขียนไว้ในชุดกิจกรรมเล่มที่ 1'; return; }
   const p = goalParts(g);
   $('goalShow').innerHTML = `คะแนนก่อนเรียน ${esc(g.pre) || '-'} → เป้าหมายหลังเรียน <b>${esc(g.target) || '-'}</b>/30 · เรื่องที่อยากเข้าใจ: ${esc(g.concept) || '-'} · ทักษะที่จะฝึก: ${esc(g.skill) || '-'} · งานรวบยอด: ${esc(g.who) || '-'} · ${esc(g.topic) || '-'}<br>ส่วนที่ 1 ${p.a ? '✓ ครบ' : 'ยังไม่ครบ'} · ส่วนที่ 2 ${p.b ? '✓ ครบ' : 'ยังไม่ครบ ให้ทำต่อในสื่อแผนที่ 1 แท็บ R'} · ถามตนเอง: แผนนี้ช่วยให้เข้าใกล้เป้าหมายอย่างไร`;
 }

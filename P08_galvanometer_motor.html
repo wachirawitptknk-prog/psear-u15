@@ -623,6 +623,7 @@ var AP = (function () {
 
 <!-- ===== S ===== -->
 <section class="panel card" id="panelS">
+  <div class="note" id="sGate" hidden>ยังไม่ได้ล็อกคำทำนาย ให้กลับไปล็อกคำทำนายในแท็บ P ก่อนเริ่มจำลอง เพื่อให้เทียบผลกับความคิดเดิมของตนเองได้</div>
   <h2>ขั้นที่ 2 จำลอง</h2>
   <div class="row" style="margin-bottom:8px">
     <b>ตั้งค่าภารกิจ (F9):</b>
@@ -914,6 +915,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
+  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
 }
 $('btnLockP').onclick = () => {
@@ -1351,7 +1353,7 @@ function goalParts(u) { const a = !!(u && u.pre !== '' && u.pre != null && u.tar
 function renderGoalShow() {
   const g = myGoal();
   if (!signedIn()) { $('goalShow').textContent = 'ลงชื่อเข้าใช้เพื่อดูเป้าหมายที่ตั้งไว้'; return; }
-  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากใบตั้งเป้าหมายของตนเอง'; return; }
+  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากที่เขียนไว้ในชุดกิจกรรมเล่มที่ 1'; return; }
   const q = goalParts(g);
   $('goalShow').innerHTML = `คะแนนก่อนเรียน ${esc(g.pre) || '-'} → เป้าหมายหลังเรียน <b>${esc(g.target) || '-'}</b>/30 · เรื่องที่อยากเข้าใจ: ${esc(g.concept) || '-'} · ทักษะที่จะฝึก: ${esc(g.skill) || '-'} · งานรวบยอด: ${esc(g.who) || '-'} · ${esc(g.topic) || '-'}<br>ส่วนที่ 1 ${q.a ? '✓ ครบ' : 'ยังไม่ครบ'} · ส่วนที่ 2 ${q.b ? '✓ ครบ' : 'ยังไม่ครบ ให้ทำต่อในสื่อแผนที่ 1'}`;
 }

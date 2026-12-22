@@ -590,7 +590,7 @@ var AP = (function () {
     <span id="signinStatus" class="status"></span>
     <button id="btnNewUser" class="d" style="margin-left:auto">ผู้ใช้คนใหม่ (ล้างข้อมูลเครื่องนี้)</button>
   </div>
-  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: กฎการเหนี่ยวนำของฟาราเดย์ <b>ε = −NΔΦ/Δt</b> อีเอ็มเอฟเหนี่ยวนำเกิดเมื่อฟลักซ์ที่ผ่านขดลวดเปลี่ยน (แผนที่ 9) · กระแสในลวดสร้างสนามแม่เหล็ก (แผนที่ 3) · ไฟฟ้าในบ้านเป็นไฟฟ้ากระแสสลับ 50 Hz กระแสกลับทิศ 100 ครั้งต่อวินาที · มอเตอร์ที่กำลังหมุนเป็นเครื่องกำเนิดไฟฟ้าไปด้วย (แผนที่ 10) จึงเกิด<b>อีเอ็มเอฟย้อนกลับ εb</b> ที่ต้านแรงดันที่จ่ายให้มอเตอร์ · กระแสผ่านมอเตอร์ <b>I = (V − εb)/R</b> · หน่วย SI: กระแส แอมแปร์ (A) 1 mA = 10⁻³ A · อีเอ็มเอฟและแรงดัน โวลต์ (V) 1 mV = 10⁻³ V · ความต้านทาน โอห์ม (Ω) · อัตราเร็วเชิงมุม ω เรเดียนต่อวินาที (rad/s) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
+  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: กฎการเหนี่ยวนำของฟาราเดย์ <b>ε = −NΔΦ/Δt</b> อีเอ็มเอฟเหนี่ยวนำเกิดเมื่อฟลักซ์ที่ผ่านขดลวดเปลี่ยน (แผนที่ 9) · กระแสในลวดสร้างสนามแม่เหล็ก (แผนที่ 3) · ไฟฟ้าในบ้านเป็นไฟฟ้ากระแสสลับ 50 Hz กระแสกลับทิศ 100 ครั้งต่อวินาที<span class="fLock" hidden> · มอเตอร์ที่กำลังหมุนเป็นเครื่องกำเนิดไฟฟ้าไปด้วย (แผนที่ 10) จึงเกิด<b>อีเอ็มเอฟย้อนกลับ εb</b> ที่ต้านแรงดันที่จ่ายให้มอเตอร์ · กระแสผ่านมอเตอร์ <b>I = (V − εb)/R</b></span><span class="fHint"> · หลักของอีเอ็มเอฟย้อนกลับจะแสดงในกรอบนี้หลังล็อกคำทำนาย</span> · หน่วย SI: กระแส แอมแปร์ (A) 1 mA = 10⁻³ A · อีเอ็มเอฟและแรงดัน โวลต์ (V) 1 mV = 10⁻³ V · ความต้านทาน โอห์ม (Ω) · อัตราเร็วเชิงมุม ω เรเดียนต่อวินาที (rad/s) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -632,6 +632,7 @@ var AP = (function () {
 
 <!-- ===== S ===== -->
 <section class="panel card" id="panelS">
+  <div class="note" id="sGate" hidden>ยังไม่ได้ล็อกคำทำนาย ให้กลับไปล็อกคำทำนายในแท็บ P ก่อนเริ่มจำลอง เพื่อให้เทียบผลกับความคิดเดิมของตนเองได้</div>
   <h2>ขั้นที่ 2 จำลอง</h2>
   <div class="row" style="margin-bottom:8px">
     <b>ภารกิจ:</b>
@@ -711,13 +712,13 @@ var AP = (function () {
     <thead><tr><th class="l">การทดลอง</th><th>ฉันคาดไว้ก่อนทำ</th><th>ผลจริง (ครั้งที่ 1)</th><th>ผลซ้ำ (ครั้งที่ 2)</th><th class="l">การจำลองบอกว่า</th><th>ตรงหรือไม่ (สื่อตรวจจากรูปแบบ)</th><th>สาเหตุที่ต่าง (ถ้ามี)</th></tr></thead>
     <tbody id="tbE"></tbody></table></div>
   <div class="row" style="margin-top:6px"><b>ค่าที่อ่านได้จากมัลติมิเตอร์ (V):</b> <label>(ก) หลอด หมุนอิสระ <input id="e_vLampFree" style="width:70px"></label> <label>(ข) หลอด จับแกน <input id="e_vLampHeld" style="width:70px"></label> <label>(ง) มอเตอร์ หมุนอิสระ <input id="e_vMotFree" style="width:70px"></label> <label>(ง) มอเตอร์ จับแกน <input id="e_vMotHeld" style="width:70px"></label> <label>(จ) ขั้วมอเตอร์ ปั่นด้วยนิ้ว <input id="e_vGen" style="width:70px"></label></div>
-  <div class="si">สื่อตรวจ "ตรงหรือไม่" จากผลครั้งที่ 1: (ก) หลอดหรี่หรือไม่สว่าง มอเตอร์หมุนเร็ว · (ข) หลอดสว่างกว่า (ก) · (ค) ความสว่างอยู่ระหว่าง (ก) กับ (ข) · (ง) แรงดันคร่อมมอเตอร์ตอนหมุนอิสระมากกว่าตอนจับแกน · (จ) อ่านค่าได้ ปั่นเร็วค่ามากขึ้น</div>
+  <div class="si">สื่อตรวจ "ตรงหรือไม่" จากผลครั้งที่ 1<span class="eAll" hidden>: (ก) หลอดหรี่หรือไม่สว่าง มอเตอร์หมุนเร็ว · (ข) หลอดสว่างกว่า (ก) · (ค) ความสว่างอยู่ระหว่าง (ก) กับ (ข) · (ง) แรงดันคร่อมมอเตอร์ตอนหมุนอิสระมากกว่าตอนจับแกน · (จ) อ่านค่าได้ ปั่นเร็วค่ามากขึ้น</span><span class="eAllH"> เกณฑ์ที่ใช้เทียบจะแสดงหลังเลือกผลจริงครบทุกกรณี</span></div>
   <div class="row" style="margin-top:6px"><label><input type="checkbox" id="eOther"> ใช้ข้อมูลของกลุ่มอื่น (ระบุกลุ่ม)</label> <input id="eOtherGroup" style="width:80px"></div>
   <div class="q"><b>ตรวจการทดลองของฉัน (P11.1)</b>
     <label class="opt"><input type="checkbox" class="chk" data-i="0"> บอกผลที่คาดก่อนทำทุกกรณี</label>
     <label class="opt"><input type="checkbox" class="chk" data-i="1"> ทำทุกกรณี 2 ครั้ง</label>
-    <label class="opt"><input type="checkbox" class="chk" data-i="2"> จับแกนแล้วหลอดสว่างขึ้น และแรงดันคร่อมมอเตอร์ลดลง</label>
-    <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายได้ว่าทำไมมอเตอร์ที่หมุนอยู่มีกระแสน้อยกว่ามอเตอร์ที่ถูกจับแกน</label>
+    <label class="opt"><input type="checkbox" class="chk" data-i="2"> เทียบความสว่างของหลอดและแรงดันคร่อมมอเตอร์ตอนหมุนอิสระกับตอนจับแกน</label>
+    <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายได้ว่ากระแสในมอเตอร์ที่หมุนอยู่กับมอเตอร์ที่ถูกจับแกนต่างกันอย่างไร เพราะอะไร</label>
     <div class="si">ครูตรวจตารางผลในใบกิจกรรมซ้ำอีกครั้ง ช่องนี้เป็นการตรวจตนเอง</div>
   </div>
   <h3>ตรวจคำตอบ AI</h3>
@@ -1004,6 +1005,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
+  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1336,7 +1338,12 @@ const ESIM = {
 };
 const CAUSES = ['', 'ไม่มี (ผลตรงกัน)', 'ถ่านอ่อน', 'สายต่อหลวม', 'จับแกนไม่สนิท มอเตอร์ยังหมุน', 'มอเตอร์ไม่เริ่มหมุนเอง', 'ตั้งมัลติมิเตอร์ผิดย่าน', 'อื่น ๆ (เขียนรายละเอียด)'];
 const opts = arr => arr.map(v => `<option value="${v}">${v || 'เลือก'}</option>`).join('');
-$('tbE').innerHTML = EKEYS.map(k => `<tr><td class="l">${EROWS[k][0]}</td><td><select id="e_${k}_rule">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_res">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_rep">${opts(EROWS[k][1])}</select></td><td class="l">${ESIM[k]}</td><td id="e_${k}_match">-</td><td><select id="e_${k}_cause">${opts(CAUSES)}</select><input id="e_${k}_note" placeholder="รายละเอียด" style="width:140px;margin-top:4px"></td></tr>`).join('');
+$('tbE').innerHTML = EKEYS.map(k => `<tr><td class="l">${EROWS[k][0]}</td><td><select id="e_${k}_rule">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_res">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_rep">${opts(EROWS[k][1])}</select></td><td class="l" style="min-width:104px"><span id="e_${k}_sim" hidden>${ESIM[k]}</span><span id="e_${k}_simH" class="si">แสดงหลังเลือกผลจริง</span></td><td id="e_${k}_match">-</td><td><select id="e_${k}_cause" style="max-width:185px">${opts(CAUSES)}</select><input id="e_${k}_note" placeholder="รายละเอียด" style="width:140px;margin-top:4px"></td></tr>`).join('');
+function renderESim() {      // the simulation's result for a row appears after that row's real result is chosen
+  EKEYS.forEach(k => { const seen = !!$(`e_${k}_res`).value; $(`e_${k}_sim`).hidden = !seen; $(`e_${k}_simH`).hidden = seen; });
+  const all = EKEYS.every(k => $(`e_${k}_res`).value); qsa('.eAll').forEach(e => e.hidden = !all); qsa('.eAllH').forEach(e => e.hidden = all);
+}
+$('tbE').addEventListener('change', renderESim);
 const EFIELDS = ['rule', 'res', 'rep', 'cause', 'note'];
 EKEYS.forEach(k => EFIELDS.forEach(f => { const el = $(`e_${k}_${f}`); if (el) el.addEventListener('change', () => { D.exp[k][f] = el.value; save(); renderE(); renderStatus(); }); }));
 const VKEYS = ['vLampFree', 'vLampHeld', 'vMotFree', 'vMotHeld', 'vGen'];
@@ -1355,6 +1362,7 @@ function renderE() {
   qsa('.chk').forEach(c => c.checked = !!D.exp.chk[+c.dataset.i]); $('eOther').checked = !!D.exp.other; $('eOtherGroup').value = D.exp.otherGroup || '';
   $('eExpl').value = D.eExpl;
   D.ai.flags.forEach((f, i) => { $('aiF' + i).checked = f; $('aiS' + i).value = D.ai.sim[i]; $('aiR' + i).value = D.ai.real[i]; $('aiEv' + i).classList.toggle('hide', !f); });
+  renderESim();
 }
 const AI_SENT = ['เครื่องตัดไฟรั่วพิกัด 30 mA จะตัดไฟทันทีเมื่อร้านค้าใช้กระแสรวมเกิน 30 mA', 'สายไปและสายกลับผ่านแกนรูปวงแหวนอันเดียวกัน และมีขดลวดตรวจจับพันอยู่บนแกนนั้น', 'ขณะไม่มีไฟรั่ว สนามแม่เหล็กจากสายไปและสายกลับเสริมกัน ขดลวดตรวจจับจึงมีอีเอ็มเอฟตลอดเวลา', 'มอเตอร์ที่ถูกจับแกนไว้ไม่หมุน จึงมีกระแสผ่านน้อยกว่าตอนที่หมุนอยู่'];
 $('aiBox').innerHTML = AI_SENT.map((s, i) => `<div class="q"><div class="sentence"><input type="checkbox" id="aiF${i}"><label for="aiF${i}" style="font-weight:400">ประโยคที่ ${i + 1}: "${s}" <span class="si">(ทำเครื่องหมายถ้าผิด)</span></label></div><div id="aiEv${i}" class="grid2 hide"><div><label>หลักฐานจากการจำลอง</label><textarea id="aiS${i}"></textarea></div><div><label>หลักฐานจากการทดลอง</label><textarea id="aiR${i}"></textarea></div></div></div>`).join('');
@@ -1466,7 +1474,7 @@ function goalParts(u) { const a = !!(u && u.pre !== '' && u.target !== '' && u.c
 function renderGoalShow() {
   const g = myGoal();
   if (!signedIn()) { $('goalShow').textContent = 'ลงชื่อเข้าใช้เพื่อดูเป้าหมายที่ตั้งไว้'; return; }
-  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากใบตั้งเป้าหมายของตนเอง'; return; }
+  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากที่เขียนไว้ในชุดกิจกรรมเล่มที่ 1'; return; }
   const p = goalParts(g);
   $('goalShow').innerHTML = `คะแนนก่อนเรียน ${esc(g.pre) || '-'} → เป้าหมายหลังเรียน <b>${esc(g.target) || '-'}</b>/30 · เรื่องที่อยากเข้าใจ: ${esc(g.concept) || '-'} · ทักษะที่จะฝึก: ${esc(g.skill) || '-'} · งานรวบยอด: ${esc(g.who) || '-'} · ${esc(g.topic) || '-'}<br>ส่วนที่ 1 ${p.a ? '✓ ครบ' : 'ยังไม่ครบ'} · ส่วนที่ 2 ${p.b ? '✓ ครบ' : 'ยังไม่ครบ ให้ทำต่อในสื่อแผนที่ 1 แท็บ R'} · ถามตนเอง: แผนนี้ช่วยให้เข้าใกล้เป้าหมายอย่างไร`;
 }

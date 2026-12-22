@@ -627,6 +627,7 @@ var AP = (function () {
 
 <!-- ===== S ===== -->
 <section class="panel card" id="panelS">
+  <div class="note" id="sGate" hidden>ยังไม่ได้ล็อกคำทำนาย ให้กลับไปล็อกคำทำนายในแท็บ P ก่อนเริ่มจำลอง เพื่อให้เทียบผลกับความคิดเดิมของตนเองได้</div>
   <h2>ขั้นที่ 2 จำลอง</h2>
   <div class="row" style="margin-bottom:8px">
     <b>ภารกิจ:</b>
@@ -963,6 +964,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
+  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
 }
 $('btnLockP').onclick = () => {

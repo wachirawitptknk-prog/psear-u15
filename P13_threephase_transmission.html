@@ -589,7 +589,7 @@ var AP = (function () {
     <span id="signinStatus" class="status"></span>
     <button id="btnNewUser" class="d" style="margin-left:auto">ผู้ใช้คนใหม่ (ล้างข้อมูลเครื่องนี้)</button>
   </div>
-  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: <b>เครื่องกำเนิดไฟฟ้ากระแสสลับ 3 เฟส</b> มีขดลวด 3 ชุดวางห่างกัน 120° รอบแม่เหล็กที่หมุน (แม่เหล็กหมุน ขดลวดอยู่กับที่) อีเอ็มเอฟของแต่ละชุดเป็นไซน์ที่มีค่าสูงสุดเท่ากัน <b>e_A = E0 sin ωt · e_B = E0 sin(ωt − 120°) · e_C = E0 sin(ωt − 240°)</b> ต่างเฟสกัน 120° ถึงค่าสูงสุดห่างกัน T/3 · โหลดสมดุล ผลรวมกระแสทั้งสามเฟสเป็นศูนย์ทุกขณะ จึงใช้สาย 4 เส้น (สายเฟส 3 เส้น สายนิวทรัล 1 เส้น) แทน 6 เส้น และกำลังรวมคงตัว · <b>การส่งกำลังไฟฟ้า</b> P ผ่านสายที่มีความต้านทานรวม R ด้วยแรงดัน V: กระแสในสาย <b>I = P/V</b> แรงดันตกคร่อมสาย <b>ΔV = IR</b> กำลังที่สูญเสียเป็นความร้อนในสาย <b>P_สูญเสีย = I²R = ΔV²/R</b> · หน่วย SI: แรงดัน โวลต์ (V) กระแส แอมแปร์ (A) ความต้านทาน โอห์ม (Ω) กำลัง วัตต์ (W) 1 kW = 10³ W เวลา วินาที (s) 1 ms = 10⁻³ s ความถี่ เฮิรตซ์ (Hz) มุมเฟส องศา (°) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
+  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: <b>เครื่องกำเนิดไฟฟ้ากระแสสลับ 3 เฟส</b> มีขดลวด 3 ชุดวางห่างกัน 120° รอบแม่เหล็กที่หมุน (แม่เหล็กหมุน ขดลวดอยู่กับที่) อีเอ็มเอฟของแต่ละชุดเป็นไซน์ที่มีค่าสูงสุดเท่ากัน <b>e_A = E0 sin ωt · e_B = E0 sin(ωt − 120°) · e_C = E0 sin(ωt − 240°)</b> ต่างเฟสกัน 120° ถึงค่าสูงสุดห่างกัน T/3 · โหลดสมดุล ผลรวมกระแสทั้งสามเฟสเป็นศูนย์ทุกขณะ จึงใช้สาย 4 เส้น (สายเฟส 3 เส้น สายนิวทรัล 1 เส้น) แทน 6 เส้น และกำลังรวมคงตัว<span class="fLock" hidden> · <b>การส่งกำลังไฟฟ้า</b> P ผ่านสายที่มีความต้านทานรวม R ด้วยแรงดัน V: กระแสในสาย <b>I = P/V</b> แรงดันตกคร่อมสาย <b>ΔV = IR</b> กำลังที่สูญเสียเป็นความร้อนในสาย <b>P_สูญเสีย = I²R = ΔV²/R</b></span><span class="fHint"> · สูตรของการส่งกำลังไฟฟ้าจะแสดงในกรอบนี้หลังล็อกคำทำนาย</span> · หน่วย SI: แรงดัน โวลต์ (V) กระแส แอมแปร์ (A) ความต้านทาน โอห์ม (Ω) กำลัง วัตต์ (W) 1 kW = 10³ W เวลา วินาที (s) 1 ms = 10⁻³ s ความถี่ เฮิรตซ์ (Hz) มุมเฟส องศา (°) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -631,6 +631,7 @@ var AP = (function () {
 
 <!-- ===== S ===== -->
 <section class="panel card" id="panelS">
+  <div class="note" id="sGate" hidden>ยังไม่ได้ล็อกคำทำนาย ให้กลับไปล็อกคำทำนายในแท็บ P ก่อนเริ่มจำลอง เพื่อให้เทียบผลกับความคิดเดิมของตนเองได้</div>
   <h2>ขั้นที่ 2 จำลอง</h2>
   <div class="row" style="margin-bottom:8px">
     <b>ภารกิจ:</b>
@@ -710,13 +711,13 @@ var AP = (function () {
     <tbody id="tbE"></tbody></table></div>
   <div class="row" style="margin-top:6px"><b>ค่าที่อ่านได้ (ครั้งที่ 1, ย่าน AC V):</b> <label>(ก) คร่อมหลอด <input id="e_vA" style="width:56px"> V</label> <label>(ข) คร่อมตัวต้านทาน <input id="e_vBl" style="width:56px"> V คร่อมหลอด <input id="e_vBb" style="width:56px"> V</label> <label>(ค) คร่อมหลอด <input id="e_vC" style="width:56px"> V</label> <label>(ง) คร่อมตัวต้านทาน <input id="e_vDl" style="width:56px"> V คร่อมหลอด <input id="e_vDb" style="width:56px"> V</label> <label>ความต้านทานของตัวต้านทาน R <input id="e_rL" style="width:56px"> Ω</label></div>
   <div class="si" id="eCalc" style="margin-top:4px"></div>
-  <div class="si">สื่อตรวจ "ตรงหรือไม่" จากผลครั้งที่ 1: (ก) หลอด 6 V สว่างปกติ · (ข) หลอดหรี่ลงชัดเจน มีแรงดันตกคร่อมตัวต้านทาน · (ค) หลอด 12 V สว่างปกติ · (ง) หรี่ลงเล็กน้อย แรงดันตกคร่อมตัวต้านทานน้อยกว่า (ข) · (จ) ระบบ 12 V สูญเสียในตัวต้านทานน้อยกว่า · ตัวเลขจริงของแต่ละกลุ่มต่างกันได้ (ความต้านทานของหลอดเปลี่ยนตามอุณหภูมิ อัตราส่วนจึงอาจไม่ใช่ 1/4 พอดี) ครูดูตัวเลขในใบกิจกรรม</div>
+  <div class="si">สื่อตรวจ "ตรงหรือไม่" จากผลครั้งที่ 1<span class="eAll" hidden>: (ก) หลอด 6 V สว่างปกติ · (ข) หลอดหรี่ลงชัดเจน มีแรงดันตกคร่อมตัวต้านทาน · (ค) หลอด 12 V สว่างปกติ · (ง) หรี่ลงเล็กน้อย แรงดันตกคร่อมตัวต้านทานน้อยกว่า (ข) · (จ) ระบบ 12 V สูญเสียในตัวต้านทานน้อยกว่า · ตัวเลขจริงของแต่ละกลุ่มต่างกันได้ (ความต้านทานของหลอดเปลี่ยนตามอุณหภูมิ อัตราส่วนจึงอาจไม่ใช่ 1/4 พอดี)</span><span class="eAllH"> เกณฑ์ที่ใช้เทียบจะแสดงหลังเลือกผลจริงครบทุกกรณี</span> ครูดูตัวเลขในใบกิจกรรม</div>
   <div class="row" style="margin-top:6px"><label><input type="checkbox" id="eOther"> ใช้ข้อมูลของกลุ่มอื่น (ระบุกลุ่ม)</label> <input id="eOtherGroup" style="width:80px"></div>
   <div class="q"><b>ตรวจการทดลองของฉัน (P13.1)</b>
     <label class="opt"><input type="checkbox" class="chk" data-i="0"> บอกผลที่คาดก่อนทำทุกกรณี</label>
     <label class="opt"><input type="checkbox" class="chk" data-i="1"> ทำทุกกรณี 2 ครั้ง</label>
     <label class="opt"><input type="checkbox" class="chk" data-i="2"> คำนวณกำลังที่สูญเสียในตัวต้านทานของ (ข) และ (ง) แล้วเทียบกัน</label>
-    <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายได้ว่าทำไมระบบ 12 V สูญเสียน้อยกว่า โดยอ้างกระแสในตัวต้านทาน</label>
+    <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายได้ว่าระบบ 6 V กับ 12 V สูญเสียในตัวต้านทานต่างกันอย่างไร โดยอ้างกระแสในตัวต้านทาน</label>
     <div class="si">ครูตรวจตารางผลในใบกิจกรรมซ้ำอีกครั้ง ช่องนี้เป็นการตรวจตนเอง</div>
   </div>
   <h3>ตรวจคำตอบ AI</h3>
@@ -991,6 +992,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
+  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1269,7 +1271,12 @@ const ESIM = {
 };
 const CAUSES = ['', 'ไม่มี (ผลตรงกัน)', 'ตั้งมัลติมิเตอร์ผิดย่าน', 'วัดผิดจุด (คร่อมตัวต้านทานกับคร่อมหลอดสลับกัน)', 'หลอด 6 V กับ 12 V กำลังไม่เท่ากัน', 'แรงดันจริงของหม้อแปลงต่างจากป้าย', 'สายต่อหลวม', 'อื่น ๆ (เขียนรายละเอียด)'];
 const opts = arr => arr.map(v => `<option value="${v}">${v || 'เลือก'}</option>`).join('');
-$('tbE').innerHTML = EKEYS.map(k => `<tr><td class="l">${EROWS[k][0]}</td><td><select id="e_${k}_rule">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_res">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_rep">${opts(EROWS[k][1])}</select></td><td class="l">${ESIM[k]}</td><td id="e_${k}_match">-</td><td><select id="e_${k}_cause">${opts(CAUSES)}</select><input id="e_${k}_note" placeholder="รายละเอียด" style="width:140px;margin-top:4px"></td></tr>`).join('');
+$('tbE').innerHTML = EKEYS.map(k => `<tr><td class="l">${EROWS[k][0]}</td><td><select id="e_${k}_rule">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_res">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_rep">${opts(EROWS[k][1])}</select></td><td class="l" style="min-width:104px"><span id="e_${k}_sim" hidden>${ESIM[k]}</span><span id="e_${k}_simH" class="si">แสดงหลังเลือกผลจริง</span></td><td id="e_${k}_match">-</td><td><select id="e_${k}_cause" style="max-width:185px">${opts(CAUSES)}</select><input id="e_${k}_note" placeholder="รายละเอียด" style="width:140px;margin-top:4px"></td></tr>`).join('');
+function renderESim() {      // the simulation's result for a row appears after that row's real result is chosen
+  EKEYS.forEach(k => { const seen = !!$(`e_${k}_res`).value; $(`e_${k}_sim`).hidden = !seen; $(`e_${k}_simH`).hidden = seen; });
+  const all = EKEYS.every(k => $(`e_${k}_res`).value); qsa('.eAll').forEach(e => e.hidden = !all); qsa('.eAllH').forEach(e => e.hidden = all);
+}
+$('tbE').addEventListener('change', renderESim);
 const EFIELDS = ['rule', 'res', 'rep', 'cause', 'note'];
 EKEYS.forEach(k => EFIELDS.forEach(f => { const el = $(`e_${k}_${f}`); if (el) el.addEventListener('change', () => { D.exp[k][f] = el.value; save(); renderE(); renderStatus(); }); }));
 const VKEYS = ['vA', 'vBl', 'vBb', 'vC', 'vDl', 'vDb', 'rL'];
@@ -1296,6 +1303,7 @@ function renderE() {
   qsa('.chk').forEach(c => c.checked = !!D.exp.chk[+c.dataset.i]); $('eOther').checked = !!D.exp.other; $('eOtherGroup').value = D.exp.otherGroup || '';
   $('eExpl').value = D.eExpl; renderECalc();
   D.ai.flags.forEach((f, i) => { $('aiF' + i).checked = f; $('aiS' + i).value = D.ai.sim[i]; $('aiR' + i).value = D.ai.real[i]; $('aiEv' + i).classList.toggle('hide', !f); });
+  renderESim();
 }
 const AI_SENT = ['เครื่องกำเนิดไฟฟ้า 3 เฟสมีขดลวด 3 ชุดวางทำมุมกัน 120° อีเอ็มเอฟของแต่ละชุดจึงต่างเฟสกัน 120°', 'อีเอ็มเอฟของทั้ง 3 เฟสถึงค่าสูงสุดพร้อมกัน กำลังรวมจึงขึ้นลงแรงกว่าไฟ 1 เฟส 3 เท่า', 'ยิ่งส่งด้วยแรงดันสูง สายส่งยิ่งร้อนและสูญเสียมาก เพราะกำลังสูญเสียเท่ากับ V²/R เมื่อ V คือแรงดันที่ส่ง', 'ถ้าไม่ต้องการลงทุนหม้อแปลง ก็ส่งไฟ 230 V ไปโรงสีที่อยู่ไกลหลายกิโลเมตรได้ ปลายสายยังได้ 230 V เท่าเดิม'];
 $('aiBox').innerHTML = AI_SENT.map((s, i) => `<div class="q"><div class="sentence"><input type="checkbox" id="aiF${i}"><label for="aiF${i}" style="font-weight:400">ประโยคที่ ${i + 1}: "${s}" <span class="si">(ทำเครื่องหมายถ้าผิด)</span></label></div><div id="aiEv${i}" class="grid2 hide"><div><label>หลักฐานจากการจำลอง</label><textarea id="aiS${i}"></textarea></div><div><label>หลักฐานจากการทดลอง</label><textarea id="aiR${i}"></textarea></div></div></div>`).join('');
@@ -1405,7 +1413,7 @@ function goalParts(u) { const a = !!(u && u.pre !== '' && u.target !== '' && u.c
 function renderGoalShow() {
   const g = myGoal();
   if (!signedIn()) { $('goalShow').textContent = 'ลงชื่อเข้าใช้เพื่อดูเป้าหมายที่ตั้งไว้'; return; }
-  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากใบตั้งเป้าหมายของตนเอง'; return; }
+  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากที่เขียนไว้ในชุดกิจกรรมเล่มที่ 1'; return; }
   const p = goalParts(g);
   $('goalShow').innerHTML = `คะแนนก่อนเรียน ${esc(g.pre) || '-'} → เป้าหมายหลังเรียน <b>${esc(g.target) || '-'}</b>/30 · เรื่องที่อยากเข้าใจ: ${esc(g.concept) || '-'} · ทักษะที่จะฝึก: ${esc(g.skill) || '-'} · งานรวบยอด: ${esc(g.who) || '-'} · ${esc(g.topic) || '-'}<br>ส่วนที่ 1 ${p.a ? '✓ ครบ' : 'ยังไม่ครบ'} · ส่วนที่ 2 ${p.b ? '✓ ครบ' : 'ยังไม่ครบ ให้ทำต่อในสื่อแผนที่ 1 แท็บ R'} · ถามตนเอง: แผนนี้ช่วยให้เข้าใกล้เป้าหมายอย่างไร`;
 }

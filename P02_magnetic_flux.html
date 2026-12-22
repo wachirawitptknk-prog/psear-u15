@@ -610,11 +610,12 @@ var AP = (function () {
     <div class="row" style="margin-top:6px"><label>1 cm² = <input id="rvA" type="text" style="width:120px"> m²</label><span id="rvAinfo" class="si"></span></div>
   </div>
   <p>ร้านค้าในตลาดท่าเสด็จติดสัญญาณเตือนที่ประตูตู้แช่ (สถานการณ์สมมติ): แม่เหล็กติดที่ขอบประตู ขดลวดรับสัญญาณติดที่ขอบตู้ เมื่อประตูปิดสนิท ระนาบขดลวดตั้งฉากกับสนามจากแม่เหล็ก</p>
+  <p class="si">ขดลวดในคำทำนายและภารกิจ S1 เป็นแบบจำลองสำหรับคิดเรื่องฟลักซ์ ส่วนตัวรับสัญญาณที่ใช้ในภารกิจ S2 และการทดลองจริงคือรีดสวิตช์</p>
   <canvas id="cvP" width="980" height="220"></canvas>
   <div class="q">
     <b>ชั้นที่ 1</b> ถ้าประตูเปิดจนระนาบขดลวดทำมุม 60° กับสนาม โดยสมมติว่าขนาดของสนามเท่าเดิม ฟลักซ์ผ่านขดลวดเป็นกี่เท่าของตอนปิดสนิท
     <label class="opt"><input type="radio" name="pChoice" value="ก"> ก. 0.50 เท่า เพราะ cos 60° = 0.50</label>
-    <label class="opt"><input type="radio" name="pChoice" value="ข"> ข. 0.87 เท่า</label>
+    <label class="opt"><input type="radio" name="pChoice" value="ข"> ข. 0.87 เท่า เพราะ sin 60° = 0.87</label>
     <label class="opt"><input type="radio" name="pChoice" value="ค"> ค. เท่าเดิม เพราะสนามมีขนาดเท่าเดิม</label>
     <label class="opt"><input type="radio" name="pChoice" value="ง"> ง. เป็นศูนย์ เพราะระนาบขดลวดไม่ตั้งฉากกับสนามแล้ว</label>
   </div>
@@ -631,6 +632,7 @@ var AP = (function () {
 
 <!-- ===== S ===== -->
 <section class="panel card" id="panelS">
+  <div class="note" id="sGate" hidden>ยังไม่ได้ล็อกคำทำนาย ให้กลับไปล็อกคำทำนายในแท็บ P ก่อนเริ่มจำลอง เพื่อให้เทียบผลกับความคิดเดิมของตนเองได้</div>
   <h2>ขั้นที่ 2 จำลอง</h2>
   <div class="row" style="margin-bottom:8px">
     <b>ภารกิจ:</b>
@@ -946,7 +948,7 @@ function renderStatus() {
 /* ---------- P: review + locked two-tier prediction (F2) ---------- */
 function radioVal(name) { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ''; }
 function setRadio(name, v) { qsa(`input[name="${name}"]`).forEach(r => r.checked = (r.value === String(v))); }
-const PRED_TXT = { 'ก': 'ก. 0.50 เท่า (ใช้ cos 60°)', 'ข': 'ข. 0.87 เท่า', 'ค': 'ค. เท่าเดิม', 'ง': 'ง. เป็นศูนย์' };
+const PRED_TXT = { 'ก': 'ก. 0.50 เท่า (ใช้ cos 60°)', 'ข': 'ข. 0.87 เท่า (ใช้ sin 60°)', 'ค': 'ค. เท่าเดิม', 'ง': 'ง. เป็นศูนย์' };
 function rvOk() { return near(parseNum(D.rv.a), 1e-4, 0.5); }
 function renderRv() { $('rvA').value = D.rv.a; $('rvAinfo').innerHTML = D.rv.a ? (rvOk() ? '<b style="color:var(--green)">ถูก</b> 1 cm = 10⁻² m จึง 1 cm² = 10⁻⁴ m²' : '<b style="color:var(--red)">ยังไม่ถูก</b> 1 cm = 10⁻² m แล้วยกกำลังสองทั้งตัวเลขและหน่วย') : 'พิมพ์ได้แบบ 1e-4 หรือ 1×10^-4'; }
 $('rvA').onchange = () => { D.rv.a = $('rvA').value.trim(); save(); renderRv(); };
@@ -955,6 +957,7 @@ function renderP() {
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
   $('angF').hidden = !locked; $('angH').hidden = locked;
+  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1347,7 +1350,7 @@ function goalParts(u) { const a = !!(u && u.pre !== '' && u.target !== '' && u.c
 function renderGoalShow() {
   const g = myGoal();
   if (!signedIn()) { $('goalShow').textContent = 'ลงชื่อเข้าใช้เพื่อดูเป้าหมายที่ตั้งไว้'; return; }
-  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากใบตั้งเป้าหมายของตนเอง'; return; }
+  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากที่เขียนไว้ในชุดกิจกรรมเล่มที่ 1'; return; }
   const p = goalParts(g);
   $('goalShow').innerHTML = `คะแนนก่อนเรียน ${esc(g.pre) || '-'} → เป้าหมายหลังเรียน <b>${esc(g.target) || '-'}</b>/30 · เรื่องที่อยากเข้าใจ: ${esc(g.concept) || '-'} · ทักษะที่จะฝึก: ${esc(g.skill) || '-'} · งานรวบยอด: ${esc(g.who) || '-'} · ${esc(g.topic) || '-'}<br>ส่วนที่ 1 ${p.a ? '✓ ครบ' : 'ยังไม่ครบ'} · ส่วนที่ 2 ${p.b ? '✓ ครบ' : 'ยังไม่ครบ ให้ทำต่อในสื่อแผนที่ 1 แท็บ R'} · ถามตนเอง: แผนนี้ช่วยให้เข้าใกล้เป้าหมายอย่างไร`;
 }

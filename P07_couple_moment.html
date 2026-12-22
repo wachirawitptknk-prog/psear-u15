@@ -589,7 +589,7 @@ var AP = (function () {
     <span id="signinStatus" class="status"></span>
     <button id="btnNewUser" class="d" style="margin-left:auto">ผู้ใช้คนใหม่ (ล้างข้อมูลเครื่องนี้)</button>
   </div>
-  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: ลวดที่มีกระแสและตั้งฉากกับสนามได้รับแรง F = ILB ทิศตามกฎมือขวา (แผนที่ 5) · ขดลวดสี่เหลี่ยม PQRS ด้าน PQ และ RS ยาว l₂ ด้าน QR และ SP ยาว l₁ พื้นที่ A = l₁l₂ · <b>θ คือมุมระหว่างระนาบของขดลวดกับสนามแม่เหล็ก B</b> (ตามหนังสือเรียน สสวท.) · โมเมนต์ของแรงคู่ควบ M = NIAB cos θ · ภาพมองจากด้านบน แกนหมุนพุ่งออกจากจอ ⊙ คือกระแสพุ่งออกจากจอ ⊗ คือพุ่งเข้าจอ · หน่วย SI: F นิวตัน (N) ระยะเมตร (m) A ตารางเมตร (1 cm² = 10⁻⁴ m²) B เทสลา (T) M นิวตันเมตร (N·m) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
+  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: ลวดที่มีกระแสและตั้งฉากกับสนามได้รับแรง F = ILB ทิศตามกฎมือขวา (แผนที่ 5) · ขดลวดสี่เหลี่ยม PQRS ด้าน PQ และ RS ยาว l₂ ด้าน QR และ SP ยาว l₁ พื้นที่ A = l₁l₂ · <b>θ คือมุมระหว่างระนาบของขดลวดกับสนามแม่เหล็ก B</b> (ตามหนังสือเรียน สสวท.)<span class="fLock" hidden> · โมเมนต์ของแรงคู่ควบ M = NIAB cos θ</span><span class="fHint"> · สูตรของโมเมนต์ของแรงคู่ควบจะแสดงในกรอบนี้หลังล็อกคำทำนาย</span> · ภาพมองจากด้านบน แกนหมุนพุ่งออกจากจอ ⊙ คือกระแสพุ่งออกจากจอ ⊗ คือพุ่งเข้าจอ · หน่วย SI: F นิวตัน (N) ระยะเมตร (m) A ตารางเมตร (1 cm² = 10⁻⁴ m²) B เทสลา (T) M นิวตันเมตร (N·m) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -630,6 +630,7 @@ var AP = (function () {
 
 <!-- ===== S ===== -->
 <section class="panel card" id="panelS">
+  <div class="note" id="sGate" hidden>ยังไม่ได้ล็อกคำทำนาย ให้กลับไปล็อกคำทำนายในแท็บ P ก่อนเริ่มจำลอง เพื่อให้เทียบผลกับความคิดเดิมของตนเองได้</div>
   <h2>ขั้นที่ 2 จำลอง</h2>
   <div class="row" style="margin-bottom:8px">
     <b>ภารกิจ:</b>
@@ -720,8 +721,8 @@ var AP = (function () {
   <div class="q"><b>ตรวจการทดลองของฉัน (P7.1)</b>
     <label class="opt"><input type="checkbox" class="chk" data-i="0"> บอกผลที่คาดก่อนเปิดสวิตช์ทุกกรณี</label>
     <label class="opt"><input type="checkbox" class="chk" data-i="1"> เริ่มทุกกรณีจากระนาบขดลวดขนานกับ B</label>
-    <label class="opt"><input type="checkbox" class="chk" data-i="2"> ขดลวดหยุดที่ระนาบตั้งฉากกับ B ในกรณี (ก) (ข) (ค)</label>
-    <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายได้ว่าทำไมขดลวดหยุดที่ระนาบตั้งฉากกับ B โดยใช้ M = NIAB cos θ</label>
+    <label class="opt"><input type="checkbox" class="chk" data-i="2"> ตำแหน่งที่ขดลวดหยุดในกรณี (ก) (ข) (ค) ตรงกับการจำลอง</label>
+    <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายได้ว่าทำไมขดลวดหยุดที่ตำแหน่งนั้น โดยใช้ M = NIAB cos θ</label>
     <div class="si">ครูตรวจตารางผลในใบกิจกรรมซ้ำอีกครั้ง ช่องนี้เป็นการตรวจตนเอง</div>
   </div>
   <h3>ตรวจคำตอบ AI</h3>
@@ -980,6 +981,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
+  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1224,7 +1226,12 @@ const EROWS = {
 const MATCH = ['', 'ตรง', 'ไม่ตรง'];
 const CAUSES = ['', 'ไม่มี (ผลตรงกัน)', 'ด้ายหรือสายไฟบิดตัว ดึงขดลวดไว้', 'ขดลวดแตะแม่เหล็กหรือขาตั้ง', 'กระแสน้อยเกินไป', 'ขูดฉนวนที่ปลายลวดไม่หมด ไม่มีกระแส', 'ไม่ได้เริ่มจากระนาบขนานกับ B', 'อื่น ๆ (เขียนในช่องรายละเอียด)'];
 const opts = arr => arr.map(v => `<option value="${v}">${v || 'เลือก'}</option>`).join('');
-$('tbE').innerHTML = EKEYS.map(k => { const [lab, o, exp] = EROWS[k]; return `<tr><td class="l">${lab}</td><td><select id="e_${k}_rule">${opts(o)}</select></td><td><select id="e_${k}_res">${opts(o)}</select></td><td><select id="e_${k}_rep">${opts(o)}</select></td><td>${exp}</td><td><select id="e_${k}_match">${opts(MATCH)}</select></td><td><select id="e_${k}_cause">${opts(CAUSES)}</select><input id="e_${k}_note" type="text" placeholder="รายละเอียด"></td></tr>`; }).join('');
+$('tbE').innerHTML = EKEYS.map(k => { const [lab, o, exp] = EROWS[k]; return `<tr><td class="l">${lab}</td><td><select id="e_${k}_rule">${opts(o)}</select></td><td><select id="e_${k}_res">${opts(o)}</select></td><td><select id="e_${k}_rep">${opts(o)}</select></td><td style="min-width:104px"><span id="e_${k}_sim" hidden>${exp}</span><span id="e_${k}_simH" class="si">แสดงหลังเลือกผลจริง</span></td><td><select id="e_${k}_match">${opts(MATCH)}</select></td><td><select id="e_${k}_cause" style="max-width:185px">${opts(CAUSES)}</select><input id="e_${k}_note" type="text" placeholder="รายละเอียด"></td></tr>`; }).join('');
+function renderESim() {      // the simulation's result for a row appears after that row's real result is chosen
+  EKEYS.forEach(k => { const seen = !!$(`e_${k}_res`).value; $(`e_${k}_sim`).hidden = !seen; $(`e_${k}_simH`).hidden = seen; });
+  const all = EKEYS.every(k => $(`e_${k}_res`).value); qsa('.eAll').forEach(e => e.hidden = !all); qsa('.eAllH').forEach(e => e.hidden = all);
+}
+$('tbE').addEventListener('change', renderESim);
 const EFIELDS = ['rule', 'res', 'rep', 'match', 'cause', 'note'];
 EKEYS.forEach(k => EFIELDS.forEach(f => { const el = $(`e_${k}_${f}`); if (el) el.addEventListener('change', () => { D.exp[k][f] = el.value; save(); renderStatus(); }); }));
 qsa('.chk').forEach(c => c.onchange = () => { D.exp.chk[+c.dataset.i] = c.checked; save(); });
@@ -1235,6 +1242,7 @@ function renderE() {
   $('eOther').checked = !!D.exp.other; $('eOtherGroup').value = D.exp.otherGroup || ''; $('eOtherWhy').value = D.exp.otherWhy || ''; qsa('input[name=eCoil]').forEach(r => r.checked = r.value === D.exp.coil);
   $('eExpl').value = D.eExpl;
   D.ai.flags.forEach((f, i) => { $('aiF' + i).checked = f; $('aiS' + i).value = D.ai.sim[i]; $('aiR' + i).value = D.ai.real[i]; $('aiEv' + i).classList.toggle('hide', !f); });
+  renderESim();
 }
 const AI_SENT = ['เมื่อมีกระแสผ่านขดลวดสี่เหลี่ยมในสนามแม่เหล็ก ด้านที่กระแสตั้งฉากกับสนามจะได้รับแรงแม่เหล็ก', 'แรงทั้งสองดันขดลวดให้เคลื่อนที่ไปในแนวตั้งฉากกับสนามแม่เหล็ก', 'โมเมนต์ของแรงคู่ควบมีค่ามากที่สุดเมื่อระนาบขดลวดตั้งฉากกับสนาม', 'ดังนั้นขดลวดที่หมุนได้อิสระจะหมุนไปหยุดที่ตำแหน่งระนาบขนานกับสนามซึ่งโมเมนต์มากที่สุด'];
 $('aiBox').innerHTML = AI_SENT.map((s, i) => `<div class="q"><div class="sentence"><input type="checkbox" id="aiF${i}"><label for="aiF${i}" style="font-weight:400">ประโยคที่ ${i + 1}: "${s}" <span class="si">(ทำเครื่องหมายถ้าผิด)</span></label></div><div id="aiEv${i}" class="grid2 hide"><div><label>หลักฐานจากการจำลอง</label><textarea id="aiS${i}"></textarea></div><div><label>หลักฐานจากขดลวดแขวนของกลุ่ม</label><textarea id="aiR${i}"></textarea></div></div></div>`).join('');
@@ -1347,7 +1355,7 @@ function goalParts(u) { const a = !!(u && u.pre !== '' && u.target !== '' && u.c
 function renderGoalShow() {
   const g = myGoal();
   if (!signedIn()) { $('goalShow').textContent = 'ลงชื่อเข้าใช้เพื่อดูเป้าหมายที่ตั้งไว้'; return; }
-  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากใบตั้งเป้าหมายของตนเอง'; return; }
+  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากที่เขียนไว้ในชุดกิจกรรมเล่มที่ 1'; return; }
   const p = goalParts(g);
   $('goalShow').innerHTML = `คะแนนก่อนเรียน ${esc(g.pre) || '-'} → เป้าหมายหลังเรียน <b>${esc(g.target) || '-'}</b>/30 · เรื่องที่อยากเข้าใจ: ${esc(g.concept) || '-'} · ทักษะที่จะฝึก: ${esc(g.skill) || '-'} · งานรวบยอด: ${esc(g.who) || '-'} · ${esc(g.topic) || '-'}<br>ส่วนที่ 1 ${p.a ? '✓ ครบ' : 'ยังไม่ครบ'} · ส่วนที่ 2 ${p.b ? '✓ ครบ' : 'ยังไม่ครบ ให้ทำต่อในสื่อแผนที่ 1 แท็บ R'} · ถามตนเอง: แผนนี้ช่วยให้เข้าใกล้เป้าหมายอย่างไร`;
 }

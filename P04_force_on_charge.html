@@ -589,7 +589,7 @@ var AP = (function () {
     <span id="signinStatus" class="status"></span>
     <button id="btnNewUser" class="d" style="margin-left:auto">ผู้ใช้คนใหม่ (ล้างข้อมูลเครื่องนี้)</button>
   </div>
-  <div class="note" style="margin-bottom:0">สูตรที่ใช้ทั้งสื่อ: ขนาดของแรงแม่เหล็ก <b>F = qvB sin θ</b> เมื่อ θ คือมุมระหว่างความเร็ว v กับสนาม B · เมื่อ v ตั้งฉากกับ B อนุภาคเคลื่อนที่เป็นวงกลมรัศมี <b>r = mv/(qB)</b> · ทิศของแรงต่อประจุบวกหาด้วยกฎมือขวา (นิ้วทั้งสี่ชี้ตาม v แล้ววนไปหา B นิ้วหัวแม่มือชี้ทิศแรง) ประจุลบได้แรงทิศตรงข้าม · e = 1.6 × 10⁻¹⁹ C · มวลอิเล็กตรอน 9.1 × 10⁻³¹ kg · หน่วย SI: F นิวตัน (N) · q คูลอมบ์ (C) · v เมตรต่อวินาที (m/s) · B เทสลา (T) · r เมตร (m) · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
+  <div class="note" style="margin-bottom:0">ปริมาณที่ใช้ทั้งสื่อ: v คือความเร็วของอนุภาค B คือสนามแม่เหล็ก และ θ คือมุมระหว่าง v กับ B<span class="fLock" hidden> · ขนาดของแรงแม่เหล็ก <b>F = qvB sin θ</b> · เมื่อ v ตั้งฉากกับ B อนุภาคเคลื่อนที่เป็นวงกลมรัศมี <b>r = mv/(qB)</b> · ทิศของแรงต่อประจุบวกหาด้วยกฎมือขวา (นิ้วทั้งสี่ชี้ตาม v แล้ววนไปหา B นิ้วหัวแม่มือชี้ทิศแรง) ประจุลบได้แรงทิศตรงข้าม</span><span class="fHint"> · สูตรและวิธีหาทิศของแรงจะแสดงในกรอบนี้หลังล็อกคำทำนาย</span> · e = 1.6 × 10⁻¹⁹ C · มวลอิเล็กตรอน 9.1 × 10⁻³¹ kg · หน่วย SI: F นิวตัน (N) · q คูลอมบ์ (C) · v เมตรต่อวินาที (m/s) · B เทสลา (T) · r เมตร (m) · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -630,6 +630,7 @@ var AP = (function () {
 
 <!-- ===== S ===== -->
 <section class="panel card" id="panelS">
+  <div class="note" id="sGate" hidden>ยังไม่ได้ล็อกคำทำนาย ให้กลับไปล็อกคำทำนายในแท็บ P ก่อนเริ่มจำลอง เพื่อให้เทียบผลกับความคิดเดิมของตนเองได้</div>
   <h2>ขั้นที่ 2 จำลอง</h2>
   <div class="row" style="margin-bottom:8px">
     <b>ภารกิจ:</b>
@@ -728,7 +729,7 @@ var AP = (function () {
   <div class="scroll"><table>
     <thead><tr><th class="l">การสาธิต</th><th>ฉันคาดไว้ก่อนดู</th><th>ผลจริงบนจอ</th><th>กฎมือขวาและการจำลองบอกว่า</th><th>ตรงหรือไม่</th><th>สาเหตุที่ต่าง (ถ้ามี)</th></tr></thead>
     <tbody id="tbE"></tbody></table></div>
-  <div class="si">สนามจากแม่เหล็กจริงไม่สม่ำเสมอ และไม่ทราบอัตราเร็วของอิเล็กตรอนในจอนี้ จึงไม่เทียบตัวเลขกับการจำลอง ให้เทียบ<b>ทิศ</b>ที่ภาพเลื่อน และแนวโน้ม: B น้อยลง ภาพเลื่อนน้อยลง · B ขนานกับ v แรงเป็นศูนย์</div>
+  <div class="si">สนามจากแม่เหล็กจริงไม่สม่ำเสมอ และไม่ทราบอัตราเร็วของอิเล็กตรอนในจอนี้ จึงไม่เทียบตัวเลขกับการจำลอง ให้เทียบ<b>ทิศ</b>ที่ภาพเลื่อน และแนวโน้มเมื่อ B กับมุม θ เปลี่ยน<span class="eAll" hidden> คือ B น้อยลง ภาพเลื่อนน้อยลง และเมื่อ B ขนานกับ v แรงเป็นศูนย์</span></div>
   <div class="q"><b>ตรวจการทดลองของฉัน (P4.2)</b>
     <label class="opt"><input type="checkbox" class="chk" data-i="0"> บอกทิศที่คาดด้วยกฎมือขวาก่อนดูทุกกรณี</label>
     <label class="opt"><input type="checkbox" class="chk" data-i="1"> กลับทิศแรงเพราะอิเล็กตรอนเป็นประจุลบ</label>
@@ -985,6 +986,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
+  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1281,7 +1283,12 @@ const EROWS = {
 const MATCH = ['', 'ตรง', 'ไม่ตรง'];
 const CAUSES = ['', 'ไม่มี (ทิศตรงกัน)', 'ถือแม่เหล็กเอียง ขั้วไม่ได้หันตามที่กำหนด', 'แม่เหล็กอ่อนหรืออยู่ห่างจอ ภาพเลื่อนน้อยจนสังเกตยาก', 'ลืมว่าอิเล็กตรอนเป็นประจุลบ', 'สนามจากแม่เหล็กไม่สม่ำเสมอ ภาพบิดหลายทิศ', 'มองจากด้านข้างจอ ไม่ได้มองตรงหน้าจอ', 'อื่น ๆ (เขียนรายละเอียด)'];
 const opts = arr => arr.map(v => `<option value="${v}">${v || 'เลือก'}</option>`).join('');
-$('tbE').innerHTML = EKEYS.map(k => { const [lab, o, exp] = EROWS[k]; return `<tr><td class="l">${lab}</td><td><select id="e_${k}_rule">${opts(o)}</select></td><td><select id="e_${k}_res">${opts(o)}</select></td><td>${exp}</td><td><select id="e_${k}_match">${opts(MATCH)}</select></td><td><select id="e_${k}_cause">${opts(CAUSES)}</select><input id="e_${k}_note" type="text" placeholder="${'abc'.includes(k) ? 'ผลซ้ำ (กลุ่ม 6–8) · รายละเอียด' : 'รายละเอียด'}"></td></tr>`; }).join('');
+$('tbE').innerHTML = EKEYS.map(k => { const [lab, o, exp] = EROWS[k]; return `<tr><td class="l">${lab}</td><td><select id="e_${k}_rule">${opts(o)}</select></td><td><select id="e_${k}_res">${opts(o)}</select></td><td style="min-width:104px"><span id="e_${k}_sim" hidden>${exp}</span><span id="e_${k}_simH" class="si">แสดงหลังเลือกผลจริง</span></td><td><select id="e_${k}_match">${opts(MATCH)}</select></td><td><select id="e_${k}_cause" style="max-width:185px">${opts(CAUSES)}</select><input id="e_${k}_note" type="text" placeholder="${'abc'.includes(k) ? 'ผลซ้ำ (กลุ่ม 6–8) · รายละเอียด' : 'รายละเอียด'}"></td></tr>`; }).join('');
+function renderESim() {      // the simulation's result for a row appears after that row's real result is chosen
+  EKEYS.forEach(k => { const seen = !!$(`e_${k}_res`).value; $(`e_${k}_sim`).hidden = !seen; $(`e_${k}_simH`).hidden = seen; });
+  const all = EKEYS.every(k => $(`e_${k}_res`).value); qsa('.eAll').forEach(e => e.hidden = !all); qsa('.eAllH').forEach(e => e.hidden = all);
+}
+$('tbE').addEventListener('change', renderESim);
 const EFIELDS = ['rule', 'res', 'match', 'cause', 'note'];
 EKEYS.forEach(k => EFIELDS.forEach(f => { const el = $(`e_${k}_${f}`); if (el) el.addEventListener('change', () => { D.exp[k][f] = el.value; save(); renderStatus(); }); }));
 qsa('.chk').forEach(c => c.onchange = () => { D.exp.chk[+c.dataset.i] = c.checked; save(); });
@@ -1290,6 +1297,7 @@ function renderE() {
   qsa('.chk').forEach(c => c.checked = !!D.exp.chk[+c.dataset.i]);
   $('eExpl').value = D.eExpl;
   D.ai.flags.forEach((f, i) => { $('aiF' + i).checked = f; $('aiS' + i).value = D.ai.sim[i]; $('aiR' + i).value = D.ai.real[i]; $('aiEv' + i).classList.toggle('hide', !f); });
+  renderESim();
 }
 const AI_SENT = ['แรงแม่เหล็กที่กระทำต่ออิเล็กตรอนในจอมีทิศเดียวกับสนามแม่เหล็กของลำโพง ภาพจึงเลื่อนเข้าหาหรือออกจากลำโพง', 'แรงแม่เหล็กมีขนาด F = qvB sin θ เมื่อ θ คือมุมระหว่างความเร็วกับสนาม จึงเป็นศูนย์เมื่ออิเล็กตรอนเคลื่อนที่ขนานกับสนาม', 'แรงแม่เหล็กทำให้อิเล็กตรอนเคลื่อนที่เร็วขึ้น ภาพบริเวณใกล้ลำโพงจึงสว่างขึ้น', 'ถ้าหันขั้วแม่เหล็กของลำโพงกลับด้าน ภาพจะเลื่อนไปทางเดิม เพราะแรงขึ้นกับขนาดของสนามเท่านั้น'];
 $('aiBox').innerHTML = AI_SENT.map((s, i) => `<div class="q"><div class="sentence"><input type="checkbox" id="aiF${i}"><label for="aiF${i}" style="font-weight:400">ประโยคที่ ${i + 1}: "${s}" <span class="si">(ทำเครื่องหมายถ้าผิด)</span></label></div><div id="aiEv${i}" class="grid2 hide"><div><label>หลักฐานจากการจำลอง</label><textarea id="aiS${i}"></textarea></div><div><label>หลักฐานจากการสาธิตจอ CRT</label><textarea id="aiR${i}"></textarea></div></div></div>`).join('');
@@ -1410,7 +1418,7 @@ function goalParts(u) { const a = !!(u && u.pre !== '' && u.target !== '' && u.c
 function renderGoalShow() {
   const g = myGoal();
   if (!signedIn()) { $('goalShow').textContent = 'ลงชื่อเข้าใช้เพื่อดูเป้าหมายที่ตั้งไว้'; return; }
-  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากใบตั้งเป้าหมายของตนเอง'; return; }
+  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากที่เขียนไว้ในชุดกิจกรรมเล่มที่ 1'; return; }
   const p = goalParts(g);
   $('goalShow').innerHTML = `คะแนนก่อนเรียน ${esc(g.pre) || '-'} → เป้าหมายหลังเรียน <b>${esc(g.target) || '-'}</b>/30 · เรื่องที่อยากเข้าใจ: ${esc(g.concept) || '-'} · ทักษะที่จะฝึก: ${esc(g.skill) || '-'} · งานรวบยอด: ${esc(g.who) || '-'} · ${esc(g.topic) || '-'}<br>ส่วนที่ 1 ${p.a ? '✓ ครบ' : 'ยังไม่ครบ'} · ส่วนที่ 2 ${p.b ? '✓ ครบ' : 'ยังไม่ครบ ให้ทำต่อในสื่อแผนที่ 1 แท็บ R'} · ถามตนเอง: แผนนี้ช่วยให้เข้าใกล้เป้าหมายอย่างไร`;
 }

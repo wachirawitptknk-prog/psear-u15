@@ -630,6 +630,7 @@ var AP = (function () {
 
 <!-- ===== S ===== -->
 <section class="panel card" id="panelS">
+  <div class="note" id="sGate" hidden>ยังไม่ได้ล็อกคำทำนาย ให้กลับไปล็อกคำทำนายในแท็บ P ก่อนเริ่มจำลอง เพื่อให้เทียบผลกับความคิดเดิมของตนเองได้</div>
   <h2>ขั้นที่ 2 จำลอง</h2>
   <div class="row" style="margin-bottom:8px">
     <b>ภารกิจ:</b>
@@ -729,13 +730,13 @@ var AP = (function () {
   <div class="scroll"><table>
     <thead><tr><th class="l">การทดลอง</th><th>ฉันคาดไว้ก่อนเปิดสวิตช์</th><th>ผลจริง (ครั้งที่ 1)</th><th>ผลซ้ำ (ครั้งที่ 2)</th><th>กฎมือขวาและการจำลองบอกว่า</th><th>ตรงหรือไม่</th><th>สาเหตุที่ต่าง (ถ้ามี)</th></tr></thead>
     <tbody id="tbE"></tbody></table></div>
-  <div class="si">เครื่องชั่งกระแสบอกทิศของแรงและแนวโน้ม ไม่ได้วัดขนาดแรง จึงเทียบ<b>ทิศ</b>ที่ลวด cd เคลื่อนกับการจำลอง และแนวโน้ม: กระแสมากขึ้น ลวด cd เคลื่อนมากขึ้น</div>
+  <div class="si">เครื่องชั่งกระแสบอกทิศของแรงและแนวโน้ม ไม่ได้วัดขนาดแรง จึงเทียบ<b>ทิศ</b>ที่ลวด cd เคลื่อนกับการจำลอง และแนวโน้มเมื่อกระแสเปลี่ยน<span class="eAll" hidden> คือกระแสมากขึ้น ลวด cd เคลื่อนมากขึ้น</span></div>
   <div class="row oth"><label class="rad"><input type="checkbox" id="eOther"> ใช้ผลของกลุ่มอื่น</label> <span class="si">(กรอกเฉพาะเมื่อชุดของกลุ่มตนใช้ไม่ได้)</span> <label class="rad">กลุ่มที่ <input id="eOtherGroup" type="number" min="1" max="8" style="width:70px"></label> <label class="rad grow">เพราะ <input id="eOtherWhy" type="text" placeholder="เหตุผลที่ใช้ผลของกลุ่มอื่น"></label></div>
   <div class="q"><b>ตรวจการทดลองของฉัน (P6.1)</b>
     <label class="opt"><input type="checkbox" class="chk" data-i="0"> บอกผลที่คาดด้วยกฎมือขวาก่อนเปิดสวิตช์ทุกกรณี</label>
     <label class="opt"><input type="checkbox" class="chk" data-i="1"> ดูการต่อสายแล้วบอกทิศกระแสใน ab และ cd ก่อนเปิดสวิตช์ทุกครั้ง</label>
     <label class="opt"><input type="checkbox" class="chk" data-i="2"> ทิศที่ลวด cd เคลื่อนในกรณี (ก) (ข) (ค) ตรงกับกฎมือขวา</label>
-    <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายกรณี (ง) ได้ว่าทำไมกระแสมากขึ้น ลวดจึงเคลื่อนมากขึ้น</label>
+    <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายกรณี (ง) ได้ว่ากระแสที่เปลี่ยนมีผลต่อการเคลื่อนของลวด cd อย่างไร เพราะอะไร</label>
     <div class="si">ครูตรวจตารางผลในใบกิจกรรมซ้ำอีกครั้ง ช่องนี้เป็นการตรวจตนเอง</div>
   </div>
   <h3>ตรวจคำตอบ AI</h3>
@@ -991,6 +992,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
+  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1266,7 +1268,12 @@ const EROWS = {
 const MATCH = ['', 'ตรง', 'ไม่ตรง'];
 const CAUSES = ['', 'ไม่มี (ผลตรงกัน)', 'ต่อสายสลับ ทิศกระแสไม่ตรงกับที่กำหนด', 'ลวด cd อยู่ห่าง ab มากเกินไป เคลื่อนน้อยจนสังเกตยาก', 'คานติดหรือลวด cd แตะส่วนอื่น', 'กระแสน้อยเกินไป', 'อ่านแอมมิเตอร์ผิดช่อง', 'อื่น ๆ (เขียนในช่องรายละเอียด)'];
 const opts = arr => arr.map(v => `<option value="${v}">${v || 'เลือก'}</option>`).join('');
-$('tbE').innerHTML = EKEYS.map(k => { const [lab, o, exp] = EROWS[k]; return `<tr><td class="l">${lab}</td><td><select id="e_${k}_rule">${opts(o)}</select></td><td><select id="e_${k}_res">${opts(o)}</select></td><td><select id="e_${k}_rep">${opts(o)}</select></td><td>${exp}</td><td><select id="e_${k}_match">${opts(MATCH)}</select></td><td><select id="e_${k}_cause">${opts(CAUSES)}</select><input id="e_${k}_note" type="text" placeholder="รายละเอียด"></td></tr>`; }).join('');
+$('tbE').innerHTML = EKEYS.map(k => { const [lab, o, exp] = EROWS[k]; return `<tr><td class="l">${lab}</td><td><select id="e_${k}_rule">${opts(o)}</select></td><td><select id="e_${k}_res">${opts(o)}</select></td><td><select id="e_${k}_rep">${opts(o)}</select></td><td style="min-width:104px"><span id="e_${k}_sim" hidden>${exp}</span><span id="e_${k}_simH" class="si">แสดงหลังเลือกผลจริง</span></td><td><select id="e_${k}_match">${opts(MATCH)}</select></td><td><select id="e_${k}_cause" style="max-width:185px">${opts(CAUSES)}</select><input id="e_${k}_note" type="text" placeholder="รายละเอียด"></td></tr>`; }).join('');
+function renderESim() {      // the simulation's result for a row appears after that row's real result is chosen
+  EKEYS.forEach(k => { const seen = !!$(`e_${k}_res`).value; $(`e_${k}_sim`).hidden = !seen; $(`e_${k}_simH`).hidden = seen; });
+  const all = EKEYS.every(k => $(`e_${k}_res`).value); qsa('.eAll').forEach(e => e.hidden = !all); qsa('.eAllH').forEach(e => e.hidden = all);
+}
+$('tbE').addEventListener('change', renderESim);
 const EFIELDS = ['rule', 'res', 'rep', 'match', 'cause', 'note'];
 EKEYS.forEach(k => EFIELDS.forEach(f => { const el = $(`e_${k}_${f}`); if (el) el.addEventListener('change', () => { D.exp[k][f] = el.value; save(); renderStatus(); }); }));
 qsa('.chk').forEach(c => c.onchange = () => { D.exp.chk[+c.dataset.i] = c.checked; save(); });
@@ -1277,6 +1284,7 @@ function renderE() {
   $('eOther').checked = !!D.exp.other; $('eOtherGroup').value = D.exp.otherGroup || ''; $('eOtherWhy').value = D.exp.otherWhy || '';
   $('eExpl').value = D.eExpl;
   D.ai.flags.forEach((f, i) => { $('aiF' + i).checked = f; $('aiS' + i).value = D.ai.sim[i]; $('aiR' + i).value = D.ai.real[i]; $('aiEv' + i).classList.toggle('hide', !f); });
+  renderESim();
 }
 const AI_SENT = ['ลวดตัวนำที่มีกระแสไหลสร้างสนามแม่เหล็กวนรอบลวด', 'แต่ลวดทองแดงไม่ใช่สารแม่เหล็ก ลวดอีกเส้นจึงไม่ได้รับแรงจากสนามนี้', 'ถ้ามีแรงเกิดขึ้น กระแสทิศเดียวกันจะผลักกัน เหมือนขั้วเหมือนกันของแม่เหล็กผลักกัน', 'และลวดที่มีกระแสมากกว่าจะได้รับแรงมากกว่าอีกเส้น'];
 $('aiBox').innerHTML = AI_SENT.map((s, i) => `<div class="q"><div class="sentence"><input type="checkbox" id="aiF${i}"><label for="aiF${i}" style="font-weight:400">ประโยคที่ ${i + 1}: "${s}" <span class="si">(ทำเครื่องหมายถ้าผิด)</span></label></div><div id="aiEv${i}" class="grid2 hide"><div><label>หลักฐานจากการจำลอง</label><textarea id="aiS${i}"></textarea></div><div><label>หลักฐานจากเครื่องชั่งกระแสของกลุ่ม</label><textarea id="aiR${i}"></textarea></div></div></div>`).join('');
@@ -1387,7 +1395,7 @@ function goalParts(u) { const a = !!(u && u.pre !== '' && u.target !== '' && u.c
 function renderGoalShow() {
   const g = myGoal();
   if (!signedIn()) { $('goalShow').textContent = 'ลงชื่อเข้าใช้เพื่อดูเป้าหมายที่ตั้งไว้'; return; }
-  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากใบตั้งเป้าหมายของตนเอง'; return; }
+  if (!g) { $('goalShow').innerHTML = 'ไม่พบเป้าหมายที่ตั้งไว้ในเครื่องนี้ (อาจตั้งไว้ในสื่อแผนที่ 1 บนเครื่องอื่น) ให้ดูจากที่เขียนไว้ในชุดกิจกรรมเล่มที่ 1'; return; }
   const p = goalParts(g);
   $('goalShow').innerHTML = `คะแนนก่อนเรียน ${esc(g.pre) || '-'} → เป้าหมายหลังเรียน <b>${esc(g.target) || '-'}</b>/30 · เรื่องที่อยากเข้าใจ: ${esc(g.concept) || '-'} · ทักษะที่จะฝึก: ${esc(g.skill) || '-'} · งานรวบยอด: ${esc(g.who) || '-'} · ${esc(g.topic) || '-'}<br>ส่วนที่ 1 ${p.a ? '✓ ครบ' : 'ยังไม่ครบ'} · ส่วนที่ 2 ${p.b ? '✓ ครบ' : 'ยังไม่ครบ ให้ทำต่อในสื่อแผนที่ 1 แท็บ R'} · ถามตนเอง: แผนนี้ช่วยให้เข้าใกล้เป้าหมายอย่างไร`;
 }
