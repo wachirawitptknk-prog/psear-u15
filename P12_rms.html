@@ -700,16 +700,16 @@ var AP = (function () {
 
 <!-- ===== E ===== -->
 <section class="panel card" id="panelE">
-  <h2>ขั้นที่ 3 ทดลองและอธิบาย: วัดไฟฟ้ากระแสสลับจากหม้อแปลงโวลต์ต่ำ (F4)</h2>
+  <h2>ขั้นที่ 3 ทดลองและอธิบาย: เทียบไฟกระแสสลับ 6 V กับถ่านไฟฉาย (F4)</h2>
   <!--PSEAR-VIS-E--><canvas id="cvE" width="980" height="260" aria-label="ภาพชุดทดลอง"></canvas><div class="note">ภาพชุดทดลองเป็นภาพประกอบ ไม่ตามสัดส่วน ไม่แสดงผลการทดลอง</div><!--/PSEAR-VIS-E-->
-  <div class="warn">ใช้ไฟจากขั้ว AC 6 V ของหม้อแปลงโวลต์ต่ำเท่านั้น ห้ามต่อสายหรือวัดที่เต้ารับไฟบ้าน · ปิดสวิตช์หม้อแปลงก่อนต่อหรือย้ายสายทุกครั้ง · ห้ามใช้ขั้ว 12 V กับหลอด 6 V · ตั้งย่านมัลติมิเตอร์ก่อนต่อ (DC V หรือ AC V ย่าน 20 V) ห้ามใช้ย่านวัดกระแส · ครูเป็นผู้เปิดออสซิลโลสโคปและตั้งค่าเริ่มต้น นักเรียนต่อโพรบคร่อมหลอดเท่านั้น · หลอดร้อนได้ ไม่จับหลอดขณะสว่าง</div>
-  <div class="si">ทำตามลำดับ (ก) → (จ) · ก่อนทำแต่ละกรณีบอกผลที่คาดลงช่อง "ฉันคาดไว้ก่อนทำ" · ทำกรณีละ 2 ครั้ง บันทึกครั้งแรกในช่องผลจริง และครั้งที่สองในช่องผลซ้ำ (ถ้าเวลาไม่พอ ทำซ้ำ (ค) (ง) (ข) ก่อน) · ครั้งที่ 2 ของ (ง) และ (จ) ให้สมาชิกอีกคนนับช่อง · ตรวจว่าสวิตช์ที่โพรบกับค่าโพรบที่ตั้งในเครื่องตรงกัน (×1 กับ ×1 หรือ ×10 กับ ×10) ก่อนอ่านค่า</div>
+  <div class="warn">ใช้ไฟจากขั้ว AC 6 V ของหม้อแปลงโวลต์ต่ำที่ครูตรวจแล้ว และถ่าน AA 4 ก้อนเท่านั้น ห้ามต่อสายหรือวัดที่เต้ารับไฟบ้าน · ห้ามต่อถ่านเข้ากับหม้อแปลง · ปิดสวิตช์หม้อแปลงก่อนต่อหรือย้ายสายทุกครั้ง · ห้ามใช้ขั้ว 12 V กับหลอด 6 V · ตั้งย่านมัลติมิเตอร์ก่อนต่อ (DC V หรือ AC V ย่าน 20 V) ห้ามใช้ย่านวัดกระแส · ครูเป็นผู้ต่อและตั้งออสซิลโลสโคป 1 เครื่องของห้อง นักเรียนอ่านค่าจากจอ · หลอดร้อนได้ ไม่จับหลอดขณะสว่าง</div>
+  <div class="si">ทำตามลำดับ (ก) → (จ) · ก่อนทำแต่ละกรณีบอกผลที่คาดลงช่อง "ฉันคาดไว้ก่อนทำ" · ทำกรณีละ 2 ครั้ง บันทึกครั้งแรกในช่องผลจริง และครั้งที่สองในช่องผลซ้ำ (ถ้าเวลาไม่พอ ทำซ้ำ (ค) (ง) (ข) ก่อน) · กรณี (จ) ครูต่อออสซิลโลสโคปคร่อมหลอด 1 ชุดแล้วฉายจอให้ทั้งห้อง ทุกคนนับช่องเอง ครั้งที่ 2 ให้สมาชิกอีกคนนับซ้ำ</div>
   <div class="scroll"><table>
     <thead><tr><th class="l">การทดลอง</th><th>ฉันคาดไว้ก่อนทำ</th><th>ผลจริง (ครั้งที่ 1)</th><th>ผลซ้ำ (ครั้งที่ 2)</th><th class="l">การจำลองบอกว่า</th><th>ตรงหรือไม่ (สื่อตรวจจากรูปแบบ)</th><th>สาเหตุที่ต่าง (ถ้ามี)</th></tr></thead>
     <tbody id="tbE"></tbody></table></div>
-  <div class="row" style="margin-top:6px"><b>ค่าที่อ่านได้ (ครั้งที่ 1):</b> <label>(ข) ย่าน DC V <input id="e_vDC" style="width:64px"> V</label> <label>(ค) ย่าน AC V <input id="e_vAC" style="width:64px"> V</label> <label>(ง) ยอดสูง <input id="e_divV" style="width:56px"> ช่อง × <input id="e_vdiv" style="width:56px"> V/ช่อง</label> <label>(จ) 1 คาบ <input id="e_divT" style="width:56px"> ช่อง × <input id="e_tdiv" style="width:56px"> ms/ช่อง</label></div>
+  <div class="row" style="margin-top:6px"><b>ค่าที่อ่านได้ (ครั้งที่ 1):</b> <label>(ข) ย่าน DC V <input id="e_vDC" style="width:64px"> V</label> <label>(ค) ย่าน AC V <input id="e_vAC" style="width:64px"> V</label> <label>(ง) ถ่าน 4 ก้อน ย่าน DC V <input id="e_vBat" style="width:64px"> V</label> <label>(จ) ยอดสูง <input id="e_divV" style="width:56px"> ช่อง × <input id="e_vdiv" style="width:56px"> V/ช่อง</label> <label>(จ) 1 คาบ <input id="e_divT" style="width:56px"> ช่อง × <input id="e_tdiv" style="width:56px"> ms/ช่อง</label></div>
   <div class="si" id="eCalc" style="margin-top:4px"></div>
-  <div class="si">สื่อตรวจ "ตรงหรือไม่" จากผลครั้งที่ 1<span class="eAll" hidden>: (ก) หลอดสว่างสม่ำเสมอ · (ข) ย่าน DC V อ่านได้ใกล้ 0 V · (ค) ย่าน AC V อ่านได้ใกล้ค่าที่เขียนบนขั้ว · (ง) ค่าสูงสุดจากจอมากกว่าค่าใน (ค) ประมาณ 1.4 เท่า · (จ) คาบประมาณ 20 ms</span><span class="eAllH"> เกณฑ์ที่ใช้เทียบจะแสดงหลังเลือกผลจริงครบทุกกรณี</span> · ตัวเลขจริงของแต่ละกลุ่มต่างกันได้ ครูดูตัวเลขในใบกิจกรรม</div>
+  <div class="si">สื่อตรวจ "ตรงหรือไม่" จากผลครั้งที่ 1<span class="eAll" hidden>: (ก) หลอดสว่างสม่ำเสมอ · (ข) ย่าน DC V อ่านได้ใกล้ 0 V · (ค) ย่าน AC V อ่านได้ใกล้ค่าที่เขียนบนขั้ว · (ง) หลอดสว่างใกล้เคียงกับ (ก) · (จ) ค่าสูงสุดจากจอมากกว่าค่าใน (ค) ประมาณ 1.4 เท่า และคาบประมาณ 20 ms</span><span class="eAllH"> เกณฑ์ที่ใช้เทียบจะแสดงหลังเลือกผลจริงครบทุกกรณี</span> · ตัวเลขจริงของแต่ละกลุ่มต่างกันได้ ครูดูตัวเลขในใบกิจกรรม</div>
   <div class="row" style="margin-top:6px"><label><input type="checkbox" id="eOther"> ใช้ข้อมูลของกลุ่มอื่น (ระบุกลุ่ม)</label> <input id="eOtherGroup" style="width:80px"></div>
   <div class="q"><b>ตรวจการทดลองของฉัน (P12.1)</b>
     <label class="opt"><input type="checkbox" class="chk" data-i="0"> บอกผลที่คาดก่อนทำทุกกรณี</label>
@@ -925,7 +925,7 @@ function blank() {
     rv: { a: '', b: '' },
     pred: { choice: '', reason: '', conf: '', lockedAt: '' },
     s1: {}, s2: {}, concl: { avg: '', rms: '', freq: '', heat: '', meter: '', result: '' }, sQ1: '', sQ2: '',
-    exp: { a: row(), b: row(), c: row(), d: row(), e: row(), v: { vDC: '', vAC: '', divV: '', vdiv: '', divT: '', tdiv: '' }, chk: [false, false, false, false], other: false, otherGroup: '' },
+    exp: { a: row(), b: row(), c: row(), d: row(), e: row(), v: { vDC: '', vAC: '', vBat: '', divV: '', vdiv: '', divT: '', tdiv: '' }, chk: [false, false, false, false], other: false, otherGroup: '' },
     ai: { flags: [false, false, false, false], sim: ['', '', '', ''], real: ['', '', '', ''] }, eExpl: '',
     quiz: { ans: Array(10).fill(''), submittedAt: '', correct: 0 },
     refl: { t1: '', t2: '', conf: '', lockedAt: '', before: '', now: '', evidence: '', goal: '', task: '', improve: '', self: ['', '', '', '', ''] },
@@ -1259,23 +1259,23 @@ function renderF3() {
   $('tbF3').innerHTML = `<tr><td class="l">${pr}</td><td class="l">${rs}</td><td>${m}</td></tr>`;
 }
 
-/* ---------- E: low-voltage AC 6 V, 6 V lamp, multimeter and oscilloscope (F4) and AI check ---------- */
+/* ---------- E: AC 6 V and 4 AA cells on the same 6 V lamp, multimeter, class oscilloscope (F4) and AI check ---------- */
 const A_OPTS = ['', 'หลอดสว่างสม่ำเสมอ มองไม่เห็นการกะพริบ', 'หลอดกะพริบช้า ๆ มองเห็นชัด', 'หลอดไม่สว่าง'];
 const V_OPTS = ['', 'อ่านได้ใกล้ 0 V', 'อ่านได้ใกล้ค่าที่เขียนบนขั้ว 6 V', 'อ่านได้ประมาณ 8–9 V'];
 const D_OPTS = ['', 'ค่าสูงสุดจากจอมากกว่าค่าใน (ค) ประมาณ 1.4 เท่า', 'ค่าสูงสุดจากจอเท่ากับค่าใน (ค)', 'ค่าสูงสุดจากจอน้อยกว่าค่าใน (ค)'];
-const E_OPTS = ['', 'คาบประมาณ 20 ms ความถี่ประมาณ 50 Hz', 'คาบประมาณ 10 ms ความถี่ประมาณ 100 Hz', 'คาบประมาณ 50 ms ความถี่ประมาณ 20 Hz'];
+const B_OPTS = ['', 'สว่างใกล้เคียงกับ (ก)', 'สว่างกว่า (ก) มาก', 'สว่างน้อยกว่า (ก) มาก'];
 const EROWS = {
   a: ['(ก) ปิดสวิตช์ ต่อหลอด 6 V กับขั้ว AC 6 V ของหม้อแปลงโวลต์ต่ำ แล้วเปิดสวิตช์ ดูหลอด', A_OPTS],
   b: ['(ข) ตั้งมัลติมิเตอร์ย่าน DC V (20 V) แล้ววัดแรงดันคร่อมหลอด', V_OPTS],
   c: ['(ค) เปลี่ยนเป็นย่าน AC V (20 V) วัดแรงดันคร่อมหลอดที่จุดเดิม', V_OPTS],
-  d: ['(ง) ต่อโพรบออสซิลโลสโคปคร่อมหลอด นับช่องจากเส้นกลางถึงยอดคลื่น คูณ V/ช่อง ได้ค่าสูงสุด V0 แล้วเทียบกับค่าใน (ค)', D_OPTS],
-  e: ['(จ) บนจอเดิม นับจำนวนช่องของ 1 คาบ คูณ ms/ช่อง ได้คาบ T แล้วหา f = 1/T', E_OPTS]
+  d: ['(ง) ปิดสวิตช์ ปลดหลอดจากหม้อแปลง แล้วต่อหลอดดวงเดิมกับถ่าน AA 4 ก้อน (ไฟตรงประมาณ 6 V) วัดด้วยย่าน DC V แล้วเทียบความสว่างกับ (ก)', B_OPTS],
+  e: ['(จ) ครูต่อออสซิลโลสโคปคร่อมหลอดที่ใช้ไฟสลับแล้วฉายจอ ทุกคนนับช่องจากเส้นกลางถึงยอดคลื่น คูณ V/ช่อง ได้ค่าสูงสุด V0 แล้วเทียบกับค่าใน (ค) และนับช่องของ 1 คาบหา T', D_OPTS]
 };
 const ESIM = {
   a: 'กระแสกลับทิศ 100 ครั้งต่อวินาที แต่ p = vi ไม่ติดลบ ไส้หลอดร้อนตลอด เย็นลงไม่ทัน (S1 กรณี 4)', b: 'ย่าน DC V แสดงค่าเฉลี่ย ไฟสลับได้ 0 V (S2 กรณี 1)', c: 'ย่าน AC V แสดงค่ายังผล 6.00 V (S2 กรณี 2)',
-  d: 'V0 = 8.49 V = 1.41 × 6.00 V (S2 กรณี 3)', e: 'T = 20 ms f = 50 Hz (S2 กรณี 3 และ 4)'
+  d: 'ไฟสลับค่ายังผล 6 V กับไฟตรง 6 V ทำให้หลอดร้อนเท่ากัน จึงสว่างใกล้เคียงกัน (ความหมายของค่ายังผล)', e: 'V0 = 8.49 V = 1.41 × 6.00 V T = 20 ms f = 50 Hz (S2 กรณี 3)'
 };
-const CAUSES = ['', 'ไม่มี (ผลตรงกัน)', 'ตั้งมัลติมิเตอร์ผิดย่าน', 'อ่านจำนวนช่องผิด หรือคูณ V/ช่อง ms/ช่อง ผิด', 'ตั้งโพรบกับเครื่องไม่ตรงกัน (×1 / ×10)', 'แรงดันจริงของหม้อแปลงต่างจากป้าย', 'สายต่อหลวม', 'อื่น ๆ (เขียนรายละเอียด)'];
+const CAUSES = ['', 'ไม่มี (ผลตรงกัน)', 'ตั้งมัลติมิเตอร์ผิดย่าน', 'อ่านจำนวนช่องผิด หรือคูณ V/ช่อง ms/ช่อง ผิด', 'ถ่านอ่อน แรงดันต่ำกว่า 6 V', 'แรงดันจริงของหม้อแปลงต่างจากป้าย', 'สายต่อหลวม', 'อื่น ๆ (เขียนรายละเอียด)'];
 const opts = arr => arr.map(v => `<option value="${v}">${v || 'เลือก'}</option>`).join('');
 $('tbE').innerHTML = EKEYS.map(k => `<tr><td class="l">${EROWS[k][0]}</td><td><select id="e_${k}_rule">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_res">${opts(EROWS[k][1])}</select></td><td><select id="e_${k}_rep">${opts(EROWS[k][1])}</select></td><td class="l" style="min-width:104px"><span id="e_${k}_sim" hidden>${ESIM[k]}</span><span id="e_${k}_simH" class="si">แสดงหลังเลือกผลจริง</span></td><td id="e_${k}_match">-</td><td><select id="e_${k}_cause" style="max-width:185px">${opts(CAUSES)}</select><input id="e_${k}_note" placeholder="รายละเอียด" style="width:140px;margin-top:4px"></td></tr>`).join('');
 function renderESim() {      // the simulation's result for a row appears after that row's real result is chosen
@@ -1285,7 +1285,7 @@ function renderESim() {      // the simulation's result for a row appears after 
 $('tbE').addEventListener('change', renderESim);
 const EFIELDS = ['rule', 'res', 'rep', 'cause', 'note'];
 EKEYS.forEach(k => EFIELDS.forEach(f => { const el = $(`e_${k}_${f}`); if (el) el.addEventListener('change', () => { D.exp[k][f] = el.value; save(); renderE(); renderStatus(); }); }));
-const VKEYS = ['vDC', 'vAC', 'divV', 'vdiv', 'divT', 'tdiv'];
+const VKEYS = ['vDC', 'vAC', 'vBat', 'divV', 'vdiv', 'divT', 'tdiv'];
 VKEYS.forEach(v => $('e_' + v).addEventListener('change', () => { D.exp.v[v] = $('e_' + v).value.trim(); save(); renderECalc(); }));
 qsa('.chk').forEach(c => c.onchange = () => { D.exp.chk[+c.dataset.i] = c.checked; save(); });
 function eCalc(v) {   // values read by the group → V0, V0/√2, ratio to AC V, T, f (blank when a value is missing)
@@ -1297,8 +1297,8 @@ function renderECalc() {
   $('eCalc').innerHTML = [ok(r.V0) ? `V0 = ${f2(r.V0)} V · V0/√2 = ${f2(r.Vr)} V` : 'กรอกจำนวนช่องแนวตั้งและ V/ช่อง', ok(r.ratio) ? `V0 ÷ ค่าย่าน AC V = ${r.ratio.toFixed(2)}` : '', ok(r.T) ? `T = ${r.T.toFixed(1)} ms · f = ${r.f.toFixed(0)} Hz` : 'กรอกจำนวนช่องของ 1 คาบและ ms/ช่อง'].filter(Boolean).join(' · ');
 }
 $('eOther').onchange = () => { D.exp.other = $('eOther').checked; save(); }; $('eOtherGroup').onchange = () => { D.exp.otherGroup = $('eOtherGroup').value; save(); };
-// pattern check from the first result: (ก) steady light · (ข) DC V near 0 · (ค) AC V near the 6 V on the terminal · (ง) peak about 1.4 times (ค) · (จ) T about 20 ms
-const EOK = { a: A_OPTS[1], b: V_OPTS[1], c: V_OPTS[2], d: D_OPTS[1], e: E_OPTS[1] };
+// pattern check from the first result: (ก) steady light · (ข) DC V near 0 · (ค) AC V near the 6 V on the terminal · (ง) lamp on 4 AA cells about as bright as (ก) · (จ) peak about 1.4 times (ค)
+const EOK = { a: A_OPTS[1], b: V_OPTS[1], c: V_OPTS[2], d: B_OPTS[1], e: D_OPTS[1] };
 function eCheck(get) {      // get(k) → the first result of row k · returns { k: 'ตรง' | 'ไม่ตรง' | '' }
   const out = {}; EKEYS.forEach(k => { const v = get(k); out[k] = !v ? '' : (v === EOK[k] ? 'ตรง' : 'ไม่ตรง'); }); return out;
 }
@@ -1471,7 +1471,7 @@ $('btnPrompt').onclick = () => {
   const s1 = S1C.filter(k => D.s1[k.id]).map(k => { const r = D.s1[k.id]; return `${k.lab}: V0 ${fmtBig(r.V0)} V ค่าเฉลี่ยของ v ${fmtBig(r.avg)} V Vrms ${fmtBig(r.Vrms)} V Irms ${fmtBig(r.Irms)} A P ${fmtW(r.P)} W`; }).join(' · ') || '-';
   const s2 = S2C.filter(k => D.s2[k.id]).map(k => { const r = D.s2[k.id]; return `${k.lab} (${instTxt(k)}): อ่านได้ ${f2(r.read)} V คือ${r.means}`; }).join(' · ') || '-';
   const v = D.exp.v, e = eCalc(v), ok = x => isFinite(x) && x > 0;
-  $('mPrompt').value = `ช่วยอธิบายว่าป้าย 230 V บนหม้อต้มน้ำซุปไฟฟ้าหมายความว่าอย่างไร ค่ายังผล ค่าสูงสุด และค่าเฉลี่ยของไฟฟ้ากระแสสลับต่างกันอย่างไร และทำไมมัลติมิเตอร์ย่าน DC V วัดไฟสลับได้ใกล้ศูนย์ (ใช้หน่วย SI)\nข้อมูลจากการจำลองของฉัน: ${s1}\nเครื่องวัด: ${s2}\nข้อมูลจากการทดลองของกลุ่มฉัน (หม้อแปลงขั้ว AC 6 V ต่อหลอด 6 V): (ก) ${eTxt('a')} · (ข) ย่าน DC V ${v.vDC || '-'} V · (ค) ย่าน AC V ${v.vAC || '-'} V · (ง) ค่าสูงสุดจากจอ ${ok(e.V0) ? f2(e.V0) + ' V' : '-'} · (จ) คาบ ${ok(e.T) ? e.T.toFixed(1) + ' ms' : '-'}\nให้ตรวจว่าคำอธิบายสอดคล้องกับข้อมูลเหล่านี้หรือไม่`;
+  $('mPrompt').value = `ช่วยอธิบายว่าป้าย 230 V บนหม้อต้มน้ำซุปไฟฟ้าหมายความว่าอย่างไร ค่ายังผล ค่าสูงสุด และค่าเฉลี่ยของไฟฟ้ากระแสสลับต่างกันอย่างไร และทำไมมัลติมิเตอร์ย่าน DC V วัดไฟสลับได้ใกล้ศูนย์ (ใช้หน่วย SI)\nข้อมูลจากการจำลองของฉัน: ${s1}\nเครื่องวัด: ${s2}\nข้อมูลจากการทดลองของกลุ่มฉัน (หม้อแปลงขั้ว AC 6 V ต่อหลอด 6 V): (ก) ${eTxt('a')} · (ข) ย่าน DC V ${v.vDC || '-'} V · (ค) ย่าน AC V ${v.vAC || '-'} V · (ง) หลอดดวงเดิมกับถ่าน 4 ก้อน ${v.vBat || '-'} V ${eTxt('d')} · (จ) ค่าสูงสุดจากจอ ${ok(e.V0) ? f2(e.V0) + ' V' : '-'} คาบ ${ok(e.T) ? e.T.toFixed(1) + ' ms' : '-'}\nให้ตรวจว่าคำอธิบายสอดคล้องกับข้อมูลเหล่านี้หรือไม่`;
   D.after.prompt = $('mPrompt').value; save();
 };
 $('btnCopyPrompt').onclick = async () => { try { await navigator.clipboard.writeText($('mPrompt').value); alert('คัดลอกแล้ว'); } catch (e) { $('mPrompt').select(); alert('กด Ctrl+C เพื่อคัดลอก'); } };
@@ -1673,17 +1673,18 @@ var EQ = (function () {
 
 function drawE() {
   const c = $('cvE').getContext('2d'), W = 980, H = 260; c.clearRect(0, 0, W, H);
-  EQ.bench(c, W, H, 214); EQ.title(c, 'ภาพชุดทดลอง: หม้อแปลงโวลต์ต่ำ หลอด 6 V มัลติมิเตอร์ และออสซิลโลสโคป');
-  EQ.supply(c, 30, 110, 190, 104, ['AC 6 V', 'AC 12 V']);
-  EQ.bulbOnBase(c, 330, 172, 24); EQ.lab(c, 'หลอด 6 V', 330, 124);
-  EQ.multimeter(c, 420, 90, 100, 120, 'AC V 20 V'); EQ.lab(c, 'มัลติมิเตอร์คร่อมหลอด', 470, 70);
-  // oscilloscope (blank screen, set up by the teacher)
-  AP.body(c, 600, 70, 300, 144, 10, '#d7dde5'); SC.box(c, 616, 84, 170, 116, 6, SC.lin(c, 0, 84, 0, 200, [[0, '#0d3b22'], [1, '#052e16']]));
-  c.save(); c.strokeStyle = 'rgba(134,239,172,0.25)'; c.lineWidth = 1; for (let i = 1; i < 10; i++) { c.beginPath(); c.moveTo(616 + i * 17, 84); c.lineTo(616 + i * 17, 200); c.stroke(); } for (let j = 1; j < 8; j++) { c.beginPath(); c.moveTo(616, 84 + j * 14.5); c.lineTo(786, 84 + j * 14.5); c.stroke(); } c.restore();
-  for (let k = 0; k < 6; k++) { c.save(); c.fillStyle = SC.rad(c, 810 + (k % 2) * 40, 100 + Math.floor(k / 2) * 34, 1, 12, [[0, '#9ca3af'], [1, '#374151']]); c.beginPath(); c.arc(812 + (k % 2) * 40, 102 + Math.floor(k / 2) * 34, 11, 0, 6.283); c.fill(); c.restore(); }
-  EQ.lab(c, 'ออสซิลโลสโคป (ครูเปิดและตั้งค่าเริ่มต้น)', 750, 48);
-  EQ.lead(c, [[94, 198], [312, 200]], '#dc2626'); EQ.lead(c, [[114, 198], [200, 236], [350, 200]], '#1f2937');
-  EQ.lead(c, [[318, 196], [452, 204]], '#1f2937'); EQ.lead(c, [[342, 196], [488, 204]], '#dc2626'); EQ.lead(c, [[346, 192], [540, 230], [640, 214]], '#2563eb'); EQ.lab(c, 'โพรบคร่อมหลอด', 540, 236, 'center', '#1d4ed8');
+  EQ.bench(c, W, H, 214); EQ.title(c, 'ภาพชุดทดลอง: หลอด 6 V กับไฟกระแสสลับ 6 V และถ่าน AA 4 ก้อน');
+  EQ.supply(c, 24, 110, 170, 104, ['AC 6 V', 'AC 12 V']); EQ.bulbOnBase(c, 262, 172, 24); EQ.multimeter(c, 316, 92, 90, 118, 'AC V 20 V');
+  EQ.lead(c, [[82, 198], [246, 200]], '#dc2626'); EQ.lead(c, [[100, 198], [180, 234], [278, 200]], '#1f2937'); EQ.lead(c, [[252, 196], [345, 204]], '#1f2937'); EQ.lead(c, [[272, 196], [377, 204]], '#dc2626');
+  EQ.lab(c, '(ก)–(ค) หลอดกับขั้ว AC 6 V', 250, 60, 'center', '#1d4ed8'); EQ.lab(c, 'หลอด 6 V', 262, 122);
+  c.save(); c.setLineDash([6, 5]); c.strokeStyle = 'rgba(80,60,30,.4)'; c.lineWidth = 1.5; [430, 700].forEach(x => { c.beginPath(); c.moveTo(x, 40); c.lineTo(x, 240); c.stroke(); }); c.restore();
+  EQ.aaPack(c, 446, 150, 4, 74); EQ.lab(c, 'ถ่าน AA 4 ก้อน', 486, 134); EQ.bulbOnBase(c, 566, 172, 24); EQ.multimeter(c, 604, 92, 84, 118, 'DC V 20 V');
+  EQ.lead(c, [[522, 160], [552, 200]], '#dc2626'); EQ.lead(c, [[446, 206], [500, 236], [582, 200]], '#1f2937'); EQ.lead(c, [[556, 196], [631, 204]], '#1f2937'); EQ.lead(c, [[576, 196], [661, 204]], '#dc2626');
+  EQ.lab(c, '(ง) หลอดดวงเดิมกับถ่าน', 566, 60, 'center', '#c62828');
+  AP.body(c, 722, 84, 236, 124, 10, '#d7dde5'); SC.box(c, 734, 96, 150, 100, 6, SC.lin(c, 0, 96, 0, 196, [[0, '#0d3b22'], [1, '#052e16']]));
+  c.save(); c.strokeStyle = 'rgba(134,239,172,0.25)'; c.lineWidth = 1; for (let i = 1; i < 10; i++) { c.beginPath(); c.moveTo(734 + i * 15, 96); c.lineTo(734 + i * 15, 196); c.stroke(); } for (let j = 1; j < 8; j++) { c.beginPath(); c.moveTo(734, 96 + j * 12.5); c.lineTo(884, 96 + j * 12.5); c.stroke(); } c.restore();
+  for (let k = 0; k < 6; k++) { c.save(); c.fillStyle = SC.rad(c, 902 + (k % 2) * 30, 112 + Math.floor(k / 2) * 32, 1, 10, [[0, '#9ca3af'], [1, '#374151']]); c.beginPath(); c.arc(904 + (k % 2) * 30, 114 + Math.floor(k / 2) * 32, 9, 0, 6.283); c.fill(); c.restore(); }
+  EQ.lab(c, '(จ) ออสซิลโลสโคปของครู ฉายจอให้ทั้งห้อง', 838, 60, 'center', '#334155');
   EQ.note(c, null, W, H);
 }
 (function () { function go() { try { drawE(); } catch (e) { console.error(e); } } go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); document.querySelectorAll('.tab[data-tab=E]').forEach(function (t) { t.addEventListener('click', function () { setTimeout(go, 0); }); }); })();
