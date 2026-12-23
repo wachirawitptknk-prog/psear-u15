@@ -1528,7 +1528,7 @@ function renderSummary() {
   const yes = b => b ? '✓' : '–';
   $('xSummary').innerHTML = `<table><tbody>
   <tr><td class="l">ผู้ใช้</td><td class="l">${signedIn() ? `${D.user.room} เลขที่ ${D.user.no} กลุ่ม ${D.user.group}` : 'ยังไม่ได้ลงชื่อ'}</td></tr>
-  <tr><td class="l">P ทบทวน · คำทำนาย</td><td class="l">ทบทวนหน่วย ${D.rv.a ? (rvOk() ? '✓' : 'ผิด') : '–'} · ${yes(D.pred.lockedAt)} ${D.pred.choice ? D.pred.choice + ' ความมั่นใจ ' + D.pred.conf : ''}</td></tr>
+  <tr><td class="l">P ทบทวน · คำทำนาย</td><td class="l">ทบทวนก่อนทำนาย ${D.rv.a ? (rvOk() ? '✓' : 'ผิด') : '–'} · ${yes(D.pred.lockedAt)} ${D.pred.choice ? D.pred.choice + ' ความมั่นใจ ' + D.pred.conf : ''}</td></tr>
   <tr><td class="l">S ตาราง S1 / S2 / ข้อสรุป</td><td class="l">S1 ${S1C.filter(k => D.s1[k.id]).length}/6 กรณี · S2 ${S2C.filter(k => D.s2[k.id]).length}/6 กรณี · ข้อสรุป ${D.concl.result || '–'}</td></tr>
   <tr><td class="l">E ผลการวัดไฟฟ้ากระแสสลับ</td><td class="l">บันทึกผล ${EKEYS.filter(k => D.exp[k].res).length}/5 แถว · ผลซ้ำ ${EKEYS.filter(k => D.exp[k].rep).length}/5 · ตรวจตนเอง ${D.exp.chk.filter(Boolean).length}/4 · คำอธิบาย ${yes(D.eExpl)}</td></tr>
   <tr><td class="l">A Quiz</td><td class="l">${D.quiz.submittedAt ? (D.quiz.correct * 0.5).toFixed(1) + ' / 5' : 'ยังไม่ส่ง'}</td></tr>
