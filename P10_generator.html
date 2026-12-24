@@ -638,7 +638,6 @@ var AP = (function () {
     <b>ภารกิจ:</b>
     <button class="chip" data-mode="s1">S1 ฟลักซ์และอีเอ็มเอฟขณะหมุน</button>
     <button class="chip" data-mode="s2">S2 ชนิดวงแหวน ความเร็วรอบ หลอดไฟ</button>
-    <button class="chip kk" data-mode="free" aria-label="ไขปริศนาแคมของ (งานหลังคาบ)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5a3 3 0 1 1 4 0h5v4a3 3 0 1 1 0 4v5H3z"/></svg>ไขปริศนาแคมของ<span class="kk-t">งานหลังคาบ</span></button>
   </div>
   <div class="note" id="missionNote" style="margin-top:0"></div>
   <div class="simwrap">
@@ -825,9 +824,18 @@ var AP = (function () {
   <h3>ปริศนาแคมของ</h3>
   <div class="mq" style="font-size:1.06rem;margin:2px 0 8px"><b>หมุนมือปั่นไฟ:</b> ขดลวดใหญ่แค่ไหนและหมุนเร็วเท่าไร ร้านในตลาดท่าเสด็จจึงมีไฟสำรองยามไฟดับ</div>
   <div class="note"><b>ฮู้บ่ หนองคายบ้านเฮา:</b> ตลาดท่าเสด็จ (ตลาดอินโดจีน) ริมแม่น้ำโขงเคยเป็นท่าเรือข้ามฟากไทย–ลาว ปัจจุบันขายสินค้าจากจีน เวียดนาม และของฝากท้องถิ่น<br><b>สถานการณ์:</b> ร้านในตรอกของตลาดอยากมีไฟฉุกเฉินแบบมือหมุนไว้ใช้ตอนไฟดับ เครื่องกำเนิดไฟฟ้ามือหมุนมีขดลวดหมุนในสนามแม่เหล็ก<br><span class="si">"ฮู้บ่ หนองคายบ้านเฮา" แปลว่า รู้ไหม หนองคายบ้านเรา เป็นเรื่องจริงของจังหวัดหนองคาย ส่วนสถานการณ์เป็นเรื่องสมมติ</span></div>
-  <div class="si">ไปที่ขั้น S กด "ไขปริศนาแคมของ" แล้วปรับ N B A และความเร็วรอบ ภายใต้เงื่อนไข (ค่าสมมติ): มือหมุนได้ไม่เกิน 2.0 รอบต่อวินาที · แม่เหล็กที่มี B ไม่เกิน 0.20 T · ลวดพอพันได้ไม่เกิน 400 รอบ · ขดลวดสี่เหลี่ยมจัตุรัสด้านไม่เกิน 8.0 cm (A ไม่เกิน 64 cm²) · ต้องการอีเอ็มเอฟสูงสุดอย่างน้อย 6.0 V · กดปุ่มด้านล่างทุกครั้งที่ลอง อย่างน้อย 4 แบบ ระบบตรวจเงื่อนไขให้</div>
-  <div class="row"><button id="btnStem" class="g">บันทึกแบบปัจจุบัน</button><button id="btnStemClear" class="chip">ล้างรายการ</button></div>
-  <div class="scroll"><table><thead><tr><th>ครั้ง</th><th>N</th><th>B (T)</th><th>A (cm²)</th><th>f (รอบ/s)</th><th>ε สูงสุด (V)</th><th>ผล</th></tr></thead><tbody id="tbStem"></tbody></table></div>
+  <div class="si">ในกรอบ "ไขปริศนาแคมของ" ปรับ N B A และความเร็วรอบ ภายใต้เงื่อนไข (ค่าสมมติ): มือหมุนได้ไม่เกิน 2.0 รอบต่อวินาที · แม่เหล็กที่มี B ไม่เกิน 0.20 T · ลวดพอพันได้ไม่เกิน 400 รอบ · ขดลวดสี่เหลี่ยมจัตุรัสด้านไม่เกิน 8.0 cm (A ไม่เกิน 64 cm²) · ต้องการอีเอ็มเอฟสูงสุดอย่างน้อย 6.0 V · กด "บันทึกแบบปัจจุบัน" ทุกครั้งที่ลอง อย่างน้อย 4 แบบ ระบบตรวจเงื่อนไขให้</div>
+  <div class="pzbox">
+    <div class="pzhd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5a3 3 0 1 1 4 0h5v4a3 3 0 1 1 0 4v5H3z"/></svg>ไขปริศนาแคมของ<span class="pzst"><i><b>1</b>ปรับค่า</i><i><b>2</b>ดูผล</i><i><b>3</b>กดบันทึก</i></span></div>
+    <div class="pzbd">
+      <div class="si pznote">ปรับชนิดวงแหวน ทิศการหมุน N B A ความเร็วรอบ และหลอดไฟ แล้วกด "หมุน 1 รอบ" · ค่าในกรอบนี้ไม่บันทึกลงตาราง S1 S2 และ F3</div>
+      <div id="simPz"></div>
+      <div id="pzRec">
+        <div class="row"><button id="btnStem" class="g">บันทึกแบบปัจจุบัน</button><button id="btnStemClear" class="chip">ล้างรายการ</button><span class="pzn" id="pzN"></span></div>
+        <div class="scroll"><table><thead><tr><th>ครั้ง</th><th>N</th><th>B (T)</th><th>A (cm²)</th><th>f (รอบ/s)</th><th>ε สูงสุด (V)</th><th>ผล</th></tr></thead><tbody id="tbStem"></tbody></table></div>
+      </div>
+    </div>
+  </div>
   <label>ข้อสรุปของฉัน: ถ้าต้องการอีเอ็มเอฟสูงสุดมากขึ้น ควรปรับอะไร และมีข้อจำกัดอะไรในชีวิตจริง</label><textarea id="mStem"></textarea>
   <h3>บันทึกความรู้ช่วยชุมชน (F11)</h3>
   <label>อธิบายให้แม่ค้าที่ใช้เครื่องปั่นไฟในตลาดนัดเข้าใจว่า ทำไมเครื่องปั่นไฟต้องหมุนด้วยความเร็วรอบคงที่จึงได้ไฟ 50 Hz และทำไมเปิดไฟหรือพัดลมเพิ่มแล้วเครื่องยนต์ต้องทำงานหนักขึ้นและใช้น้ำมันมากขึ้น</label><textarea id="mF11"></textarea>
@@ -961,7 +969,7 @@ $('btnSignin').onclick = () => {
 };
 $('btnNewUser').onclick = () => {
   if (!confirm('ล้างข้อมูลทั้งหมดของผู้ใช้คนปัจจุบันในเครื่องนี้? ควรดาวน์โหลด CSV ส่งครูก่อน')) return;
-  D = blank(); save(); renderAll();
+  D = blank(); save(); renderAll(); PZ.reset();
 };
 
 /* ---------- stage tabs + time stamps ---------- */
@@ -1121,7 +1129,7 @@ $('btnTurn').onclick = () => run(freeK(), null, 360);
 const NOTES = {
   s1: 'ภารกิจ S1 ฟลักซ์และอีเอ็มเอฟขณะขดลวดหมุน: กดปุ่ม 1–6 ทีละปุ่ม สื่อหมุนขดลวดจากตำแหน่งที่ระนาบขดลวดตั้งฉากกับ B ไปจนถึงมุม ωt ที่กำหนด (ภาพช้าลง 3 เท่า) แล้วบันทึก θ ฟลักซ์ต่อรอบ และอีเอ็มเอฟขณะนั้นลงตาราง S1 · ดูกราฟ Φ กับ t คู่กับ ε กับ t',
   s2: 'ภารกิจ S2 ชนิดวงแหวน ความเร็วรอบ และหลอดไฟ: กดปุ่ม 1–6 สื่อหมุนขดลวด 1 รอบ แล้วบันทึกอีเอ็มเอฟสูงสุด เวลา 1 รอบ เครื่องหมายของอีเอ็มเอฟ กระแสสูงสุดผ่านหลอด และแรงต้านการหมุน · เปลี่ยนทีละอย่าง',
-  free: 'ไขปริศนาแคมของ: ปรับชนิดวงแหวน ทิศการหมุน N B A ความเร็วรอบ และหลอดไฟ แล้วกด "หมุน 1 รอบ" · ค่าในโหมดนี้ไม่บันทึกลงตาราง S1 S2 และ F3'
+  free: ''
 };
 function setMode(m) {
   sim.mode = m; qsa('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
@@ -1462,13 +1470,14 @@ $('btnPrompt').onclick = () => {
 $('btnCopyPrompt').onclick = async () => { try { await navigator.clipboard.writeText($('mPrompt').value); alert('คัดลอกแล้ว'); } catch (e) { $('mPrompt').select(); alert('กด Ctrl+C เพื่อคัดลอก'); } };
 $('btnStem').onclick = () => {
   if (needSignin()) return;
-  if (sim.mode !== 'free') { alert('ไปที่ขั้น S แล้วกดปุ่ม "ไขปริศนาแคมของ" ก่อน'); return; }
+  if (sim.mode !== 'free') PZ.open();
   const r = stemCheck(sim.N, sim.B, sim.A, sim.f); D.after.stemLog.push({ N: sim.N, B: sim.B, A: sim.A, f: sim.f, e: r.e, pass: r.pass, why: r.why }); save(); renderStem();
 };
 $('btnStemClear').onclick = () => { if (!confirm('ล้างรายการปริศนาแคมของ?')) return; D.after.stemLog = []; save(); renderStem(); };
 function renderStem() {
   const L = D.after.stemLog;
   $('tbStem').innerHTML = L.map((r, i) => `<tr${r.pass ? ' style="background:#ecfdf5"' : ''}><td>${i + 1}</td><td>${r.N}</td><td>${r.B.toFixed(2)}</td><td>${Math.round(r.A * 1e4)}</td><td>${r.f.toFixed(1)}</td><td>${r.e.toFixed(2)}</td><td class="l">${r.pass ? '✓ ' : '✗ '}${esc(r.why)}</td></tr>`).join('') || '<tr><td colspan="7">ยังไม่มีข้อมูล</td></tr>';
+  pzCount(L.length);
 }
 
 
@@ -1525,7 +1534,21 @@ function renderSummary() {
 /* ---------- init ---------- */
 /* ---------- init ---------- */
 function renderAll() { renderSignin(); renderP(); renderS(); renderF3(); renderE(); renderQuiz(); renderR(); renderCum(); renderStem(); renderStatus(); drawScene(); $('mPrompt').value = D.after.prompt; $('mPromptCheck').value = D.after.promptCheck; $('mStem').value = D.after.stem; $('mF11').value = D.after.f11; }
-load(); renderAll(); setMode('s1');</script>
+/* ---------- ไขปริศนาแคมของ (แท็บงานหลังคาบ): ย้ายหน้าจอจำลองชุดเดียวไปมา เก็บค่าของขั้น S กับของปริศนาแยกกัน ---------- */
+const PZ_MIN = 4;
+function pzCount(n) { const e = $('pzN'); e.textContent = n >= PZ_MIN ? `✓ บันทึกแล้ว ${n} แบบ ครบอย่างน้อย ${PZ_MIN} แบบ` : `บันทึกแล้ว ${n} แบบ · ต้องมีอย่างน้อย ${PZ_MIN} แบบ`; e.classList.toggle('ok', n >= PZ_MIN); }
+load(); renderAll(); setMode('s1');
+const PZ = (() => {
+  const box = document.querySelector('#panelS .simwrap'), home = box.parentNode, next = box.nextSibling, rec = $('pzRec'), copy = () => Object.assign({}, sim, { anim: null });
+  let S = copy(), P = null, on = false; const S0 = copy();
+  const sync = () => { if (sim.mode === 'free') syncFree(); drawSim(); }, end = () => { if (sim.anim) step(sim.anim.t0 + 1e6); };
+  return {
+    open() { if (on) { sync(); return; } end(); S = copy(); on = true; $('simPz').appendChild(box); box.lastElementChild.appendChild(rec); Object.assign(sim, S0); setMode('free'); if (P) Object.assign(sim, P); sync(); },
+    close() { if (!on) return; end(); P = copy(); on = false; $('simPz').after(rec); home.insertBefore(box, next); setMode(S.mode); Object.assign(sim, S); sync(); },
+    reset() { P = null; if (on) { on = false; S = Object.assign({}, S0); PZ.open(); S = Object.assign({}, S0); } else { on = true; S = Object.assign({}, S0); PZ.close(); P = null; } }
+  };
+})();
+qsa('.tab').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === 'M') PZ.open(); else if (b.dataset.tab === 'S') PZ.close(); }));</script>
 <!--PSEAR-THEME-BODY--><script>
 /* ===== PSEAR theme: header chips and stage badges (layout only, no data) ===== */
 (function () {
@@ -1677,16 +1700,23 @@ function drawE() {
 }
 (function () { function go() { try { drawE(); } catch (e) { console.error(e); } } go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); document.querySelectorAll('.tab[data-tab=E]').forEach(function (t) { t.addEventListener('click', function () { setTimeout(go, 0); }); }); })();
 /*PSEAR-VIS-ESCRIPT-END*/</script>
-<!--PSEAR-KK--><style>
-/* ปุ่มไขปริศนาแคมของ */
-.chip.kk{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(120deg,#0a6480 0%,#0c766f 58%,#9a5b10 100%)!important;color:#fff!important;border:0!important;border-radius:999px;padding:6px 7px 6px 12px;font-weight:700;letter-spacing:.2px;line-height:1.3;box-shadow:0 3px 10px rgba(10,100,128,.35),inset 0 1px 0 rgba(255,255,255,.28);text-shadow:0 1px 1px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s,filter .15s}
-.chip.kk svg{width:21px;height:21px;flex:none;fill:#ffd772;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
-.chip.kk .kk-t{font-size:.74rem;font-weight:600;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:1px 8px;text-shadow:none}
-.chip.kk:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(10,100,128,.42);filter:brightness(1.07)}
-.chip.kk.on{background:linear-gradient(120deg,#074a5f 0%,#095a55 58%,#7a470b 100%)!important;box-shadow:0 0 0 3px #ffd772,0 4px 12px rgba(10,100,128,.4)}
-.chip.kk:focus-visible{outline:3px solid #ffd772;outline-offset:2px}
-@media print{.chip.kk{background:#fff!important;color:#000!important;border:1.5px solid #000!important;box-shadow:none;text-shadow:none}.chip.kk svg{fill:#000}.chip.kk .kk-t{border-color:#000}}
-</style><!--/PSEAR-KK-->
+<!--PSEAR-PZ--><style>
+/* กรอบไขปริศนาแคมของในแท็บงานหลังคาบ */
+.pzbox{--stage:#0c766f;--stage-soft:#e6f5f3;border:2px solid #0c766f;border-radius:18px;overflow:hidden;margin:12px 0;background:#fff;box-shadow:0 8px 22px rgba(10,100,128,.14)}
+.pzhd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:10px 16px;font-weight:700;font-size:1.14rem;letter-spacing:.2px;color:#fff;background:linear-gradient(120deg,#0a6480 0%,#0c766f 58%,#9a5b10 100%);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pzhd svg{width:26px;height:26px;flex:none;fill:#ffd772;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.pzst{display:flex;flex-wrap:wrap;gap:4px 12px;margin-left:auto;font-size:.86rem;font-weight:600;letter-spacing:0}
+.pzst i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.pzst b{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:#ffd772;color:#3b2a05;text-shadow:none;font-size:.86em}
+.pzbd{padding:12px 14px 14px}.pznote{margin:0 0 10px}
+#pzRec{margin-top:12px}#simPz #pzRec{padding-top:12px;border-top:1px dashed #b9d3d0}#pzRec .row{margin-bottom:8px}
+.pzn{font-size:.86rem;font-weight:600;color:#7a470b;background:#fff6dd;border:1px solid #f0d692;border-radius:999px;padding:3px 12px}.pzn.ok{color:#0b5e40;background:#e7f8ef;border-color:#a9dfc3}
+.ponly{display:none}#simPz .ponly{display:inline}#simPz .sonly,#simPz #missionNote,#simPz #ptsH,#simPz #s1PtsH,#simPz #s2PtsH,#simPz #ctrlMsg{display:none}
+#simPz .simwrap{grid-template-columns:330px minmax(0,1fr)}#simPz .simwrap>*{min-width:0}
+@media(max-width:980px){#simPz .simwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#pzRec td.l{min-width:10em}.pzbd{padding:10px 8px 12px}.pzhd{padding:9px 12px}.pzst{margin-left:0}}
+@media print{.pzbox{box-shadow:none}.pzhd{background:#fff;color:#000;text-shadow:none;border-bottom:1px solid #000}}
+</style><!--/PSEAR-PZ-->
 </body>
 
 </html>

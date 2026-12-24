@@ -629,12 +629,11 @@ var AP = (function () {
     <b>ตั้งค่าภารกิจ (F9):</b>
     <button id="presetS1" class="chip">ภารกิจ S1 แกลแวนอมิเตอร์</button>
     <button id="presetS2" class="chip">ภารกิจ S2 มอเตอร์</button>
-    <button id="presetFree" class="chip kk" aria-label="ไขปริศนาแคมของ (งานหลังคาบ)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5a3 3 0 1 1 4 0h5v4a3 3 0 1 1 0 4v5H3z"/></svg>ไขปริศนาแคมของ<span class="kk-t">งานหลังคาบ</span></button>
   </div>
   <div class="simwrap">
     <div class="ctrl">
-      <label>อุปกรณ์</label>
-      <div class="line"><select id="mode"><option value="galv">แกลแวนอมิเตอร์ (สนามแบบรัศมี)</option><option value="motor">มอเตอร์ไฟฟ้ากระแสตรง</option></select></div>
+      <label class="sonly">อุปกรณ์</label>
+      <div class="line sonly"><select id="mode"><option value="galv">แกลแวนอมิเตอร์ (สนามแบบรัศมี)</option><option value="motor">มอเตอร์ไฟฟ้ากระแสตรง</option></select></div>
       <label>กระแสไฟฟ้า I (mA)</label>
       <div class="line"><input id="rI" type="range" min="0" max="2000" step="1"><input id="nI" type="number" min="0" max="2000" step="any"></div>
       <div class="si" id="siI"></div>
@@ -796,9 +795,18 @@ var AP = (function () {
   <h3>ปริศนาแคมของ</h3>
   <div class="mq" style="font-size:1.06rem;margin:2px 0 8px"><b>แบตไหวบ่ ให้เข็มบอก:</b> ออกแบบขดลวด แม่เหล็ก และสปริงอย่างไร เข็มจึงเบน 50°–60° บอกแบตเครื่องพ่นยาก่อนออกนาหนองคาย</div>
   <div class="note"><b>ฮู้บ่ หนองคายบ้านเฮา:</b> หนองคายมีพื้นที่ปลูกข้าวกว่า 5.5 แสนไร่ และยางพาราราว 3.4 แสนไร่ ตามข้อมูลของสำนักงานเกษตรจังหวัดหนองคาย<br><b>สถานการณ์:</b> เกษตรกรใช้เครื่องพ่นยาที่ใช้แบตเตอรี่ ถ้าแบตเตอรี่อ่อน มอเตอร์ปั๊มหมุนอ่อนและพ่นไม่ทั่ว จึงอยากได้เครื่องตรวจแบตเตอรี่แบบเข็มที่ใช้แกลแวนอมิเตอร์<br><span class="si">"ฮู้บ่ หนองคายบ้านเฮา" แปลว่า รู้ไหม หนองคายบ้านเรา เป็นเรื่องจริงของจังหวัดหนองคาย ส่วนสถานการณ์เป็นเรื่องสมมติ</span></div>
-  <div class="note">เครื่องตรวจต้องให้เข็มเบน 50°–60° เมื่อกระแส 100 mA เพราะในแบบจำลองนี้ขดลวดอยู่ระหว่างขั้วแม่เหล็กผิวโค้งได้ไม่เกินประมาณ 68° ถ้าหมุนเกินนั้น สนามที่ขดลวดไม่เป็นแบบรัศมีแล้ว · ไปที่ขั้น S กดปุ่ม "ไขปริศนาแคมของ" ตั้ง I = 100 mA ทิศ + แล้วปรับ N A B k ภายใต้เงื่อนไข: B ไม่เกิน 100 mT (แม่เหล็กถาวรขนาดเล็ก) · A ไม่เกิน 4 cm² (ขดลวดต้องใส่ในเครื่องได้) · k ไม่น้อยกว่า 0.00005 N·m/rad (สปริงอ่อนเกินไปเสียง่าย) · ผ่านเมื่อเข็มเบน 50°–60° · กดบันทึกทุกแบบที่ลอง อย่างน้อย 4 แบบ แล้วเขียนข้อสรุป</div>
-  <div class="row"><button id="btnStem" class="g">บันทึกแบบที่ตั้งอยู่ในขั้น S</button><button id="btnStemClear" class="d">ล้างรายการ</button></div>
-  <div class="scroll"><table><thead><tr><th>ครั้งที่</th><th>N</th><th>A (cm²)</th><th>B (mT)</th><th>k (N·m/rad)</th><th>I (mA)</th><th>φ (°)</th><th>ผล</th></tr></thead><tbody id="tbStem"></tbody></table></div>
+  <div class="note">เครื่องตรวจต้องให้เข็มเบน 50°–60° เมื่อกระแส 100 mA เพราะในแบบจำลองนี้ขดลวดอยู่ระหว่างขั้วแม่เหล็กผิวโค้งได้ไม่เกินประมาณ 68° ถ้าหมุนเกินนั้น สนามที่ขดลวดไม่เป็นแบบรัศมีแล้ว · ในกรอบ "ไขปริศนาแคมของ" ตั้ง I = 100 mA ทิศ + แล้วปรับ N A B k ภายใต้เงื่อนไข: B ไม่เกิน 100 mT (แม่เหล็กถาวรขนาดเล็ก) · A ไม่เกิน 4 cm² (ขดลวดต้องใส่ในเครื่องได้) · k ไม่น้อยกว่า 0.00005 N·m/rad (สปริงอ่อนเกินไปเสียง่าย) · ผ่านเมื่อเข็มเบน 50°–60° · กด "บันทึกแบบปัจจุบัน" ทุกครั้งที่ลอง อย่างน้อย 4 แบบ แล้วเขียนข้อสรุป</div>
+  <div class="pzbox">
+    <div class="pzhd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5a3 3 0 1 1 4 0h5v4a3 3 0 1 1 0 4v5H3z"/></svg>ไขปริศนาแคมของ<span class="pzst"><i><b>1</b>ปรับค่า</i><i><b>2</b>ดูผล</i><i><b>3</b>กดบันทึก</i></span></div>
+    <div class="pzbd">
+      <div class="si pznote">ปรับ N A B และ k แล้วดูมุมเบนของเข็มและผลตรวจเงื่อนไข · ค่าในกรอบนี้ไม่บันทึกลงตาราง S1 S2 และ F3</div>
+      <div id="simPz"></div>
+      <div id="pzRec">
+        <div class="row"><button id="btnStem" class="g">บันทึกแบบปัจจุบัน</button><button id="btnStemClear" class="chip">ล้างรายการ</button><span class="pzn" id="pzN"></span></div>
+        <div class="scroll"><table><thead><tr><th>ครั้งที่</th><th>N</th><th>A (cm²)</th><th>B (mT)</th><th>k (N·m/rad)</th><th>I (mA)</th><th>φ (°)</th><th>ผล</th></tr></thead><tbody id="tbStem"></tbody></table></div>
+      </div>
+    </div>
+  </div>
   <label>ข้อสรุป: แบบที่ผ่านใช้ค่าใด ถ้าต้องการให้เข็มเบนมากขึ้นควรปรับตัวแปรใดไปทางใด และทำไมสเกลของแกลแวนอมิเตอร์จึงแบ่งเท่ากัน</label><textarea id="mStem"></textarea>
   <h3>บันทึกความรู้ช่วยชุมชน (F11)</h3>
   <label>อธิบายให้คนในบ้านเข้าใจว่าทำไมมอเตอร์เครื่องพ่นยาหมุนอ่อนเมื่อแบตเตอรี่ใกล้หมด</label><textarea id="mF11"></textarea>
@@ -892,7 +900,7 @@ $('btnSignin').onclick = () => {
 };
 $('btnNewUser').onclick = () => {
   if (!confirm('ล้างข้อมูลทั้งหมดของผู้ใช้คนปัจจุบันในเครื่องนี้? ควรดาวน์โหลด CSV ส่งครูก่อน')) return;
-  D = blank(); save(); renderAll();
+  D = blank(); save(); renderAll(); PZ.reset();
 };
 
 /* ---------- stage tabs + time stamps (indicator 1.2) ---------- */
@@ -950,14 +958,13 @@ function syncControls() {
 }
 $('presetS1').onclick = () => { Object.assign(sim, { free: false, mode: 'galv', ImA: 25, dir: 1, BmT: 10, N: 80, Acm2: 1, k: 0.00005, playing: false, omega: 0 }); syncControls(); update(); msg('ตั้งค่า S1 แล้ว: B = 10 mT · N = 80 · A = 1 cm² · k = 0.00005 N·m/rad · ปรับ I = 25 50 75 100 mA แล้วกดบันทึก จากนั้นคง I = 50 mA เปลี่ยน k เป็น 0.00010'); };
 $('presetS2').onclick = () => { Object.assign(sim, { free: false, mode: 'motor', ImA: 500, dir: 1, BmT: 100, N: 20, Acm2: 4, theta: 90, comm: 'off', playing: false, omega: 0 }); syncControls(); update(); msg('ตั้งค่า S2 แล้ว: I = 500 mA · B = 100 mT · N = 20 · A = 4 cm² · ปิดคอมมิวเตเตอร์ · กดปุ่มมุมทีละค่าแล้วบันทึก ทำซ้ำเมื่อเปิดคอมมิวเตเตอร์ แล้วตั้ง θ = 30° ในโหมดปิด กดดีดให้หมุนเร็ว รอจนขดลวดหยุด'); };
-$('presetFree').onclick = () => { Object.assign(sim, { free: true, mode: 'galv', ImA: 100, dir: 1, BmT: 10, N: 80, Acm2: 1, k: 0.00005, playing: false, omega: 0 }); syncControls(); update(); msg('ไขปริศนาแคมของ: ค่าในโหมดนี้ไม่บันทึกลงตาราง S1 S2 และ F3 · เป้า: I = 100 mA ทิศ + เข็มเบน 50°–60° (ขดลวดยังอยู่ระหว่างขั้วแม่เหล็กผิวโค้ง) โดย B ไม่เกิน 100 mT · A ไม่เกิน 4 cm² · k ไม่น้อยกว่า 0.00005 N·m/rad · ปรับ N A B k แล้วไปกดบันทึกในแท็บงานหลังคาบ'); };
 function msg(t) { $('ctrlMsg').textContent = t; $('ctrlMsg').classList.toggle('hide', !t); }
 
 /* ---------- readouts ---------- */
 function update() {
   const p = params();
   $('galvCtrl').classList.toggle('hide', sim.mode !== 'galv'); $('motorCtrl').classList.toggle('hide', sim.mode !== 'motor');
-  $('btnRecS1').classList.toggle('hide', sim.free); $('btnRecS2').classList.toggle('hide', sim.free); $('presetFree').classList.toggle('on', sim.free);
+  $('btnRecS1').classList.toggle('hide', sim.free); $('btnRecS2').classList.toggle('hide', sim.free);
   $('siI').textContent = `I = ${sci(p.I)} A`; $('siB').textContent = `B = ${sci(p.B)} T`; $('siA').textContent = `A = ${sci(p.A)} m²`;
   if (sim.mode === 'galv') {
     const tau = tauGalv(p), phi = phiGalv(p);
@@ -1142,17 +1149,17 @@ function drawGraph() {
     tag(c, '- - ปิดคอมมิวเตเตอร์', W - 360, 18, '#1d4ed8', 13); tag(c, '— เปิดคอมมิวเตเตอร์', W - 190, 18, '#d97706', 13);
     $('graphNote').textContent = 'กราฟ M กับ θ ตลอดรอบ ที่ค่า N I A B ปัจจุบัน · จุดแดงคือตำแหน่งขดลวดขณะนี้ · ค่าสูงสุดของสองโหมดเท่ากัน ต่างกันที่เครื่องหมายในครึ่งรอบหลัง';
   } else {
-    const Imax = Math.max(100, sim.ImA * 1.2, ...D.s1.map(r => r.ImA * 1.1));
-    const pts = D.s1.map(r => [r.ImA, r.phiDeg]); const curPhi = phiGalv(p) / DEG;
+    const s1 = sim.free ? [] : D.s1; const Imax = Math.max(100, sim.ImA * 1.2, ...s1.map(r => r.ImA * 1.1));
+    const pts = s1.map(r => [r.ImA, r.phiDeg]); const curPhi = phiGalv(p) / DEG;
     const ymax = Math.max(10, Math.abs(curPhi) * 1.2, ...pts.map(q => Math.abs(q[1]) * 1.15));
     const X = i => L + (Rr - L) * i / Imax, Y = v => Bt - (Bt - T) * v / ymax;
     txt(c, 'φ (°)', 14, 14, '#334155', 13); txt(c, 'I (mA)', Rr, Bt + 32, '#334155', 14, 'right');
     for (let k = 0; k <= 4; k++) { const iv = Imax * k / 4, yv = ymax * k / 4; txt(c, iv.toFixed(0), X(iv), Bt + 16, '#334155', 12, 'center'); txt(c, yv.toFixed(1), L - 8, Y(yv), '#334155', 12, 'right'); }
     c.save(); c.strokeStyle = '#1d4ed8'; c.lineWidth = 2.5; c.setLineDash([7, 6]); c.beginPath(); c.moveTo(X(0), Y(0)); const phiAt = I => phiGalv({ ...p, I: I / 1000, dir: 1 }) / DEG; c.lineTo(X(Imax), Y(phiAt(Imax))); c.stroke(); c.restore();
-    const ks = [...new Set(D.s1.map(r => r.k))], cols = ['#0f766e', '#c62828', '#6d28d9', '#b45309'];
-    D.s1.forEach(r => { c.fillStyle = cols[ks.indexOf(r.k) % 4]; c.beginPath(); c.arc(X(r.ImA), Y(Math.abs(r.phiDeg)), 6, 0, 2 * Math.PI); c.fill(); });
+    const ks = [...new Set(s1.map(r => r.k))], cols = ['#0f766e', '#c62828', '#6d28d9', '#b45309'];
+    s1.forEach(r => { c.fillStyle = cols[ks.indexOf(r.k) % 4]; c.beginPath(); c.arc(X(r.ImA), Y(Math.abs(r.phiDeg)), 6, 0, 2 * Math.PI); c.fill(); });
     ks.forEach((k, i) => tag(c, '● k = ' + k, W - 170, 20 + i * 26, cols[i % 4], 13));
-    $('graphNote').textContent = 'กราฟ φ กับ I · เส้นประคือ φ = (NAB/k)I ที่ค่า k ปัจจุบัน · จุดคือข้อมูลที่บันทึกในตาราง S1';
+    $('graphNote').textContent = 'กราฟ φ กับ I · เส้นประคือ φ = (NAB/k)I ที่ค่า k ปัจจุบัน' + (sim.free ? '' : ' · จุดคือข้อมูลที่บันทึกในตาราง S1');
   }
 }
 
@@ -1408,13 +1415,14 @@ function stemCheck() {
 }
 $('btnStem').onclick = () => {
   if (needSignin()) return;
-  if (!sim.free) { alert('ไปที่ขั้น S แล้วกดปุ่ม "ไขปริศนาแคมของ" ก่อน'); return; }
+  if (!sim.free) PZ.open();
   const c = stemCheck(); D.after.stemLog.push({ N: sim.N, A: sim.Acm2, B: sim.BmT, k: sim.k, I: sim.ImA, mode: sim.mode, deg: c.deg, pass: c.pass, why: c.why }); save(); renderStem();
 };
 $('btnStemClear').onclick = () => { if (!confirm('ล้างรายการปริศนาแคมของ?')) return; D.after.stemLog = []; save(); renderStem(); };
 function renderStem() {
   const L = D.after.stemLog || [];
   $('tbStem').innerHTML = L.map((r, i) => `<tr${r.pass ? ' style="background:#ecfdf5"' : ''}><td>${i + 1}</td><td>${r.N}</td><td>${r.A}</td><td>${r.B}</td><td>${r.k}</td><td>${r.I}</td><td>${r.mode === 'galv' ? r.deg.toFixed(1) : '-'}</td><td class="l">${r.pass ? '✓ ผ่าน' : '✗ ' + esc(r.why)}</td></tr>`).join('') || '<tr><td colspan="8">ยังไม่มีข้อมูล</td></tr>';
+  pzCount(L.length);
 }
 $('btnCopyPrompt').onclick = async () => { try { await navigator.clipboard.writeText($('mPrompt').value); alert('คัดลอกแล้ว'); } catch (e) { $('mPrompt').select(); alert('กด Ctrl+C เพื่อคัดลอก'); } };
 $('btnMeter').onclick = () => {
@@ -1471,7 +1479,21 @@ function renderSummary() {
 
 /* ---------- init ---------- */
 function renderAll() { renderSignin(); renderP(); renderS1(); renderS2(); renderF3(); renderE(); renderQuiz(); renderR(); renderCum(); renderStatus(); $('mPrompt').value = D.after.prompt; $('mPromptCheck').value = D.after.promptCheck; $('mStem').value = D.after.stem; $('mF11').value = D.after.f11; renderStem(); }
+/* ---------- ไขปริศนาแคมของ (แท็บงานหลังคาบ): ย้ายหน้าจอจำลองชุดเดียวไปมา เก็บค่าของขั้น S กับของปริศนาแยกกัน ---------- */
+const PZ_MIN = 4;
+function pzCount(n) { const e = $('pzN'); e.textContent = n >= PZ_MIN ? `✓ บันทึกแล้ว ${n} แบบ ครบอย่างน้อย ${PZ_MIN} แบบ` : `บันทึกแล้ว ${n} แบบ · ต้องมีอย่างน้อย ${PZ_MIN} แบบ`; e.classList.toggle('ok', n >= PZ_MIN); }
 load(); syncControls(); renderAll(); update(); requestAnimationFrame(loop);
+const PZ = (() => {
+  const box = document.querySelector('#panelS .simwrap'), home = box.parentNode, next = box.nextSibling, rec = $('pzRec'), copy = () => Object.assign({}, sim, { anim: null });
+  let S = copy(), P = null, on = false; const S0 = copy();
+  const sync = () => { syncControls(); update(); }, end = () => { if (sim.playing) { sim.playing = false; sim.omega = 0; } };
+  return {
+    open() { if (on) { sync(); return; } end(); S = copy(); on = true; $('simPz').appendChild(box); box.lastElementChild.appendChild(rec); Object.assign(sim, S0); Object.assign(sim, { free: true, mode: 'galv', ImA: 100, dir: 1, BmT: 10, N: 80, Acm2: 1, k: 0.00005, playing: false, omega: 0 }); if (P) Object.assign(sim, P); sync(); },
+    close() { if (!on) return; end(); P = copy(); on = false; $('simPz').after(rec); home.insertBefore(box, next); sim.free = false; Object.assign(sim, S); sync(); },
+    reset() { P = null; if (on) { on = false; S = Object.assign({}, S0); PZ.open(); S = Object.assign({}, S0); } else { on = true; S = Object.assign({}, S0); PZ.close(); P = null; } }
+  };
+})();
+qsa('.tab').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === 'M') PZ.open(); else if (b.dataset.tab === 'S') PZ.close(); }));
 </script>
 <!--PSEAR-THEME-BODY--><script>
 /* ===== PSEAR theme: header chips and stage badges (layout only, no data) ===== */
@@ -1621,15 +1643,22 @@ function drawE() {
 }
 (function () { function go() { try { drawE(); } catch (e) { console.error(e); } } go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); document.querySelectorAll('.tab[data-tab=E]').forEach(function (t) { t.addEventListener('click', function () { setTimeout(go, 0); }); }); })();
 /*PSEAR-VIS-ESCRIPT-END*/</script>
-<!--PSEAR-KK--><style>
-/* ปุ่มไขปริศนาแคมของ */
-.chip.kk{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(120deg,#0a6480 0%,#0c766f 58%,#9a5b10 100%)!important;color:#fff!important;border:0!important;border-radius:999px;padding:6px 7px 6px 12px;font-weight:700;letter-spacing:.2px;line-height:1.3;box-shadow:0 3px 10px rgba(10,100,128,.35),inset 0 1px 0 rgba(255,255,255,.28);text-shadow:0 1px 1px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s,filter .15s}
-.chip.kk svg{width:21px;height:21px;flex:none;fill:#ffd772;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
-.chip.kk .kk-t{font-size:.74rem;font-weight:600;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:1px 8px;text-shadow:none}
-.chip.kk:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(10,100,128,.42);filter:brightness(1.07)}
-.chip.kk.on{background:linear-gradient(120deg,#074a5f 0%,#095a55 58%,#7a470b 100%)!important;box-shadow:0 0 0 3px #ffd772,0 4px 12px rgba(10,100,128,.4)}
-.chip.kk:focus-visible{outline:3px solid #ffd772;outline-offset:2px}
-@media print{.chip.kk{background:#fff!important;color:#000!important;border:1.5px solid #000!important;box-shadow:none;text-shadow:none}.chip.kk svg{fill:#000}.chip.kk .kk-t{border-color:#000}}
-</style><!--/PSEAR-KK-->
+<!--PSEAR-PZ--><style>
+/* กรอบไขปริศนาแคมของในแท็บงานหลังคาบ */
+.pzbox{--stage:#0c766f;--stage-soft:#e6f5f3;border:2px solid #0c766f;border-radius:18px;overflow:hidden;margin:12px 0;background:#fff;box-shadow:0 8px 22px rgba(10,100,128,.14)}
+.pzhd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:10px 16px;font-weight:700;font-size:1.14rem;letter-spacing:.2px;color:#fff;background:linear-gradient(120deg,#0a6480 0%,#0c766f 58%,#9a5b10 100%);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pzhd svg{width:26px;height:26px;flex:none;fill:#ffd772;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.pzst{display:flex;flex-wrap:wrap;gap:4px 12px;margin-left:auto;font-size:.86rem;font-weight:600;letter-spacing:0}
+.pzst i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.pzst b{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:#ffd772;color:#3b2a05;text-shadow:none;font-size:.86em}
+.pzbd{padding:12px 14px 14px}.pznote{margin:0 0 10px}
+#pzRec{margin-top:12px}#simPz #pzRec{padding-top:12px;border-top:1px dashed #b9d3d0}#pzRec .row{margin-bottom:8px}
+.pzn{font-size:.86rem;font-weight:600;color:#7a470b;background:#fff6dd;border:1px solid #f0d692;border-radius:999px;padding:3px 12px}.pzn.ok{color:#0b5e40;background:#e7f8ef;border-color:#a9dfc3}
+.ponly{display:none}#simPz .ponly{display:inline}#simPz .sonly,#simPz #missionNote,#simPz #ptsH,#simPz #s1PtsH,#simPz #s2PtsH,#simPz #ctrlMsg{display:none}
+#simPz .simwrap{grid-template-columns:330px minmax(0,1fr)}#simPz .simwrap>*{min-width:0}
+@media(max-width:980px){#simPz .simwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#pzRec td.l{min-width:10em}.pzbd{padding:10px 8px 12px}.pzhd{padding:9px 12px}.pzst{margin-left:0}}
+@media print{.pzbox{box-shadow:none}.pzhd{background:#fff;color:#000;text-shadow:none;border-bottom:1px solid #000}}
+</style><!--/PSEAR-PZ-->
 </body>
 </html>
