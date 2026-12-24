@@ -718,11 +718,21 @@ var AP = (function () {
     <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายผลของ (ง) ได้ โดยอ้างฟลักซ์ในแกน</label>
     <div class="si">ครูตรวจตารางผลในใบกิจกรรมซ้ำอีกครั้ง ช่องนี้เป็นการตรวจตนเอง</div>
   </div>
+  <div class="svbar" id="svE1" data-sv="E1" role="group" aria-label="บันทึกผลการทดลอง">
+    <div class="svb"><button type="button" class="svs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 2v5h8V5H7zm0 9v5h10v-5H7z"/></svg>บันทึกผลการทดลอง</button><button type="button" class="svd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9zm4 2v8h1.6v-8H10zm2.6 0v8h1.6v-8h-1.6z"/></svg>ลบผลการทดลอง</button><button type="button" class="svu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 9.5 9 15v-3.6h5a3.8 3.8 0 0 1 0 7.6H8v2.4h6a6.2 6.2 0 0 0 0-12.4H9V4z"/></svg>เลิกทำ</button></div>
+    <div class="svt" aria-live="polite"><span class="svi"></span><span class="svc"></span></div>
+    <div class="svw" hidden>มีการแก้ไขหลังดาวน์โหลด CSV ให้ดาวน์โหลดและส่งไฟล์ใหม่</div>
+  </div>
   <h3>ตรวจคำตอบ AI</h3>
   <p class="si">คำถามที่ถาม AI: "หม้อแปลงทำงานอย่างไร และอะแดปเตอร์แกนเหล็กใช้กับแบตเตอรี่ได้หรือไม่" · ทำเครื่องหมายประโยคที่ผิด แล้วเขียนหลักฐานจากการจำลองและจากการทดลอง</p>
   <div id="aiBox"></div>
   <h3>คำอธิบายของฉัน (4–6 ประโยค) สำหรับผู้ปกครองหรือคนในชุมชน: ถังบนเสาไฟรอบโรงเรียนทำหน้าที่อะไร ทำไมระบบไฟฟ้าจึงใช้ไฟกระแสสลับ และทำไมอะแดปเตอร์แกนเหล็กจึงใช้กับแบตเตอรี่ไม่ได้ (อ้างหลักฐานจากการทดลองหรือการจำลอง)</h3>
   <textarea id="eExpl" style="min-height:110px"></textarea>
+  <div class="svbar" id="svE2" data-sv="E2" role="group" aria-label="บันทึกคำอธิบาย">
+    <div class="svb"><button type="button" class="svs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 2v5h8V5H7zm0 9v5h10v-5H7z"/></svg>บันทึกคำอธิบาย</button><button type="button" class="svd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9zm4 2v8h1.6v-8H10zm2.6 0v8h1.6v-8h-1.6z"/></svg>ลบคำอธิบาย</button><button type="button" class="svu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 9.5 9 15v-3.6h5a3.8 3.8 0 0 1 0 7.6H8v2.4h6a6.2 6.2 0 0 0 0-12.4H9V4z"/></svg>เลิกทำ</button></div>
+    <div class="svt" aria-live="polite"><span class="svi"></span><span class="svc"></span></div>
+    <div class="svw" hidden>มีการแก้ไขหลังดาวน์โหลด CSV ให้ดาวน์โหลดและส่งไฟล์ใหม่</div>
+  </div>
 </section>
 
 <!-- ===== A ===== -->
@@ -782,6 +792,11 @@ var AP = (function () {
     <label><input type="radio" name="rTask" value="ปริศนาแคมของ"> ปริศนาแคมของ</label>
     <label><input type="radio" name="rTask" value="บันทึก F11"> บันทึกความรู้ช่วยชุมชน (F11)</label></div>
 
+  <div class="svbar" id="svR" data-sv="R" role="group" aria-label="บันทึกสะท้อนคิด">
+    <div class="svb"><button type="button" class="svs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 2v5h8V5H7zm0 9v5h10v-5H7z"/></svg>บันทึกสะท้อนคิด</button><button type="button" class="svd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9zm4 2v8h1.6v-8H10zm2.6 0v8h1.6v-8h-1.6z"/></svg>ลบช่องเขียน</button><button type="button" class="svu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 9.5 9 15v-3.6h5a3.8 3.8 0 0 1 0 7.6H8v2.4h6a6.2 6.2 0 0 0 0-12.4H9V4z"/></svg>เลิกทำ</button></div>
+    <div class="svt" aria-live="polite"><span class="svi"></span><span class="svc"></span></div>
+    <div class="svw" hidden>มีการแก้ไขหลังดาวน์โหลด CSV ให้ดาวน์โหลดและส่งไฟล์ใหม่</div>
+  </div>
   <h3>ตารางคำทำนายสะสมของฉัน แผนที่ 1–14</h3>
   <div class="si">แสดงคำทำนายที่บันทึกไว้ในเครื่องนี้จากสื่อแต่ละแผน (ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น) · ใช้ทบทวนว่าความคิดของฉันเปลี่ยนไปอย่างไรตลอดหน่วย</div>
   <div class="scroll"><table><thead><tr><th>แผน</th><th>คำทำนายต้นคาบ</th><th>ความมั่นใจ</th><th>ตรงกับผล</th><th>ทำนายซ้ำท้ายคาบ</th></tr></thead><tbody id="tbCum"></tbody></table></div>
@@ -800,6 +815,7 @@ var AP = (function () {
   <div class="note">งานหลังคาบ: ทำในแท็บ "งานหลังคาบ" แล้วดาวน์โหลด CSV อีกครั้ง ส่งในงาน <b>"งานหลังคาบ แผนที่ 14"</b> ของ Classroom (คนละงานกับ "CSV แผนที่ 14")</div>
   <p class="si">ไฟล์เปิดใน Excel ได้ภาษาไทยถูกต้อง · ไฟล์ใช้เลขที่แทนชื่อ ไม่มีชื่อจริง</p>
   <div class="row"><button id="btnCsv" class="g">ดาวน์โหลด CSV ของฉัน</button><span id="csvInfo" class="lock"></span></div>
+  <div id="csvLate" class="svw" hidden>มีการแก้ไขหลังดาวน์โหลด CSV ครั้งล่าสุด ให้ดาวน์โหลดและส่งไฟล์ใหม่</div>
   <h3>สรุปข้อมูลที่จะส่ง</h3>
   <div id="xSummary"></div>
 </section>
@@ -822,14 +838,19 @@ var AP = (function () {
       <div class="si pznote">เลือกจำนวนรอบและแหล่งจ่าย แล้วกด "ดูผล" · ค่าในกรอบนี้ไม่บันทึกลงตาราง S1 S2 และ F3</div>
       <div id="simPz"></div>
       <div id="pzRec">
-        <div class="row"><button id="btnStem" class="g">บันทึกแบบปัจจุบัน</button><button id="btnStemClear" class="chip">ล้างรายการ</button><span class="pzn" id="pzN"></span></div>
-        <div class="scroll"><table><thead><tr><th>ครั้ง</th><th>แหล่งจ่าย</th><th>N_p (รอบ)</th><th>N_s (รอบ)</th><th>V_s (V)</th><th>V_p/N_p (V ต่อรอบ)</th><th>รวม (รอบ)</th><th>ผล</th></tr></thead><tbody id="tbStem"></tbody></table></div>
+        <div class="row"><button id="btnStem" class="g">บันทึกแบบปัจจุบัน</button><button id="btnStemClear" class="chip">ล้างรายการ</button><button type="button" id="btnStemUndo" class="pzu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 9.5 9 15v-3.6h5a3.8 3.8 0 0 1 0 7.6H8v2.4h6a6.2 6.2 0 0 0 0-12.4H9V4z"/></svg>เลิกทำ</button><span class="pzn" id="pzN"></span></div>
+        <div class="scroll"><table><thead><tr><th>ครั้ง</th><th>แหล่งจ่าย</th><th>N_p (รอบ)</th><th>N_s (รอบ)</th><th>V_s (V)</th><th>V_p/N_p (V ต่อรอบ)</th><th>รวม (รอบ)</th><th>ผล</th><th>ลบ</th></tr></thead><tbody id="tbStem"></tbody></table></div>
       </div>
     </div>
   </div>
   <label>ข้อสรุปของฉัน: N_p น้อยที่สุดที่ผ่านคือเท่าใด เพราะเงื่อนไขใด ฉันเลือกแบบใดเพราะอะไร (คิดถึงลวดที่ใช้และความร้อนในแกน) และถ้าเปลี่ยนแหล่งจ่ายเป็นไฟตรง 230 V จะเกิดอะไรขึ้น</label><textarea id="mStem"></textarea>
   <h3>บันทึกความรู้ช่วยชุมชน (F11)</h3>
   <label>อธิบายให้ผู้ปกครองหรือคนในชุมชนเข้าใจว่า ถังบนเสาไฟคือหม้อแปลงที่ลดแรงดันจากสายแรงสูงก่อนจ่ายให้บ้าน และทำไมห้ามนำอะแดปเตอร์แกนเหล็กไปต่อกับแบตเตอรี่หรือใช้ผิดแรงดัน (สังเกตหม้อแปลงบนเสาไฟจากระยะไกลเท่านั้น ห้ามเข้าใกล้ ปีนเสา หรือแตะต้องสายไฟฟ้าและหม้อแปลง)</label><textarea id="mF11"></textarea>
+  <div class="svbar" id="svM" data-sv="M" role="group" aria-label="บันทึกงานหลังคาบ">
+    <div class="svb"><button type="button" class="svs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 2v5h8V5H7zm0 9v5h10v-5H7z"/></svg>บันทึกงานหลังคาบ</button><button type="button" class="svd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9zm4 2v8h1.6v-8H10zm2.6 0v8h1.6v-8h-1.6z"/></svg>ลบช่องเขียน</button><button type="button" class="svu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 9.5 9 15v-3.6h5a3.8 3.8 0 0 1 0 7.6H8v2.4h6a6.2 6.2 0 0 0 0-12.4H9V4z"/></svg>เลิกทำ</button></div>
+    <div class="svt" aria-live="polite"><span class="svi"></span><span class="svc"></span></div>
+    <div class="svw" hidden>มีการแก้ไขหลังดาวน์โหลด CSV ให้ดาวน์โหลดและส่งไฟล์ใหม่</div>
+  </div>
 </section>
 
 </main>
@@ -1576,7 +1597,102 @@ const PZ = (() => {
     reset() { P = null; if (on) { on = false; S = Object.assign({}, S0); PZ.open(); S = Object.assign({}, S0); } else { on = true; S = Object.assign({}, S0); PZ.close(); P = null; } }
   };
 })();
-qsa('.tab').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === 'M') PZ.open(); else if (b.dataset.tab === 'S') PZ.close(); }));</script>
+qsa('.tab').forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === 'M') PZ.open(); else if (b.dataset.tab === 'S') PZ.close(); }));
+/* ---------- แถบบันทึกและลบ (รอบที่ 53): บันทึกทุกครั้งที่พิมพ์ ปุ่มบันทึกยืนยันว่าเก็บในเครื่องแล้ว ลบเฉพาะส่วนและเลิกทำได้ ---------- */
+const SV = (() => {
+  const qa = (s, r) => [...(r || document).querySelectorAll(s)], sv = () => D.sv || (D.sv = { t: {}, u: {}, csv: null });
+  const hm = () => { const d = new Date(), p = x => String(x).padStart(2, '0'); return `${p(d.getHours())}:${p(d.getMinutes())} น.`; };
+  const cp = o => JSON.parse(JSON.stringify(o)), bars = () => qa('.svbar'), barOf = k => $('sv' + k);
+  const shown = e => !e.closest('[hidden],.hide'), PREF = 'ฉันคาดไว้ก่อนทำ';
+  // ส่วนของช่องกรอก: E1 ผลการทดลอง · E2 ตรวจคำตอบ AI และคำอธิบาย · R สะท้อนคิด · M งานหลังคาบ
+  const before = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  function secOf(el) {
+    if (!el || !el.closest) return ''; if (el.closest('#panelE')) return before(el, barOf('E1')) ? 'E1' : 'E2';
+    if (el.closest('#panelR')) return 'R'; if (el.closest('#panelM') && !el.closest('.pzbox')) return 'M'; return '';
+  }
+  const E1 = () => qa('#panelE select,#panelE input,#panelE textarea').filter(e => secOf(e) === 'E1' && e.type !== 'checkbox' && !/^eOther/.test(e.id) && !/(cause|note)$/i.test(e.id) && shown(e));
+  function count(k) {
+    if (k === 'M') return `แบบที่ลอง ${(D.after.stemLog || []).length} แบบ · ` + ['mStem|ข้อสรุปปริศนา', 'mPromptCheck|ผลตรวจ AI', 'mF11|บันทึก F11'].map(x => { const [i, t] = x.split('|'); return `${t} ${$(i).value.trim() ? '✓' : '–'}`; }).join(' · ');
+    let L = k === 'E1' ? E1() : k === 'E2' ? qa('#aiBox textarea,#eExpl').filter(shown) : qa('#panelR textarea').filter(shown);
+    const rad = {}, one = []; L.forEach(e => { if (e.type === 'radio') rad[e.name] = rad[e.name] || e.checked; else one.push(!!String(e.value).trim()); });
+    const all = one.concat(Object.values(rad)), n = all.filter(Boolean).length;
+    return `กรอกแล้ว ${n} จาก ${all.length} ช่อง` + (k === 'E1' ? ' (ไม่นับช่องสาเหตุและรายละเอียด)' : k === 'R' ? ' (นับเฉพาะช่องเขียน)' : '');
+  }
+  // ลบแล้วเหลืออะไร: E1 เก็บช่องที่คาดไว้ก่อนทดลอง · R เก็บข้อที่ล็อก แบบประเมินตนเอง และงานที่เลือก · M เก็บตารางแบบที่ลอง
+  const RK = Object.values(RMAP);
+  const DATA = {
+    E1: { get: () => D.exp, set: v => { D.exp = v; }, blank: () => { const b = blank().exp; Object.keys(b).forEach(k => { if (b[k] && typeof b[k] === 'object' && 'rule' in b[k]) b[k].rule = D.exp[k].rule; }); return b; },
+      ask: 'ลบผลการทดลองที่กรอกไว้ รวมรายการตรวจการทดลองของฉัน?' + (PREF ? `\nช่อง "${PREF}" ยังอยู่` : '') },
+    E2: { get: () => ({ ai: D.ai, x: D.eExpl }), set: v => { D.ai = v.ai; D.eExpl = v.x; }, blank: () => ({ ai: blank().ai, x: '' }), ask: 'ลบผลการตรวจคำตอบ AI และคำอธิบายของฉัน?' },
+    R: { get: () => Object.fromEntries(RK.map(k => [k, D.refl[k]])), set: v => { Object.assign(D.refl, v); }, blank: () => Object.fromEntries(RK.map(k => [k, ''])), ask: 'ลบข้อความที่เขียนในช่องสะท้อนคิดทั้งหมด?\nข้อทำนายซ้ำที่ล็อกแล้ว แบบประเมินตนเอง และงานที่เลือกยังอยู่' },
+    M: { get: () => ({ prompt: D.after.prompt, promptCheck: D.after.promptCheck, stem: D.after.stem, f11: D.after.f11 }), set: v => { Object.assign(D.after, v); }, blank: () => ({ prompt: '', promptCheck: '', stem: '', f11: '' }), ask: 'ลบข้อความในช่อง AI Prompt ผลตรวจ AI ข้อสรุปปริศนา และบันทึก F11?\nตารางแบบที่ลองยังอยู่' }
+  };
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const hash = () => { const o = Object.assign({}, D); delete o.sv; delete o.times; const s = JSON.stringify(o); let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h + '.' + s.length; };
+  const stored = () => { try { return localStorage.getItem(STORE) === JSON.stringify(D); } catch (e) { return false; } };
+  const NOSTORE = 'เครื่องนี้เก็บข้อมูลไม่ได้ ให้ดาวน์โหลด CSV ก่อนปิดหน้า';
+  function show(k) { if (k[0] === 'E') { renderE(); renderStatus(); } else if (k === 'R') RK.forEach((f, i) => $(Object.keys(RMAP)[i]).value = D.refl[f] ?? ''); else { $('mPrompt').value = D.after.prompt; $('mPromptCheck').value = D.after.promptCheck; $('mStem').value = D.after.stem; $('mF11').value = D.after.f11; } }
+  function refresh() {
+    const s = sv(), late = !!s.csv && s.csv.h !== hash();
+    bars().forEach(b => {
+      const k = b.dataset.sv, t = s.t[k], i = b.querySelector('.svi');
+      const old = !t && (!same(DATA[k].get(), DATA[k].blank()) || (k === 'M' && (D.after.stemLog || []).length > 0));
+      i.className = 'svi' + (t ? (t.bad ? ' sbad' : ' sok') : old ? ' sok' : ''); i.textContent = t ? (t.bad ? '✗ ' + NOSTORE : `✓ ${t.m} ${t.at}`) : old ? '✓ มีข้อมูลบันทึกไว้แล้ว' : 'ยังไม่มีข้อมูลในส่วนนี้';
+      b.querySelector('.svc').textContent = count(k); b.querySelector('.svu').hidden = !s.u[k]; b.querySelector('.svw').hidden = !late;
+    });
+    const w = $('csvLate'); if (w) w.hidden = !late; const u = $('btnStemUndo'); if (u) u.hidden = !(s.u.PZ && s.u.PZ.length);
+  }
+  const mark = (k, m) => { sv().t[k] = { m, at: hm() }; save(); if (!stored()) sv().t[k].bad = 1; };
+  const pop = k => { const b = barOf(k); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); };
+  // บันทึกระหว่างพิมพ์: ส่งเหตุการณ์ change ให้โค้ดเดิมเก็บค่า โดยไม่รบกวนตำแหน่งที่กำลังพิมพ์
+  let pend = null, tm = 0;
+  const typing = e => e && e.closest && e.closest('#panelS,#panelE,#panelR,#panelM') && (e.tagName === 'TEXTAREA' || (e.tagName === 'INPUT' && /^(text|number|)$/.test(e.getAttribute('type') || '')));
+  function commit(final) {
+    const e = pend; clearTimeout(tm); if (!e || !document.contains(e)) { pend = null; return; }
+    if (e.type === 'number' && e.value === '' && !final) return;                       // เช่น พิมพ์ "2." ค้างอยู่ รอให้ครบก่อน
+    pend = null; const pv = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), 'value');
+    // โค้ดเดิมบางเรื่องเขียนค่ากลับลงช่องหลังเก็บ ถ้าเป็นค่าเดิมให้ข้าม ตำแหน่งเคอร์เซอร์จึงไม่กระโดด
+    Object.defineProperty(e, 'value', { configurable: true, get() { return pv.get.call(e); }, set(x) { if (String(x) !== pv.get.call(e)) pv.set.call(e, x); } });
+    try { e.dispatchEvent(new Event('change', { bubbles: true })); } finally { delete e.value; }
+  }
+  document.addEventListener('input', ev => { if (!typing(ev.target) || ev.target.closest('.simwrap')) return; if (pend && pend !== ev.target) commit(); pend = ev.target; clearTimeout(tm); tm = setTimeout(() => commit(), 500); });
+  document.addEventListener('change', ev => { if (ev.target === pend) { pend = null; clearTimeout(tm); } const k = secOf(ev.target); if (k && k !== '') mark(k, 'บันทึกอัตโนมัติแล้ว'); refresh(); });
+  document.addEventListener('click', () => setTimeout(refresh, 0));
+  addEventListener('pagehide', () => commit(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) commit(true); });
+  bars().forEach(b => {
+    const k = b.dataset.sv, F = DATA[k];
+    b.querySelector('.svs').onclick = () => { if (needSignin()) return; commit(true); if (sv().u[k] && !same(F.get(), F.blank())) delete sv().u[k]; mark(k, 'บันทึกแล้ว'); refresh(); pop(k); };
+    b.querySelector('.svd').onclick = () => {
+      if (needSignin()) return; commit(true); const e = F.blank(); if (same(F.get(), e)) { alert('ส่วนนี้ยังไม่มีข้อมูลให้ลบ'); return; }
+      if (!confirm(F.ask + '\nกด "เลิกทำ" เพื่อเรียกข้อมูลกลับได้')) return;
+      sv().u[k] = cp(F.get()); F.set(cp(e)); show(k); mark(k, 'ลบแล้ว'); refresh(); pop(k);
+    };
+    b.querySelector('.svu').onclick = () => {
+      const u = sv().u[k]; if (!u) return; commit(true);
+      if (!same(F.get(), F.blank()) && !confirm('ข้อมูลที่กรอกใหม่หลังลบจะถูกแทนด้วยข้อมูลเดิม ทำต่อหรือไม่?')) return;
+      delete sv().u[k]; F.set(cp(u)); show(k); mark(k, 'เรียกข้อมูลกลับแล้ว'); refresh(); pop(k);
+    };
+  });
+  // ปริศนาแคมของ: ลบทีละแบบ ล้างทั้งรายการ และเลิกทำ
+  const rs0 = renderStem, nth = qa('#pzRec thead th').length;
+  renderStem = function () {
+    rs0(); const L = D.after.stemLog || [], tr = qa('#tbStem tr');
+    if (!L.length) { const c = tr[0] && tr[0].cells[0]; if (c) c.colSpan = nth; return; }
+    tr.forEach((r, i) => { const d = r.insertCell(-1); d.innerHTML = `<button type="button" class="pzdel" aria-label="ลบแบบที่ ${i + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9zm4 2v8h1.6v-8H10zm2.6 0v8h1.6v-8h-1.6z"/></svg>ลบ</button>`; d.firstChild.onclick = () => drop(i); });
+  };
+  const keep = a => { sv().u.PZ = a; save(); renderStem(); refresh(); };
+  function drop(i) {
+    const L = D.after.stemLog; if (!confirm(`ลบแบบที่ ${i + 1}?` + (i < L.length - 1 ? '\nแบบถัดไปจะเลื่อนเลขขึ้น ให้ตรวจเลขแบบที่อ้างในข้อสรุปและในเล่ม' : '') + '\nกด "เลิกทำ" เพื่อเรียกกลับได้')) return;
+    keep([{ i, r: L.splice(i, 1)[0] }]);
+  }
+  $('btnStemClear').onclick = () => { const L = D.after.stemLog || []; if (!L.length) { alert('ยังไม่มีแบบที่บันทึกไว้'); return; } if (!confirm(`ล้างรายการปริศนาแคมของทั้ง ${L.length} แบบ?\nกด "เลิกทำ" เพื่อเรียกกลับได้`)) return; D.after.stemLog = []; keep(L.map((r, i) => ({ i, r }))); };
+  $('btnStemUndo').onclick = () => { (sv().u.PZ || []).forEach(x => D.after.stemLog.splice(Math.min(x.i, D.after.stemLog.length), 0, x.r)); delete sv().u.PZ; save(); renderStem(); refresh(); };
+  // ส่งไฟล์: จำข้อมูลตอนดาวน์โหลด แล้วเตือนเมื่อมีการแก้ภายหลัง
+  const cs0 = $('btnCsv').onclick; $('btnCsv').onclick = function (ev) { commit(true); cs0.call(this, ev); if (signedIn()) { sv().csv = { h: hash(), at: hm() }; save(); } refresh(); };
+  renderStem(); refresh();
+  return { refresh };
+})();
+</script>
 <!--PSEAR-THEME-BODY--><script>
 /* ===== PSEAR theme: header chips and stage badges (layout only, no data) ===== */
 (function () {
@@ -1742,6 +1858,26 @@ function drawE() {
 @media(max-width:980px){#simPz .simwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){#pzRec td.l{min-width:10em}.pzbd{padding:10px 8px 12px}.pzhd{padding:9px 12px}.pzst{margin-left:0}}
 @media print{.pzbox{box-shadow:none}.pzhd{background:#fff;color:#000;text-shadow:none;border-bottom:1px solid #000}}
+/* PSEAR-SV แถบบันทึกและลบ (รอบที่ 53) */
+.svbar{border:1.5px solid #b7dcc6;border-radius:14px;background:linear-gradient(180deg,#f6fcf8,#eef8f2);padding:10px 14px;margin:14px 0 6px;scroll-margin-top:120px}
+.svb{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.svb button,.pzu{display:inline-flex;align-items:center;gap:7px}
+.svb svg,.pzu svg,.pzdel svg{width:18px;height:18px;fill:currentColor;flex:none}
+.svb .svs{background:var(--green);color:#fff;padding:10px 18px;font-size:1.02rem}
+.svb .svd{background:#fff;color:#b3261e;border:1.5px solid #e7b7b3;padding:8.5px 14px;box-shadow:none}
+.svb .svu,.pzu{background:#fff4dc;color:#7a4b06;border:1.5px solid #e6c07a;padding:8.5px 14px;box-shadow:none}
+.svb button[hidden],.pzu[hidden]{display:none}
+.pzu{padding:6.5px 12px}
+.svt{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;font-size:.93rem;color:#33475b}
+.svi{font-weight:700;color:#5b6b7f}.svi.sok{color:var(--green)}.svi.sbad{color:var(--red)}
+.svbar.pop .svi{animation:svpop .5s ease-out}
+@keyframes svpop{0%{transform:scale(.94);opacity:.3}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+.svw{margin-top:7px;padding:6px 10px;border-radius:9px;background:#fff4dc;color:#7a4b06;font-weight:600;font-size:.92rem}
+.pzdel{background:#fff;color:#b3261e;border:1.5px solid #e7b7b3;padding:4px 9px;border-radius:9px;box-shadow:none;display:inline-flex;align-items:center;gap:4px;font-size:.88rem;white-space:nowrap}
+.pzdel svg{width:15px;height:15px}
+@media(max-width:640px){.svbar{padding:10px}.svb .svs{flex:1 1 100%;justify-content:center;padding:12px}.svb .svd,.svb .svu{flex:1 1 auto;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.svbar.pop .svi{animation:none}}
+@media print{.svbar,.pzdel{display:none}}
 </style><!--/PSEAR-PZ-->
 </body>
 
