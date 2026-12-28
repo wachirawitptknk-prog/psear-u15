@@ -1100,6 +1100,7 @@ function ringField(c, x, y, radii, ccw, col = '#93c5fd') {
   });
 }
 /* ---------- number helper: plain decimals between 0.01 and 1000 ---------- */
+const d3 = v => (+v).toFixed(3); // L และ B ของภารกิจ S1 เช่น 0.060 m 0.050 T
 function nice(x, p = 3) { return isFinite(x) && Math.abs(x) >= 0.01 && Math.abs(x) < 1000 ? String(Number(x.toPrecision(p))) : sciU(x, p); }
 
 /* ---------- shared drawing pieces ---------- */
@@ -1177,7 +1178,7 @@ function syncCtrls() {
   $('bRange').value = sim.BmT; $('bNum').value = sim.BmT; $('bTxt').textContent = sim.BmT + ' mT';
   $('thRange').value = sim.th; $('thNum').value = sim.th; $('thTxt').textContent = sim.th + '°';
   $('iDir').value = String(sim.iDir); $('bSide').value = String(sim.side);
-  $('bConv').textContent = `L = ${sim.Lcm.toFixed(1)} cm = ${nice(sim.Lcm / 100)} m · B = ${sim.BmT} mT = ${nice(sim.BmT / 1000)} T (1 mT = 10⁻³ T)`;
+  $('bConv').textContent = `L = ${sim.Lcm.toFixed(1)} cm = ${d3(sim.Lcm / 100)} m · B = ${sim.BmT} mT = ${d3(sim.BmT / 1000)} T (1 mT = 10⁻³ T)`;
   $('i2Range').value = sim.I2; $('i2Num').value = sim.I2; $('i2Txt').textContent = (sim.ac ? 'ค่าสูงสุด ' + Math.abs(sim.I2).toFixed(2) : sim.I2.toFixed(2)) + ' A';
   $('b2Range').value = sim.B2; $('b2Num').value = sim.B2; $('b2Txt').textContent = sim.B2.toFixed(2) + ' T';
   $('l2Range').value = sim.L2; $('l2Num').value = sim.L2; $('l2Txt').textContent = sim.L2.toFixed(1) + ' m';
@@ -1219,7 +1220,7 @@ function drawS1() {
   tag(c, `θ = ${sim.th}°`, 380, yb - 100, '#6d28d9', 14, 'left');
   if (s.dir) { forceSym(c, 140, yb - 52, s.dir, 16 + 10 * Math.min(1, s.F / 0.012)); tag(c, 'F', 172, yb - 58, '#c62828', 15, 'left'); }
   else tag(c, 'ไม่มีแรง (กระแสขนานกับ B)', 230, yb - 52, '#c62828', 13, 'center');
-  txt(c, `ลวดในสนามยาว L = ${nice(s.L)} m`, 230, yb + 62, '#b45309', 12, 'center');
+  txt(c, `ลวดในสนามยาว L = ${d3(s.L)} m`, 230, yb + 62, '#b45309', 12, 'center');
   // right: side view, the viewer stands on the right
   c.save(); c.strokeStyle = '#e2e8f0'; c.beginPath(); c.moveTo(480, 10); c.lineTo(480, 420); c.stroke(); c.restore();
   txt(c, 'มองจากด้านข้าง (ผู้ดูอยู่ทางขวา)', 500, 20, '#0f3d5e', 13, 'left', true);
@@ -1236,9 +1237,9 @@ function drawS1() {
   $('roF').textContent = nice(s.F, 2) + ' N';
   $('roFdir').textContent = s.dir ? WDIRT[s.dir] : 'ไม่มีแรง (F = 0)';
   $('roSw').textContent = s.dir ? (s.dir === 'out' ? 'แกว่งออกมาหาผู้ดู' : 'แกว่งเข้าไปข้างหลัง') : 'ไม่แกว่ง';
-  $('roCalc').textContent = `F = ILB sin θ = (${sim.I.toFixed(1)} A)(${nice(s.L)} m)(${nice(s.B)} T)(sin ${sim.th}°) = ${nice(s.F, 2)} N · ทิศ: นิ้วทั้งสี่ชี้ตามกระแส (${iTxt(sim.iDir)}) วนไปหา B นิ้วหัวแม่มือชี้ทิศแรง`;
+  $('roCalc').textContent = `F = ILB sin θ = (${sim.I.toFixed(1)} A)(${d3(s.L)} m)(${d3(s.B)} T)(sin ${sim.th}°) = ${nice(s.F, 2)} N · ทิศ: นิ้วทั้งสี่ชี้ตามกระแส (${iTxt(sim.iDir)}) วนไปหา B นิ้วหัวแม่มือชี้ทิศแรง`;
 }
-$('s1Btns').innerHTML = S1C.map(k => `<button class="chip" data-s1="${k.id}">${k.id}: I ${iTxt(k.iDir)} ${k.I.toFixed(1)} A · L ${nice(k.L)} m · B ${bTxt1(k)} ${nice(k.B)} T · θ ${k.th}°</button>`).join('');
+$('s1Btns').innerHTML = S1C.map(k => `<button class="chip" data-s1="${k.id}">${k.id}: I ${iTxt(k.iDir)} ${k.I.toFixed(1)} A · L ${d3(k.L)} m · B ${bTxt1(k)} ${d3(k.B)} T · θ ${k.th}°</button>`).join('');
 qsa('[data-s1]').forEach(b => b.onclick = () => {
   if (needSignin()) return;
   const k = S1C.find(x => x.id === Number(b.dataset.s1)); Object.assign(sim, { iDir: k.iDir, I: k.I, Lcm: k.L * 100, BmT: k.B * 1000, side: k.side, th: k.th });
@@ -1323,11 +1324,11 @@ function renderRatio() {
   $('ratioInfo').innerHTML = Object.keys(RATIO).map(k => `${near(parseNum(D.ratio[k]), RATIO[k][1], 2) ? '✓' : '✗'} ${lab[k]}: ${esc(D.ratio[k])}`).join(' · ') + (D.ratio.result === 'ตรง' ? ' · ตรงกับตาราง' : ' · ดูค่า F ในตารางอีกครั้ง แล้วหารค่าใหม่ด้วยค่าเดิม');
 }
 function renderS() {
-  $('tbS1').innerHTML = S1C.map(k => { const r = D.s1[k.id]; return `<tr><td>${k.id}</td><td>${iTxt(k.iDir)}</td><td>${k.I.toFixed(1)}</td><td>${nice(k.L)}</td><td>${nice(k.B)}</td><td>${bTxt1(k)}</td><td>${k.th}</td><td>${r ? nice(r.F, 2) : ''}</td><td>${r ? wDirTxt(r.dir) : ''}</td></tr>`; }).join('');
+  $('tbS1').innerHTML = S1C.map(k => { const r = D.s1[k.id]; return `<tr><td>${k.id}</td><td>${iTxt(k.iDir)}</td><td>${k.I.toFixed(1)}</td><td>${d3(k.L)}</td><td>${d3(k.B)}</td><td>${bTxt1(k)}</td><td>${k.th}</td><td>${r ? nice(r.F, 2) : ''}</td><td>${r ? wDirTxt(r.dir) : ''}</td></tr>`; }).join('');
   $('tbS2').innerHTML = S2C.map(k => { const r = D.s2[k.id]; return `<tr><td>${k.id}</td><td>${s2ITxt(k)}</td><td>${k.B.toFixed(2)}</td><td>${r ? (k.ac ? 'สูงสุด ' : '') + r.F.toFixed(2) : ''}</td><td>${r ? r.dir : ''}</td><td>${r ? r.cone : ''}</td></tr>`; }).join('');
   $('sQ1').value = D.sQ1; $('sQ2').value = D.sQ2; renderRatio();
 }
-function simResultTxt() { const r = D.s1[1]; if (!r) return ''; return `กรณีที่ 1 (กระแสไปทางขวา 2.0 A L = 0.06 m B ชี้ขึ้น 0.05 T θ = 90°): F = ${nice(r.F, 2)} N ทิศ${wDirTxt(r.dir)} ลวดแกว่ง${r.dir === 'out' ? 'ออกมาหาผู้ดู' : r.dir === 'in' ? 'เข้าไปข้างหลัง' : ' ไม่ได้'}`; }
+function simResultTxt() { const r = D.s1[1]; if (!r) return ''; return `กรณีที่ 1 (กระแสไปทางขวา 2.0 A L = 0.060 m B ชี้ขึ้น 0.050 T θ = 90°): F = ${nice(r.F, 2)} N ทิศ${wDirTxt(r.dir)} ลวดแกว่ง${r.dir === 'out' ? 'ออกมาหาผู้ดู' : r.dir === 'in' ? 'เข้าไปข้างหลัง' : ' ไม่ได้'}`; }
 function renderF3() {
   const r = simResultTxt(), p = D.pred.choice;
   $('tbF3').innerHTML = `<tr><td class="l">${p ? PRED_TXT[p] + ' (ความมั่นใจ ' + D.pred.conf + ')' : 'ยังไม่ได้ล็อกคำทำนาย'}</td><td class="l">${r || 'บันทึกกรณีที่ 1 ในภารกิจ S1 ก่อน'}</td><td>${p && r ? (p === PKEY ? '✓ ตรง' : '✗ ไม่ตรง') : ''}</td></tr>`;
@@ -1528,7 +1529,7 @@ const MMAP = { mPrompt: 'prompt', mPromptCheck: 'promptCheck', mStem: 'stem', mF
 Object.keys(MMAP).forEach(id => $(id).addEventListener('change', () => { D.after[MMAP[id]] = $(id).value; save(); }));
 const eTxt = k => D.exp[k].res || '-';
 $('btnPrompt').onclick = () => {
-  const s1 = S1C.filter(k => D.s1[k.id]).map(k => `กรณี ${k.id} (กระแส${iTxt(k.iDir)} ${k.I.toFixed(1)} A L = ${nice(k.L)} m B ${bTxt1(k)} ${nice(k.B)} T θ = ${k.th}°): F = ${nice(D.s1[k.id].F, 2)} N ทิศ${wDirTxt(D.s1[k.id].dir)}`).join(' · ') || '-';
+  const s1 = S1C.filter(k => D.s1[k.id]).map(k => `กรณี ${k.id} (กระแส${iTxt(k.iDir)} ${k.I.toFixed(1)} A L = ${d3(k.L)} m B ${bTxt1(k)} ${d3(k.B)} T θ = ${k.th}°): F = ${nice(D.s1[k.id].F, 2)} N ทิศ${wDirTxt(D.s1[k.id].dir)}`).join(' · ') || '-';
   const s2 = S2C.filter(k => D.s2[k.id]).map(k => `กรณี ${k.id} (I ${s2ITxt(k)} B = ${k.B.toFixed(2)} T): F = ${D.s2[k.id].F.toFixed(2)} N ${D.s2[k.id].dir}`).join(' · ') || '-';
   $('mPrompt').value = `ช่วยอธิบายว่าแรงที่กระทำต่อลวดตัวนำที่มีกระแสไหลในสนามแม่เหล็กมีขนาดและทิศอย่างไร เมื่อใดลวดไม่ได้รับแรง และลำโพงของรถแห่ใช้หลักการนี้ส่งเสียงได้อย่างไร\nข้อมูลจากการจำลองชิงช้าลวดของฉัน (มองจากด้านหน้า ⊙ ออกมาหาผู้ดู ⊗ เข้าไปข้างหลัง): ${s1}\nขดลวดเสียงในลำโพง (ลวดในสนาม 2.5 m): ${s2}\nผลชิงช้าฟอยล์ของกลุ่ม (แถบอะลูมิเนียมฟอยล์แทนลวด): (ก) ขั้ว N ขึ้น กระแสไปทางขวา แถบแกว่ง${eTxt('a')} · (ข) กระแสไปทางซ้าย ${eTxt('b')} · (ค) ขั้ว S ขึ้น ${eTxt('c')} · (จ) ไม่ต่อถ่าน ${eTxt('e')}`;
   D.after.prompt = $('mPrompt').value; save();

@@ -610,6 +610,10 @@ var AP = (function () {
 <!-- ===== P ===== -->
 <section class="panel active card" id="panelP">
   <h2>ขั้นที่ 1 ทำนาย: การ์ดทำนายแบบล็อก (F2)</h2>
+  <div class="q"><b>ทบทวนก่อนทำนาย (ไม่นับคะแนน)</b> <span class="si">โมเมนต์ของแรงคู่ควบ M = NIAB cos θ (แผนที่ 7)</span>
+    <div class="row" style="margin-top:6px"><label style="max-width:100%;min-width:0">(1) θ คือมุมระหว่าง <select id="rvA" style="max-width:100%"><option value="">เลือก</option><option>แกนหมุนกับ B</option><option>แนวตั้งฉากระนาบขดลวดกับ B</option><option>ระนาบขดลวดกับ B</option></select></label><span id="rvAinfo" class="si"></span></div>
+    <div class="row" style="margin-top:6px"><label style="max-width:100%;min-width:0">(2) ระนาบขดลวดอยู่อย่างไร M จึงมากที่สุด และอยู่อย่างไร M จึงเป็นศูนย์ <select id="rvB" style="max-width:100%"><option value="">เลือก</option><option>มากที่สุดเมื่อตั้งฉากกับ B · เป็นศูนย์เมื่อขนานกับ B</option><option>มากที่สุดเมื่อขนานกับ B · เป็นศูนย์เมื่อตั้งฉากกับ B</option><option>มากที่สุดเมื่อทำมุม 45° กับ B · เป็นศูนย์เมื่อขนานกับ B</option></select></label><span id="rvBinfo" class="si"></span></div>
+  </div>
   <p>เครื่องพ่นยาแบบแบตเตอรี่ของเกษตรกรริมโขงมีมอเตอร์ไฟฟ้ากระแสตรงที่หมุนเร็วตลอดเวลา ในแผนที่ 7 ขดลวดที่เริ่มจากหยุดนิ่งหมุนไปแล้วหยุดที่ตำแหน่งหนึ่ง ถ้าขดลวดหมุนเร็วอยู่ก่อนแล้วจะเป็นอย่างไร</p>
   <div class="q">
     <b>ชั้นที่ 1</b> ปลายขดลวดต่อกับแบตเตอรี่ตรง ๆ โดยไม่มีคอมมิวเตเตอร์ (กระแสทิศเดิมตลอด) ถ้าใช้มือดีดขดลวดให้หมุนเร็วไปทางเดียวกับโมเมนต์แล้วปล่อย ขดลวดจะเคลื่อนที่อย่างไร
@@ -693,6 +697,28 @@ var AP = (function () {
   <h3>ตาราง S2 เครื่องหมายของ M (+ ตามเข็มนาฬิกา คือทิศที่มอเตอร์หมุน · − ทวนเข็มนาฬิกา · 0 เป็นศูนย์)</h3>
   <div class="scroll"><table><thead><tr id="hdS2"></tr></thead><tbody id="tbS2"></tbody></table></div>
 
+  <div class="q"><b>ข้อสรุปจากตาราง S1 และ S2 (P8.2)</b> <span class="si">เลือกคำตอบจากตารางของฉัน แล้วกดตรวจ (ต้องบันทึก S1 ครบ 5 ชุดและ S2 ครบ 8 มุมทั้งสองโหมดก่อน)</span>
+    <div class="row" style="margin-top:6px">
+      <label style="max-width:100%;min-width:0">(1) เพิ่ม I เป็น 2 เท่า โดย k คงเดิม มุมเบน φ <select id="cCur" style="max-width:100%"><option value="">เลือก</option><option>เท่าเดิม</option><option>เป็น 2 เท่า</option><option>เหลือครึ่งหนึ่ง</option></select></label>
+      <label style="max-width:100%;min-width:0">(2) เพิ่ม k เป็น 2 เท่า โดย I คงเดิม มุมเบน φ <select id="cSpr" style="max-width:100%"><option value="">เลือก</option><option>เหลือครึ่งหนึ่ง</option><option>เป็น 2 เท่า</option><option>เท่าเดิม</option></select></label>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <label style="max-width:100%;min-width:0">(3) โหมดปิดคอมมิวเตเตอร์ เครื่องหมายของ M เปลี่ยนที่ θ เท่ากับ <select id="cOff" style="max-width:100%"><option value="">เลือก</option><option>0° และ 180°</option><option>45° และ 225°</option><option>90° และ 270°</option></select></label>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <label style="max-width:100%;min-width:0">(4) โหมดเปิดคอมมิวเตเตอร์ กระแสในขดลวดและเครื่องหมายของ M เป็นอย่างไร <select id="cOn" style="max-width:100%"><option value="">เลือก</option><option>กระแสมีทิศเดิมตลอด M ไม่ติดลบ</option><option>กระแสกลับทิศที่ 0° และ 180° M ติดลบครึ่งรอบ</option><option>กระแสกลับทิศที่ 90° และ 270° M ไม่ติดลบ</option></select></label>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <label style="max-width:100%;min-width:0">(5) ค่า M ที่มากที่สุดของสองโหมด (อ่านที่ θ = 0°) <select id="cMx" style="max-width:100%"><option value="">เลือก</option><option>โหมดเปิดมากกว่า</option><option>เท่ากัน</option><option>โหมดปิดมากกว่า</option></select></label>
+    </div>
+    <button id="btnCheckConcl" class="g" style="margin-top:6px">ตรวจ</button>
+    <div id="conclInfo" class="si"></div>
+  </div>
+  <div class="grid2" style="margin-top:8px">
+    <div><label>เมื่อเข็มของแกลแวนอมิเตอร์เบนมากขึ้น ระนาบขดลวด (เส้นสีน้ำตาล) อยู่อย่างไรเทียบกับเส้นสนามแม่เหล็กตรงนั้น และสเกลของเครื่องวัดควรแบ่งอย่างไร เพราะอะไร</label><textarea id="sQ1"></textarea></div>
+    <div><label>ผลจำลองตรงกับคำทำนายของฉันหรือไม่ ต่างตรงไหน</label><textarea id="sQ2"></textarea></div>
+  </div>
+
   <h3>ตารางเทียบคำทำนายกับผลจำลอง (F3)</h3>
   <div class="scroll"><table><thead><tr><th class="l">คำทำนายของฉัน (ต้นคาบ)</th><th class="l">ผลจากการจำลอง (ปิดคอมมิวเตเตอร์ ดีดให้หมุนเร็ว)</th><th>ตรงหรือไม่</th></tr></thead><tbody id="tbF3"></tbody></table></div>
   <div id="f3evidence" class="note"></div>
@@ -715,8 +741,16 @@ var AP = (function () {
         <td><select id="ebObs" class="eobs"></select></td><td><input id="ebTime" type="number" min="0" step="any" style="width:80px"></td><td><label class="rad">ระนาบที่หยุด <select id="ebStop2" style="width:104px;padding-left:8px;padding-right:18px"><option value="">เลือก</option><option>ขนานกับ B</option><option>ตั้งฉากกับ B</option><option>เอียงกับ B</option><option>ไม่หยุด</option></select></label></td>
         <td><select id="ebMode" class="emode"></select></td><td id="ebMatch">-</td><td><select id="ebCause" class="ecause"></select><input id="ebNote" type="text" placeholder="รายละเอียด"></td></tr>
     </tbody></table></div>
-  <div class="row oth"><label class="rad"><input type="checkbox" id="eOther"> มอเตอร์ของกลุ่มเรายังไม่หมุน ใช้ข้อมูลของกลุ่มที่</label><select id="eOtherGroup"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+  <div class="row oth"><b>ขดลวดที่ใช้</b> <label class="rad"><input type="radio" name="eCoil" value="กลุ่มพัน"> ขดลวดที่กลุ่มพัน</label> <label class="rad"><input type="radio" name="eCoil" value="สำรองของครู"> ขดลวดสำรองของครู</label></div>
+  <div class="row oth"><label class="rad"><input type="checkbox" id="eOther"> มอเตอร์ของกลุ่มเรายังไม่หมุน ใช้ข้อมูลของกลุ่มที่</label><select id="eOtherGroup"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select> <label class="rad grow">เพราะ <input id="eOtherWhy" type="text" placeholder="เหตุผลที่ใช้ผลของกลุ่มอื่น"></label></div>
   <div class="note" id="eWhy"></div>
+  <div class="q"><b>ตรวจการทดลองของฉัน (P8.1)</b>
+    <label class="opt"><input type="checkbox" class="chk" data-i="0"> ทำแบบ (ก) ก่อนแบบ (ข)</label>
+    <label class="opt"><input type="checkbox" class="chk" data-i="1"> มีผลซ้ำทั้ง 2 แบบ</label>
+    <label class="opt"><input type="checkbox" class="chk" data-i="2"> บอกได้ว่าแต่ละแบบเทียบกับโหมดใดของสื่อ</label>
+    <label class="opt"><input type="checkbox" class="chk" data-i="3"> อธิบายได้ว่าขดลวดแต่ละแบบมีกระแสช่วงใดของรอบ</label>
+    <div class="si">ครูตรวจตารางผลในใบกิจกรรมซ้ำอีกครั้ง ช่องนี้เป็นการตรวจตนเอง</div>
+  </div>
 
   <div class="svbar" id="svE1" data-sv="E1" role="group" aria-label="บันทึกผลการทดลอง">
     <div class="svb"><button type="button" class="svs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 2v5h8V5H7zm0 9v5h10v-5H7z"/></svg>บันทึกผลการทดลอง</button><button type="button" class="svd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9zm4 2v8h1.6v-8H10zm2.6 0v8h1.6v-8h-1.6z"/></svg>ลบผลการทดลอง</button><button type="button" class="svu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 9.5 9 15v-3.6h5a3.8 3.8 0 0 1 0 7.6H8v2.4h6a6.2 6.2 0 0 0 0-12.4H9V4z"/></svg>เลิกทำ</button></div>
@@ -778,6 +812,7 @@ var AP = (function () {
 
   <h3>ประเมินตนเองด้านเจตคติ (ไม่มีผลต่อคะแนน)</h3>
   <div class="scroll"><table><thead><tr><th>ข้อ</th><th class="l">สิ่งที่ฉันทำ</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead><tbody id="tbSelf"></tbody></table></div>
+  <label>สิ่งที่ฉันจะทำให้ดีขึ้นในแผนหน้า</label><textarea id="rImprove"></textarea>
 
   <h3>เป้าหมายทั้งหน่วยของฉัน (ตั้งในแผนที่ 1)</h3>
   <div id="goalShow" class="note"></div>
@@ -802,7 +837,15 @@ var AP = (function () {
 <!-- ===== X ===== -->
 <section class="panel card" id="panelX">
   <h2>ส่งไฟล์ให้ครู (F7)</h2>
-  <p>กดดาวน์โหลดไฟล์ CSV แล้วส่งตามช่องทางที่ครูกำหนด ไฟล์เปิดใน Excel ได้ภาษาไทยถูกต้อง · ส่งได้หลายครั้ง ครูใช้ไฟล์ล่าสุดของแต่ละเลขที่</p>
+  <p>ส่งไฟล์ทาง <b>Google Classroom</b> ในงาน <b>"CSV แผนที่ 8"</b> ของห้องตนเอง</p>
+  <ol>
+    <li>กดปุ่ม "ดาวน์โหลด CSV ของฉัน" ด้านล่าง ไฟล์ชื่อแบบ P08_M6-9_G2_No7.csv จะอยู่ในโฟลเดอร์ดาวน์โหลดของเครื่อง</li>
+    <li>เปิด Google Classroom → ชั้นเรียนของห้องตนเอง → งาน "CSV แผนที่ 8" → เพิ่มหรือสร้าง → ไฟล์ → เลือกไฟล์ที่ดาวน์โหลด</li>
+    <li>กด "ส่ง" · ถ้าแก้ข้อมูลภายหลัง ให้ดาวน์โหลดใหม่ กด "ยกเลิกการส่ง" แนบไฟล์ใหม่แล้วส่งอีกครั้ง ครูใช้ข้อมูลล่าสุดของแต่ละเลขที่</li>
+    <li>ถ้าใช้เครื่องร่วมกับเพื่อน ให้กด "ผู้ใช้คนใหม่" หลังส่งไฟล์แล้วเท่านั้น</li>
+  </ol>
+  <div class="note">งานหลังคาบ: ทำในแท็บ "งานหลังคาบ" แล้วดาวน์โหลด CSV อีกครั้ง ส่งในงาน <b>"งานหลังคาบ แผนที่ 8"</b> ของ Classroom (คนละงานกับ "CSV แผนที่ 8")</div>
+  <p class="si">ไฟล์เปิดใน Excel ได้ภาษาไทยถูกต้อง · ไฟล์ใช้เลขที่แทนชื่อ ไม่มีชื่อจริง</p>
   <div class="row"><button id="btnCsv" class="g">ดาวน์โหลด CSV ของฉัน</button><span id="csvInfo" class="lock"></span></div>
   <div id="csvLate" class="svw" hidden>มีการแก้ไขหลังดาวน์โหลด CSV ครั้งล่าสุด ให้ดาวน์โหลดและส่งไฟล์ใหม่</div>
   <h3>สรุปข้อมูลที่จะส่ง</h3>
@@ -812,7 +855,7 @@ var AP = (function () {
 <!-- ===== M ===== -->
 <section class="panel card" id="panelM">
   <h2>งานหลังคาบ (ทุกคนทำปริศนาแคมของ ส่งก่อนคาบแผนที่ 9)</h2>
-  <div class="note">วิธีส่ง: ทำงานที่เลือกในแท็บนี้ → ไปที่แท็บ "ส่งไฟล์ (CSV)" กดดาวน์โหลดอีกครั้ง → ส่งในงาน <b>"งานหลังคาบ แผนที่ 8"</b> ของ Google Classroom · ถ้าทำที่บ้านด้วยเครื่องอื่น ให้ลงชื่อด้วยห้อง เลขที่ และกลุ่มเดิม · ปริศนาแคมของได้คะแนนการนำไปใช้ 5 คะแนน ส่วนงานอื่นไม่นับคะแนน</div>
+  <div class="note">วิธีส่ง: ทำงานที่เลือกในแท็บนี้ → ไปที่แท็บ "ส่งไฟล์ (CSV)" กดดาวน์โหลดอีกครั้ง → ส่งในงาน <b>"งานหลังคาบ แผนที่ 8"</b> ของ Google Classroom พร้อมภาพถ่ายหน้าปริศนาแคมของในชุดกิจกรรมเล่มที่ 8 · ถ้าทำที่บ้านด้วยเครื่องอื่น ให้ลงชื่อด้วยห้อง เลขที่ และกลุ่มเดิม ไม่ต้องทำขั้น P–R ซ้ำ ครูรวมข้อมูลจากไฟล์ในคาบและไฟล์งานหลังคาบให้เอง · ปริศนาแคมของได้คะแนนการนำไปใช้ 5 คะแนน ส่วนงานอื่นไม่นับคะแนน</div>
   <h3>AI Prompt: ให้ AI อธิบายคอมมิวเตเตอร์ แล้วตรวจด้วยหลักฐานจากคาบนี้</h3>
   <div class="row"><button id="btnPrompt">สร้าง Prompt จากข้อมูลของฉัน</button><button id="btnCopyPrompt" class="d">คัดลอก</button></div>
   <textarea id="mPrompt" style="min-height:130px"></textarea>
@@ -898,18 +941,19 @@ function blank() {
   return {
     user: { room: '', no: '', group: '' },
     times: {},
-    pred: { choice: '', reason: '', conf: '', lockedAt: '' },
+    rv: { a: '', b: '' }, pred: { choice: '', reason: '', conf: '', lockedAt: '' },
+    concl: { cur: '', spr: '', off: '', on: '', mx: '', result: '' }, sQ1: '', sQ2: '',
     s1: [], s2: { off: {}, on: {} },
     simResult: { off: '', offAt: '', on: '', onAt: '' },
-    exp: { aObs: '', aTime: '', aMode: '', aCause: '', aNote: '', bObs: '', bTime: '', bMode: '', bCause: '', bNote: '', aTime2: '', bStop2: '', other: false, otherGroup: '' },
+    exp: { aObs: '', aTime: '', aMode: '', aCause: '', aNote: '', bObs: '', bTime: '', bMode: '', bCause: '', bNote: '', aTime2: '', bStop2: '', chk: [false, false, false, false], coil: '', other: false, otherGroup: '', otherWhy: '' },
     ai: { flags: [false, false, false, false], sim: ['', '', '', ''], real: ['', '', '', ''] }, eExpl: '',
     quiz: { ans: Array(10).fill(''), submittedAt: '', correct: 0 },
-    refl: { t1: '', t2: '', conf: '', lockedAt: '', before: '', now: '', evidence: '', goal: '', task: '', self: ['', '', '', '', ''] },
+    refl: { t1: '', t2: '', conf: '', lockedAt: '', before: '', now: '', evidence: '', goal: '', task: '', improve: '', self: ['', '', '', '', ''] },
     after: { prompt: '', promptCheck: '', stem: '', f11: '', stemLog: [] }
   };
 }
 let D = blank();
-function load() { try { const s = localStorage.getItem(STORE); if (s) { const o = JSON.parse(s), b = blank(); D = Object.assign(b, o); ['exp', 'refl', 'after', 'simResult', 'pred', 'quiz'].forEach(k => D[k] = Object.assign(blank()[k], o[k] || {})); if (!Array.isArray(D.after.stemLog)) D.after.stemLog = []; } } catch (e) { } }
+function load() { try { const s = localStorage.getItem(STORE); if (s) { const o = JSON.parse(s), b = blank(); D = Object.assign(b, o); ['rv', 'concl', 'exp', 'refl', 'after', 'simResult', 'pred', 'quiz'].forEach(k => D[k] = Object.assign(blank()[k], o[k] || {})); if (!Array.isArray(D.after.stemLog)) D.after.stemLog = []; } } catch (e) { } }
 function save() { try { localStorage.setItem(STORE, JSON.stringify(D)); } catch (e) { } }
 function signedIn() { return D.user.room && D.user.no && D.user.group; }
 function needSignin() { if (signedIn()) return false; alert('กรุณาลงชื่อเข้าใช้ (ห้อง เลขที่ กลุ่ม) ก่อน'); return true; }
@@ -949,7 +993,16 @@ function renderStatus() {
 /* ---------- P: locked two-tier prediction (F2) ---------- */
 function radioVal(name) { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ''; }
 function setRadio(name, v) { qsa(`input[name="${name}"]`).forEach(r => r.checked = (r.value === String(v))); }
+const RV_KEY = { a: 'ระนาบขดลวดกับ B', b: 'มากที่สุดเมื่อขนานกับ B · เป็นศูนย์เมื่อตั้งฉากกับ B' };
+function rvOk() { return D.rv.a === RV_KEY.a && D.rv.b === RV_KEY.b; }
+function renderRv() {
+  $('rvA').value = D.rv.a; $('rvB').value = D.rv.b;
+  $('rvAinfo').innerHTML = D.rv.a ? (D.rv.a === RV_KEY.a ? '<b style="color:var(--green)">ถูก</b> วัดจาก B ถึงระนาบขดลวด ตามหนังสือเรียน' : '<b style="color:var(--red)">ยังไม่ถูก</b> ดูนิยามมุมในกรอบด้านบน') : '';
+  $('rvBinfo').innerHTML = D.rv.b ? (D.rv.b === RV_KEY.b ? '<b style="color:var(--green)">ถูก</b> cos 0° = 1 และ cos 90° = 0' : '<b style="color:var(--red)">ยังไม่ถูก</b> ลองแทน θ = 0° และ θ = 90° ใน cos θ') : '';
+}
+['rvA', 'rvB'].forEach(id => $(id).onchange = () => { D.rv[id === 'rvA' ? 'a' : 'b'] = $(id).value; save(); renderRv(); });
 function renderP() {
+  renderRv();
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
@@ -1282,6 +1335,24 @@ function renderS2() {
   const row = (k, name) => `<tr><td class="l">${name}</td>` + THETAS.map(t => { const r = D.s2[k][t]; return `<td>${r ? `<b>${r.sign}</b><br><span class="si">${r.sign === '0' ? '0' : sci(Math.abs(r.tau))}</span>` : ''}</td>`; }).join('') + '</tr>';
   $('tbS2').innerHTML = row('off', 'ปิดคอมมิวเตเตอร์') + row('on', 'เปิดคอมมิวเตเตอร์');
 }
+/* ---------- S conclusions and questions ---------- */
+['sQ1', 'sQ2'].forEach(id => $(id).addEventListener('change', () => { D[id] = $(id).value; save(); }));
+const CONCL = { cur: ['cCur', 'เป็น 2 เท่า'], spr: ['cSpr', 'เหลือครึ่งหนึ่ง'], off: ['cOff', '90° และ 270°'], on: ['cOn', 'กระแสกลับทิศที่ 90° และ 270° M ไม่ติดลบ'], mx: ['cMx', 'เท่ากัน'] };
+function conclReady() { return D.s1.length >= 5 && s2Full('off') && s2Full('on'); }
+$('btnCheckConcl').onclick = () => {
+  if (needSignin()) return;
+  if (!conclReady()) { alert('บันทึก S1 ครบ 5 ชุดและ S2 ครบ 8 มุมทั้งสองโหมดก่อน'); return; }
+  Object.keys(CONCL).forEach(k => D.concl[k] = $(CONCL[k][0]).value);
+  const all = Object.keys(CONCL).every(k => D.concl[k]);
+  D.concl.result = !all ? '' : (Object.keys(CONCL).every(k => D.concl[k] === CONCL[k][1]) ? 'ตรง' : 'ไม่ตรง'); save(); renderConcl();
+};
+function renderConcl() {
+  $('sQ1').value = D.sQ1; $('sQ2').value = D.sQ2;
+  Object.keys(CONCL).forEach(k => $(CONCL[k][0]).value = D.concl[k]);
+  if (!D.concl.result) { $('conclInfo').innerHTML = 'เลือกให้ครบทั้ง 5 ข้อ แล้วกดตรวจ'; return; }
+  $('conclInfo').innerHTML = Object.keys(CONCL).map((k, i) => `${D.concl[k] === CONCL[k][1] ? '✓' : '✗'} (${i + 1}) ${esc(D.concl[k])}`).join(' · ') + (D.concl.result === 'ตรง' ? ' · ตรงกับตาราง' : ' · ดูตาราง S1 และ S2 อีกครั้ง');
+}
+
 const PRED_TXT = { 'ก': 'ก. หมุนต่อเนื่องทิศเดิมได้ตลอด เพราะหมุนเร็วอยู่แล้วและกระแสไหลทิศเดิม', 'ข': 'ข. หมุนช้าลง แล้วแกว่งไปมาจนหยุด เพราะมีช่วงที่โมเมนต์ต้านการหมุน', 'ค': 'ค. หยุดทันทีที่ปล่อยมือ เพราะไม่มีแรงจากมือพาหมุนแล้ว', 'ง': 'ง. หมุนสลับทิศไปมาไม่หยุด เพราะโมเมนต์กลับทิศทุกครึ่งรอบ' };
 function renderF3() {
   const pr = D.pred.lockedAt ? `${PRED_TXT[D.pred.choice]} (ความมั่นใจ ${D.pred.conf})<br><span class="si">เหตุผล: ${esc(D.pred.reason)}</span>` : '<span class="si">ยังไม่ได้ล็อกคำทำนาย</span>';
@@ -1300,11 +1371,13 @@ const fill = (cls, arr) => qsa('.' + cls).forEach(s => s.innerHTML = arr.map(v =
 fill('eobs', OBS); fill('emode', MODES); fill('ecause', CAUSES);
 function simBehaviour(mode) { return mode === 'เปิดคอมมิวเตเตอร์' ? 'หมุนต่อเนื่องทิศเดิม' : mode === 'ปิดคอมมิวเตเตอร์' ? 'แกว่งกลับไปมาแล้วหยุด' : ''; }
 function matchTxt(obs, mode) { if (!obs || !mode) return '-'; return obs === simBehaviour(mode) ? 'ตรง' : 'ไม่ตรง'; }
-const EMAP = { eaTime2: 'aTime2', ebStop2: 'bStop2', eaObs: 'aObs', eaTime: 'aTime', eaMode: 'aMode', eaCause: 'aCause', eaNote: 'aNote', ebObs: 'bObs', ebTime: 'bTime', ebMode: 'bMode', ebCause: 'bCause', ebNote: 'bNote', eOtherGroup: 'otherGroup' };
+const EMAP = { eaTime2: 'aTime2', ebStop2: 'bStop2', eaObs: 'aObs', eaTime: 'aTime', eaMode: 'aMode', eaCause: 'aCause', eaNote: 'aNote', ebObs: 'bObs', ebTime: 'bTime', ebMode: 'bMode', ebCause: 'bCause', ebNote: 'bNote', eOtherGroup: 'otherGroup', eOtherWhy: 'otherWhy' };
 Object.keys(EMAP).forEach(id => $(id).addEventListener('change', () => { D.exp[EMAP[id]] = $(id).value; save(); renderE(); renderStatus(); }));
 $('eOther').addEventListener('change', () => { D.exp.other = $('eOther').checked; save(); });
+qsa('.chk').forEach(c => c.onchange = () => { D.exp.chk[+c.dataset.i] = c.checked; save(); }); qsa('input[name=eCoil]').forEach(r => r.onchange = () => { D.exp.coil = r.value; save(); });
 function renderE() {
   Object.keys(EMAP).forEach(id => $(id).value = D.exp[EMAP[id]] ?? ''); $('eOther').checked = !!D.exp.other;
+  qsa('.chk').forEach(c => c.checked = !!D.exp.chk[+c.dataset.i]); setRadio('eCoil', D.exp.coil);
   $('eaMatch').textContent = matchTxt(D.exp.aObs, D.exp.aMode); $('ebMatch').textContent = matchTxt(D.exp.bObs, D.exp.bMode);
   $('eExpl').value = D.eExpl; renderWhy();
   D.ai.flags.forEach((f, i) => { $('aiF' + i).checked = f; $('aiS' + i).value = D.ai.sim[i]; $('aiR' + i).value = D.ai.real[i]; $('aiEv' + i).classList.toggle('hide', !f); });
@@ -1388,10 +1461,10 @@ function drawScene() {
 }
 
 /* ---------- R: reflection (F6) ---------- */
-const SELF = ['ฉันตรวจคำตอบของ AI โดยอ้างผลการทดลองหรือการจำลอง', 'ฉันปฏิบัติตามข้อปฏิบัติความปลอดภัยในการทดลอง (ต่อวงจรไม่เกิน 10 วินาที ถ้าขดลวดหยุดค้างยกออกภายใน 5 วินาที ระวังแม่เหล็กหนีบนิ้ว)', 'เมื่อผลไม่ตรงกับที่ทำนาย ฉันยอมรับและปรับความคิดตามหลักฐาน', 'ฉันทำหน้าที่ของตนในกลุ่มครบและตรงเวลา', 'ฉันรับฟังเพื่อนและเสนอความคิดพร้อมเหตุผล'];
+const SELF = ['ฉันตรวจคำตอบของ AI โดยอ้างผลการทดลองหรือการจำลอง', 'ฉันปฏิบัติตามข้อปฏิบัติความปลอดภัยในการทดลอง (ต่อวงจรไม่เกิน 10 วินาที ถ้าขดลวดหยุดค้างยกออกภายใน 5 วินาที ใช้ดินสอยกขดลวดแทนนิ้ว ระวังแม่เหล็กหนีบนิ้ว)', 'เมื่อผลไม่ตรงกับที่ทำนาย ฉันยอมรับและปรับความคิดตามหลักฐาน', 'ฉันทำหน้าที่ของตนในกลุ่มครบและตรงเวลา', 'ฉันรับฟังเพื่อนและเสนอความคิดพร้อมเหตุผล'];
 $('tbSelf').innerHTML = SELF.map((s, i) => `<tr><td>${i + 1}</td><td class="l">${s}</td>${[4, 3, 2, 1].map(l => `<td><input type="radio" name="self${i}" value="${l}"></td>`).join('')}</tr>`).join('');
 SELF.forEach((s, i) => qsa(`input[name="self${i}"]`).forEach(r => r.onchange = () => { D.refl.self[i] = r.value; save(); }));
-const RMAP = { rBefore: 'before', rNow: 'now', rEvidence: 'evidence', rGoal: 'goal' };
+const RMAP = { rBefore: 'before', rNow: 'now', rEvidence: 'evidence', rGoal: 'goal', rImprove: 'improve' };
 Object.keys(RMAP).forEach(id => $(id).addEventListener('change', () => { D.refl[RMAP[id]] = $(id).value; save(); }));
 qsa('input[name="rTask"]').forEach(r => r.onchange = () => { D.refl.task = r.value; save(); });
 function myGoal() { if (!signedIn()) return null; try { return (JSON.parse(localStorage.getItem(GOAL) || '{}'))[`${D.user.room}|${D.user.no}`] || null; } catch (e) { return null; } }
@@ -1477,18 +1550,21 @@ function studentRows() {
   const R = []; const add = (sec, key, val) => R.push([sec, key, val]);
   add('meta', 'plan', PLAN); add('meta', 'room', D.user.room); add('meta', 'no', D.user.no); add('meta', 'group', D.user.group); add('meta', 'exported_at', nowISO()); add('meta', 'sim_version', SIM_VERSION); add('meta', 'file', 'P08_galvanometer_motor');
   'PSEAR'.split('').forEach(s => add('time', 'open_' + s, D.times[s] || ''));
+  add('P', 'review_a', D.rv.a); add('P', 'review_b', D.rv.b); add('P', 'review_ok', D.rv.a && D.rv.b ? (rvOk() ? 'ถูก' : 'ผิด') : '');
   add('P', 'choice', D.pred.choice); add('P', 'reason', D.pred.reason); add('P', 'conf', D.pred.conf); add('P', 'locked_at', D.pred.lockedAt);
   D.s1.forEach((r, i) => { add('S1', `row${i + 1}_I_mA`, r.ImA); add('S1', `row${i + 1}_k`, r.k); add('S1', `row${i + 1}_tau_Nm`, r.tau); add('S1', `row${i + 1}_phi_rad`, r.phiRad); add('S1', `row${i + 1}_phi_deg`, r.phiDeg.toFixed(3)); add('S1', `row${i + 1}_B_mT;N;A_cm2`, `${r.BmT};${r.N};${r.Acm2}`); });
   ['off', 'on'].forEach(k => THETAS.forEach(t => { const r = D.s2[k][t]; add('S2', `${k}_${t}`, r ? `${r.sign} ${r.tau}` : ''); }));
+  Object.keys(CONCL).forEach((k, i) => add('S', `concl_${i + 1}`, D.concl[k])); add('S', 'concl_check', D.concl.result); add('S', 'q1', D.sQ1); add('S', 'q2', D.sQ2);
   add('S', 'sim_result_off', D.simResult.off); add('S', 'sim_result_on', D.simResult.on); add('S', 'match_F3', D.pred.lockedAt && D.simResult.off ? (D.pred.choice === 'ข' ? 'ตรง' : 'ไม่ตรง') : '');
   ['a', 'b'].forEach(x => { ['Obs', 'Time', 'Mode', 'Cause', 'Note'].forEach(f => add('E', `${x}_${f.toLowerCase()}`, D.exp[x + f])); add('E', `${x}_match`, matchTxt(D.exp[x + 'Obs'], D.exp[x + 'Mode'])); });
   add('E', 'a_time2', D.exp.aTime2); add('E', 'b_stop_perp2', D.exp.bStop2);
-  add('E', 'used_other_group', D.exp.other ? (D.exp.otherGroup || 'ใช่') : '');
+  D.exp.chk.forEach((v, i) => add('E', `check${i + 1}`, v ? '✓' : '')); add('E', 'check_count', D.exp.chk.some(Boolean) ? D.exp.chk.filter(Boolean).length : '');
+  add('E', 'used_other_group', D.exp.other ? (D.exp.otherGroup || 'ใช่') : ''); add('E', 'other_reason', D.exp.other ? D.exp.otherWhy : ''); add('E', 'coil_used', D.exp.coil || '');
   D.ai.flags.forEach((f, i) => { add('E', `ai_s${i + 1}_flag`, f ? 'ผิด' : ''); add('E', `ai_s${i + 1}_sim`, D.ai.sim[i]); add('E', `ai_s${i + 1}_real`, D.ai.real[i]); });
   add('E', 'explanation', D.eExpl);
   D.quiz.ans.forEach((a, i) => add('A', `q${i + 1}`, a)); add('A', 'correct_items', D.quiz.submittedAt ? D.quiz.correct : ''); add('A', 'K81_correct', D.quiz.submittedAt ? kCount(D.quiz.ans, K81) : ''); add('A', 'K82_correct', D.quiz.submittedAt ? kCount(D.quiz.ans, K82) : ''); add('A', 'score_5', D.quiz.submittedAt ? (D.quiz.correct * 0.5).toFixed(1) : ''); add('A', 'submitted_at', D.quiz.submittedAt);
   add('R', 'tier1', D.refl.t1); add('R', 'tier2', D.refl.t2); add('R', 'conf', D.refl.conf); add('R', 'locked_at', D.refl.lockedAt);
-  add('R', 'before', D.refl.before); add('R', 'now', D.refl.now); add('R', 'evidence', D.refl.evidence); add('R', 'goal_plan9', D.refl.goal); add('R', 'task', D.refl.task);
+  add('R', 'before', D.refl.before); add('R', 'now', D.refl.now); add('R', 'evidence', D.refl.evidence); add('R', 'goal_plan9', D.refl.goal); add('R', 'task', D.refl.task); add('R', 'improve', D.refl.improve);
   D.refl.self.forEach((v, i) => add('R', `self${i + 1}`, v));
   add('M', 'ai_prompt', D.after.prompt); add('M', 'ai_prompt_check', D.after.promptCheck); add('M', 'stem', D.after.stem); add('M', 'F11', D.after.f11);
   (D.after.stemLog || []).forEach((r, i) => add('M', `stem_try${i + 1}`, `N=${r.N}; A=${r.A} cm²; B=${r.B} mT; k=${r.k} N·m/rad; I=${r.I} mA; φ=${r.mode === 'galv' ? r.deg.toFixed(1) + '°' : '-'}; ${r.pass ? 'ผ่าน' : 'ไม่ผ่าน (' + r.why + ')'}`));
@@ -1507,9 +1583,9 @@ function renderSummary() {
   const yes = b => b ? '✓' : '–';
   $('xSummary').innerHTML = `<table><tbody>
   <tr><td class="l">ผู้ใช้</td><td class="l">${signedIn() ? `${D.user.room} เลขที่ ${D.user.no} กลุ่ม ${D.user.group}` : 'ยังไม่ได้ลงชื่อ'}</td></tr>
-  <tr><td class="l">P คำทำนาย</td><td class="l">${yes(D.pred.lockedAt)} ${D.pred.choice ? D.pred.choice + ' ความมั่นใจ ' + D.pred.conf : ''}</td></tr>
-  <tr><td class="l">S ตาราง S1 / S2</td><td class="l">${D.s1.length} แถว · S2 ปิด ${Object.keys(D.s2.off).length}/8 เปิด ${Object.keys(D.s2.on).length}/8 · ผลจำลอง ${yes(D.simResult.off)}</td></tr>
-  <tr><td class="l">E ผลทดลองจริง</td><td class="l">(ก) ${esc(D.exp.aObs) || '–'} ${D.exp.aTime ? D.exp.aTime + ' s' : ''} · (ข) ${esc(D.exp.bObs) || '–'} · ผลซ้ำ ${[D.exp.aTime2, D.exp.bStop2].filter(Boolean).length}/2 · คำอธิบาย ${yes(D.eExpl)}</td></tr>
+  <tr><td class="l">P ทบทวน · คำทำนาย</td><td class="l">ทบทวนก่อนทำนาย ${D.rv.a && D.rv.b ? (rvOk() ? '✓' : 'ผิด') : '–'} · ${yes(D.pred.lockedAt)} ${D.pred.choice ? D.pred.choice + ' ความมั่นใจ ' + D.pred.conf : ''}</td></tr>
+  <tr><td class="l">S ตาราง S1 / S2 / ข้อสรุป</td><td class="l">${D.s1.length} แถว · S2 ปิด ${Object.keys(D.s2.off).length}/8 เปิด ${Object.keys(D.s2.on).length}/8 · ผลจำลอง ${yes(D.simResult.off)} · ข้อสรุป ${D.concl.result || '–'}</td></tr>
+  <tr><td class="l">E ผลทดลองจริง</td><td class="l">(ก) ${esc(D.exp.aObs) || '–'} ${D.exp.aTime ? D.exp.aTime + ' s' : ''} · (ข) ${esc(D.exp.bObs) || '–'} · ผลซ้ำ ${[D.exp.aTime2, D.exp.bStop2].filter(Boolean).length}/2 · ตรวจตนเอง ${D.exp.chk.filter(Boolean).length}/4 · คำอธิบาย ${yes(D.eExpl)}</td></tr>
   <tr><td class="l">A Quiz</td><td class="l">${D.quiz.submittedAt ? (D.quiz.correct * 0.5).toFixed(1) + ' / 5' : 'ยังไม่ส่ง'}</td></tr>
   <tr><td class="l">งานหลังคาบ</td><td class="l">AI Prompt ${yes(D.after.promptCheck)} · ปริศนาแคมของ ${(D.after.stemLog || []).length} แบบ ข้อสรุป ${yes(D.after.stem)} · F11 ${yes(D.after.f11)}</td></tr>
   <tr><td class="l">R ทำนายซ้ำ · ประเมินตนเอง</td><td class="l">${D.refl.lockedAt ? D.refl.t1 + '-' + D.refl.t2 : '–'} · ${D.refl.self.filter(Boolean).length}/5 ข้อ</td></tr>
@@ -1517,7 +1593,7 @@ function renderSummary() {
 }
 
 /* ---------- init ---------- */
-function renderAll() { renderSignin(); renderP(); renderS1(); renderS2(); renderF3(); renderE(); renderQuiz(); renderR(); renderCum(); renderStatus(); $('mPrompt').value = D.after.prompt; $('mPromptCheck').value = D.after.promptCheck; $('mStem').value = D.after.stem; $('mF11').value = D.after.f11; renderStem(); }
+function renderAll() { renderSignin(); renderP(); renderS1(); renderS2(); renderConcl(); renderF3(); renderE(); renderQuiz(); renderR(); renderCum(); renderStatus(); $('mPrompt').value = D.after.prompt; $('mPromptCheck').value = D.after.promptCheck; $('mStem').value = D.after.stem; $('mF11').value = D.after.f11; renderStem(); }
 /* ---------- ไขปริศนาแคมของ (แท็บงานหลังคาบ): ย้ายหน้าจอจำลองชุดเดียวไปมา เก็บค่าของขั้น S กับของปริศนาแยกกัน ---------- */
 const PZ_MIN = 4;
 function pzCount(n) { const e = $('pzN'); e.textContent = n >= PZ_MIN ? `✓ บันทึกแล้ว ${n} แบบ ครบอย่างน้อย ${PZ_MIN} แบบ` : `บันทึกแล้ว ${n} แบบ · ต้องมีอย่างน้อย ${PZ_MIN} แบบ`; e.classList.toggle('ok', n >= PZ_MIN); }
