@@ -1873,7 +1873,7 @@ function drawE() {
   c.save(); c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 6; c.fillStyle = SC.lin(c, 0, 160, 0, 210, [[0, '#e5e7eb'], [0.5, '#9ca3af'], [1, '#4b5563']]); SC.rr(c, 360, 160, 90, 50, 14); c.fill(); c.restore(); SC.box(c, 346, 170, 14, 30, 3, '#f8fafc'); AP.rod(c, 450, 185, 482, 185, 4, 'steel');
   EQ.lab(c, 'มอเตอร์ของเล่น', 405, 140); EQ.multimeter(c, 510, 92, 96, 112, 'DC V 20 V'); EQ.lab(c, 'มัลติมิเตอร์คร่อมมอเตอร์', 558, 72);
   EQ.lead(c, [[120, 178], [216, 196]], '#dc2626'); EQ.lead(c, [[264, 196], [370, 208]], '#dc2626'); EQ.lead(c, [[440, 208], [460, 236], [40, 236], [40, 190]], '#1f2937');
-  EQ.lead(c, [[380, 210], [540, 204]], '#1f2937'); EQ.lead(c, [[430, 210], [576, 204]], '#dc2626');
+  EQ.lead(c, [[430, 210], [540, 204]], '#1f2937'); [['#841717', 4.2], ['#dc2626', 3]].forEach(([k, w]) => { c.save(); c.lineCap = 'round'; c.strokeStyle = k; c.lineWidth = w; c.beginPath(); c.moveTo(380, 210); c.bezierCurveTo(410, 236, 540, 236, 576, 204); c.stroke(); c.restore(); });
   // real RCD on display only
   AP.body(c, 760, 70, 110, 140, 8, '#eef2f6'); AP.body(c, 790, 92, 50, 60, 5, '#2b3340', { blur: 3 }); AP.body(c, 798, 100, 34, 22, 4, '#e2e8f0', { blur: 2 });
   c.save(); c.fillStyle = SC.rad(c, 782, 172, 1, 12, [[0, '#fff7c2'], [1, '#d99a0b']]); c.beginPath(); c.arc(786, 176, 10, 0, 6.283); c.fill(); c.restore(); txt(c, 'T', 786, 176, '#7c2d12', 11, 'center', true);
