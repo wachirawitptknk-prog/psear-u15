@@ -597,7 +597,7 @@ var AP = (function () {
     <span id="signinStatus" class="status"></span>
     <button id="btnNewUser" class="d" style="margin-left:auto">ผู้ใช้คนใหม่ (ล้างข้อมูลเครื่องนี้)</button>
   </div>
-  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: ฟลักซ์แม่เหล็ก Φ = BA sin θ (<b>θ คือมุมระหว่าง B กับระนาบขดลวด</b> แผนที่ 2) · กฎการเหนี่ยวนำของฟาราเดย์ ε = −NΔΦ/Δt (แผนที่ 9) · ขดลวดหมุนด้วยอัตราเร็วเชิงมุมคงตัว เริ่มจากตำแหน่งที่ระนาบขดลวดตั้งฉากกับ B<span class="fLock" hidden> · อีเอ็มเอฟเป็นไปตาม <b>ε = ε0 sin ωt</b> (หนังสือเรียน สสวท. สมการ 15.8) · อีเอ็มเอฟสูงสุด <b>ε0 = NBAω</b></span><span class="fHint"> · สูตรของอีเอ็มเอฟขณะขดลวดหมุนจะแสดงในกรอบนี้หลังล็อกคำทำนาย</span> · ω = 2πf · T = 1/f · หน่วย SI: Φ เวเบอร์ (Wb) t วินาที (s) ε โวลต์ (V) ω เรเดียนต่อวินาที (rad/s) f เฮิรตซ์ (Hz) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
+  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: ฟลักซ์แม่เหล็ก Φ = BA sin θ (<b>θ คือมุมระหว่าง B กับระนาบขดลวด</b> แผนที่ 2) · กฎการเหนี่ยวนำของฟาราเดย์ ε = −NΔΦ/Δt (แผนที่ 9) · ขดลวดหมุนด้วยอัตราเร็วเชิงมุมคงตัว เริ่มจากตำแหน่งที่ระนาบขดลวดตั้งฉากกับ B<span class="fLock" hidden> · อีเอ็มเอฟเป็นไปตาม <b>ε = ε0 sin ωt</b> (หนังสือเรียน สสวท. สมการ 15.8) · อีเอ็มเอฟสูงสุด <b>ε0 = NBAω</b></span><span class="fHint"> · สูตรของอีเอ็มเอฟขณะขดลวดหมุนจะแสดงในกรอบนี้หลังตรวจข้อสรุปในแท็บ S ตรงครบ 5 ข้อ</span> · ω = 2πf · T = 1/f · หน่วย SI: Φ เวเบอร์ (Wb) t วินาที (s) ε โวลต์ (V) ω เรเดียนต่อวินาที (rad/s) f เฮิรตซ์ (Hz) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -685,7 +685,7 @@ var AP = (function () {
   <div id="s1Box">
     <h3>ตาราง S1 (N = 100 รอบ · B = 0.10 T · A = 200 cm² · หมุน 1.0 รอบต่อวินาที · วงแหวนแยก · Φ เป็นฟลักซ์ต่อรอบ)</h3>
     <div class="scroll"><table><thead><tr><th>แถว</th><th>ωt (องศา)</th><th>t (s)</th><th class="l">ระนาบขดลวดเทียบกับ B</th><th>θ (องศา)</th><th>Φ (× 10⁻³ Wb)</th><th>ε (V)</th></tr></thead><tbody id="tbS1"></tbody></table></div>
-    <div class="si">ค่าลบของ Φ หมายถึงสนามผ่านขดลวดจากอีกด้านหนึ่ง · ตรวจด้วยมือในใบกิจกรรม: (1) อีเอ็มเอฟเฉลี่ยขณะหมุนจากแถว 1 ไปแถว 3 (1/4 รอบ) = NΔΦ/Δt แล้วเทียบกับ ε ในแถว 3 (2) อีเอ็มเอฟสูงสุด ε0 = NBAω จากค่า N B A และความถี่บนหัวตาราง แล้วเทียบกับ ε ในแถว 3</div>
+    <div class="si">ค่าลบของ Φ หมายถึงสนามผ่านขดลวดจากอีกด้านหนึ่ง</div>
   </div>
   <div id="s2Box" class="hide">
     <h3>ตาราง S2 (หมุน 1 รอบ · เปลี่ยนทีละอย่างจากกรณี 1)</h3>
@@ -706,6 +706,7 @@ var AP = (function () {
     </div>
     <button id="btnCheckConcl" class="g" style="margin-top:6px">ตรวจ</button>
     <div id="conclInfo" class="si"></div>
+    <div class="si" id="handChk" style="margin-top:10px"><span class="fLock" hidden><b>ตรวจด้วยมือในใบกิจกรรม</b> ใช้ค่าจากตาราง S1 (1) หาอีเอ็มเอฟเฉลี่ยขณะหมุนจากแถว 1 ไปแถว 3 (1/4 รอบ) จาก ε เฉลี่ย = −NΔΦ/Δt แล้วเทียบกับ ε ในแถว 3 · (2) หาอีเอ็มเอฟสูงสุดจาก ε0 = NBAω โดยใช้ N B A และความเร็วรอบบนหัวตาราง S1 แล้วดูว่าเท่ากับ ε ในแถวใด จากนั้นหาอัตราส่วน ε0 ÷ ε เฉลี่ย</span><span class="fHint">วิธีตรวจด้วยมือจะแสดงที่นี่หลังตรวจข้อสรุปตรงครบ 5 ข้อ</span></div>
   </div>
   <div class="grid2" style="margin-top:8px">
     <div><label>ขณะฟลักซ์ผ่านขดลวดมากที่สุด อีเอ็มเอฟเป็นเท่าใด เพราะเหตุใด (อ้างแถวในตาราง S1)</label><textarea id="sQ1"></textarea></div>
@@ -1034,7 +1035,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
-  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
+  $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1278,12 +1279,14 @@ const CONCL = {
   fast: ['cFast', 'ε สูงสุด 2 เท่า เวลา 1 รอบครึ่งหนึ่ง'], load: ['cLoad', 'ต่อหลอดแล้วมีแรงต้านการหมุน ต้องออกแรงมากขึ้น']
 };
 function conclReady() { return S1C.every(k => D.s1[k.id]) && S2C.every(k => D.s2[k.id]); }
-Object.keys(CONCL).forEach(key => $(CONCL[key][0]).onchange = () => { D.concl[key] = $(CONCL[key][0]).value; D.concl.result = ''; save(); renderConcl(); drawSim(); });
+Object.keys(CONCL).forEach(key => $(CONCL[key][0]).onchange = () => { D.concl[key] = $(CONCL[key][0]).value; D.concl.result = ''; save(); renderConcl(); renderF3(); drawSim(); });
 $('btnCheckConcl').onclick = () => {
   if (!conclReady()) { alert('บันทึก S1 ให้ครบ 6 แถว และ S2 ให้ครบ 6 กรณีก่อน'); return; }
-  const ok = Object.keys(CONCL).every(key => D.concl[key] === CONCL[key][1]); D.concl.result = ok ? 'ตรง' : 'ยังไม่ตรง'; save(); renderConcl(); drawSim();
+  const ok = Object.keys(CONCL).every(key => D.concl[key] === CONCL[key][1]); D.concl.result = ok ? 'ตรง' : 'ยังไม่ตรง'; save(); renderConcl(); renderF3(); drawSim();
 };
+const seen5 = () => D.concl.result === 'ตรง';   // แสดงสูตรในกรอบหลัก วิธีตรวจด้วยมือ และข้อสรุปใน F3 หลังตรวจข้อสรุปตรงครบ 5 ข้อ
 function renderConcl() {
+  const on5 = seen5(); qsa('.fLock').forEach(e => e.hidden = !on5); qsa('.fHint').forEach(e => e.hidden = on5);
   Object.keys(CONCL).forEach(key => $(CONCL[key][0]).value = D.concl[key] || '');
   $('conclInfo').innerHTML = D.concl.result ? (D.concl.result === 'ตรง' ? '<b style="color:var(--green)">ตรงกับตารางของฉันทุกข้อ</b>' : '<b style="color:var(--red)">ยังมีข้อที่ไม่ตรงกับตาราง</b> ดูตาราง S1 S2 และกราฟอีกครั้ง') : '';
 }
@@ -1293,7 +1296,7 @@ function renderS() {
   $('tbS2').innerHTML = S2C.map(k => { const r = D.s2[k.id]; return `<tr><td>${k.id}</td><td class="l">${k.lab}</td><td>${r ? r.e0.toFixed(2) : ''}</td><td>${r ? r.T.toFixed(2) : ''}</td><td>${r ? r.sign : ''}</td><td>${r ? r.imax.toFixed(3) : ''}</td><td>${r ? r.drag : ''}</td></tr>`; }).join('');
   $('sQ1').value = D.sQ1; $('sQ2').value = D.sQ2; renderConcl();
 }
-function simResultTxt() { return D.s2[1] && D.s2[4] ? `1.0 รอบต่อวินาที: ε สูงสุด ${D.s2[1].e0.toFixed(2)} V หมุน 1 รอบใน ${D.s2[1].T.toFixed(2)} s · 2.0 รอบต่อวินาที: ε สูงสุด ${D.s2[4].e0.toFixed(2)} V หมุน 1 รอบใน ${D.s2[4].T.toFixed(2)} s → หมุนเร็วขึ้น 2 เท่า อีเอ็มเอฟสูงสุดเป็น 2 เท่า และกลับทิศถี่ขึ้น 2 เท่า` : ''; }
+function simResultTxt() { return D.s2[1] && D.s2[4] ? `1.0 รอบต่อวินาที: ε สูงสุด ${D.s2[1].e0.toFixed(2)} V หมุน 1 รอบใน ${D.s2[1].T.toFixed(2)} s · 2.0 รอบต่อวินาที: ε สูงสุด ${D.s2[4].e0.toFixed(2)} V หมุน 1 รอบใน ${D.s2[4].T.toFixed(2)} s${seen5() ? ' → หมุนเร็วขึ้น 2 เท่า อีเอ็มเอฟสูงสุดเป็น 2 เท่า และกลับทิศถี่ขึ้น 2 เท่า' : ''}` : ''; }
 function renderF3() {
   const pr = D.pred.lockedAt ? `${PRED_TXT[D.pred.choice]} (ความมั่นใจ ${D.pred.conf})<br><span class="si">เหตุผล: ${esc(D.pred.reason)}</span>` : '<span class="si">ยังไม่ได้ล็อกคำทำนาย</span>';
   const rs = simResultTxt() || '<span class="si">ยังไม่มีผล: ทำภารกิจ S2 กรณี 1 และกรณี 4</span>';
