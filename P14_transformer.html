@@ -569,6 +569,13 @@ var AP = (function () {
 
 /*PSEAR-VIS-LIB-END*/</script>
 <!--PSEAR-EDITION-HEAD--><style>header .sub .chip-h.ed.st{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}</style><!--/PSEAR-EDITION-HEAD-->
+<!--PSEAR-PZSCENE--><style>
+.note.pz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);grid-template-areas:"a f" "b f" "c f";grid-template-rows:auto auto 1fr;column-gap:16px;row-gap:4px}
+.pz .pa{grid-area:a}.pz .pb{grid-area:b}.pz .pc{grid-area:c}.pz .pzf{grid-area:f;align-self:center;cursor:zoom-in;min-width:0;text-align:center;border-radius:14px}
+.pz .pzs{overflow-x:auto;border-radius:12px;box-shadow:0 2px 10px rgba(15,40,70,.18)}.pz .pzs svg{display:block;width:100%;height:auto;font-family:inherit}.pz .pzf:focus-visible{outline:3px solid #7c3aed;outline-offset:3px}
+.note.pz.big{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "f" "c";grid-template-rows:none}.pz.big .pzf{cursor:zoom-out}
+@media(max-width:640px){.note.pz{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "f" "c";grid-template-rows:none}.pz.big .pzs svg{width:760px;max-width:none}}
+</style><!--/PSEAR-PZSCENE-->
 </head>
 <body>
 <header>
@@ -587,7 +594,7 @@ var AP = (function () {
     <span id="signinStatus" class="status"></span>
     <button id="btnNewUser" class="d" style="margin-left:auto">ผู้ใช้คนใหม่ (ล้างข้อมูลเครื่องนี้)</button>
   </div>
-  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: <b>หม้อแปลง</b> มีขดลวด 2 ขดพันบนแกนเหล็กเดียวกัน ขดที่ต่อกับแหล่งจ่ายเรียกว่า <b>ขดปฐมภูมิ</b> (จำนวนรอบ N_p แรงดัน V_p กระแส I_p) ขดที่ต่อกับเครื่องใช้ไฟฟ้าเรียกว่า <b>ขดทุติยภูมิ</b> (N_s V_s I_s)<span class="fLock" hidden> · ไฟกระแสสลับในขดปฐมภูมิทำให้ฟลักซ์แม่เหล็กในแกนเปลี่ยนตลอดเวลา ฟลักซ์ที่เปลี่ยนผ่านขดทุติยภูมิจึงเหนี่ยวนำให้เกิดอีเอ็มเอฟ (กฎของฟาราเดย์ แผนที่ 9) · <b>V_s/V_p = N_s/N_p</b> (คู่มือครูเขียน ε2/ε1 = N2/N1) N_s มากกว่า N_p เป็นหม้อแปลงขึ้น น้อยกว่าเป็นหม้อแปลงลง · หม้อแปลงในอุดมคติไม่สูญเสียพลังงาน <b>P_p = P_s หรือ I_pV_p = I_sV_s</b> · ไฟตรงที่คงตัวทำให้ฟลักซ์คงตัว ขดทุติยภูมิจึงไม่มีอีเอ็มเอฟ</span><span class="fHint"> · หลักการทำงานและสูตรของหม้อแปลงจะแสดงในกรอบนี้หลังล็อกคำทำนาย</span> · หน่วย SI: แรงดัน โวลต์ (V) กระแส แอมแปร์ (A) กำลัง วัตต์ (W) ความต้านทาน โอห์ม (Ω) ฟลักซ์แม่เหล็ก เวเบอร์ (Wb) เวลา วินาที (s) 1 ms = 10⁻³ s ความถี่ เฮิรตซ์ (Hz) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
+  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: <b>หม้อแปลง</b> มีขดลวด 2 ขดพันบนแกนเหล็กเดียวกัน ขดที่ต่อกับแหล่งจ่ายเรียกว่า <b>ขดปฐมภูมิ</b> (จำนวนรอบ N_p แรงดัน V_p กระแส I_p) ขดที่ต่อกับเครื่องใช้ไฟฟ้าเรียกว่า <b>ขดทุติยภูมิ</b> (N_s V_s I_s) · ถ้า V_s มากกว่า V_p เรียกว่า <b>หม้อแปลงขึ้น</b> ถ้า V_s น้อยกว่า V_p เรียกว่า <b>หม้อแปลงลง</b><span class="fLock" hidden> · ไฟกระแสสลับในขดปฐมภูมิทำให้ฟลักซ์แม่เหล็กในแกนเปลี่ยนตลอดเวลา ฟลักซ์ที่เปลี่ยนผ่านขดทุติยภูมิจึงเหนี่ยวนำให้เกิดอีเอ็มเอฟ (กฎของฟาราเดย์ แผนที่ 9) · <b>V_s/V_p = N_s/N_p</b> (หนังสือเรียนเขียน ε₂/ε₁ = N₂/N₁) N_s มากกว่า N_p จึงเป็นหม้อแปลงขึ้น N_s น้อยกว่า N_p จึงเป็นหม้อแปลงลง · หม้อแปลงในอุดมคติไม่สูญเสียพลังงาน <b>P_p = P_s หรือ I_pV_p = I_sV_s</b> · ไฟตรงที่คงตัวทำให้ฟลักซ์คงตัว ขดทุติยภูมิจึงไม่มีอีเอ็มเอฟ</span><span class="fHint"> · หลักการทำงานและสูตรของหม้อแปลงจะแสดงในกรอบนี้หลังตรวจข้อสรุปในแท็บ S ตรงครบ 5 ข้อ</span> · หน่วย SI: แรงดัน โวลต์ (V) กระแส แอมแปร์ (A) กำลัง วัตต์ (W) ความต้านทาน โอห์ม (Ω) ฟลักซ์แม่เหล็ก เวเบอร์ (Wb) เวลา วินาที (s) 1 ms = 10⁻³ s ความถี่ เฮิรตซ์ (Hz) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -605,13 +612,13 @@ var AP = (function () {
   <h2>ขั้นที่ 1 ทำนาย: การ์ดทำนายแบบล็อก (F2)</h2>
   <div class="q"><b>ทบทวนก่อนทำนาย (ไม่นับคะแนน)</b> <span class="si">กฎของฟาราเดย์ (แผนที่ 9): ขนาดอีเอ็มเอฟเหนี่ยวนำ |ε| = NΔΦ/Δt</span>
     <div class="row" style="margin-top:6px"><label>(1) ขดลวด 100 รอบ ฟลักซ์ที่ผ่านแต่ละรอบเปลี่ยนไป 3.0 × 10⁻³ Wb ในเวลา 0.20 s อีเอ็มเอฟเหนี่ยวนำมีขนาดเท่าใด <select id="rvA"><option value="">เลือก</option><option>0.015 V (ε = ΔΦ/Δt)</option><option>0.30 V (ε = NΔΦ)</option><option>1.5 V (ε = NΔΦ/Δt)</option><option>7.5 V (ε = NΔΦ/Δt²)</option></select></label><span id="rvAinfo" class="si"></span></div>
-    <div class="row" style="margin-top:6px"><label>(2) ฟลักซ์ที่ผ่านขดลวดมีค่ามาก แต่คงตัวไม่เปลี่ยน อีเอ็มเอฟเหนี่ยวนำเป็นเท่าใด <select id="rvB"><option value="">เลือก</option><option>มาก ตามขนาดของฟลักซ์</option><option>เป็นศูนย์ เพราะ ΔΦ/Δt = 0</option><option>เท่ากับ NΦ</option><option>เป็นลบเสมอ</option></select></label><span id="rvBinfo" class="si"></span></div>
+    <div class="row" style="margin-top:6px"><label>(2) ขดลวดเดิมใน (1) ถ้าฟลักซ์เปลี่ยนไปเท่าเดิม แต่ใช้เวลาเพียงครึ่งหนึ่งของเดิม อีเอ็มเอฟเหนี่ยวนำมีขนาดเป็นกี่เท่าของเดิม <select id="rvB"><option value="">เลือก</option><option>1/2 เท่า</option><option>เท่าเดิม</option><option>2 เท่า</option><option>4 เท่า</option></select></label><span id="rvBinfo" class="si"></span></div>
   </div>
   <p>อะแดปเตอร์รุ่นเก่าที่หนัก ข้างในมีหม้อแปลงแกนเหล็ก ขดปฐมภูมิต่อกับไฟบ้าน ขดทุติยภูมิจ่ายไฟแรงดันต่ำให้เครื่องใช้ (ภาพแผนผังด้านล่าง ค่าสมมติ)</p>
   <canvas id="cvP" width="980" height="260"></canvas>
   <div class="q">
     <b>ชั้นที่ 1</b> ถ้านำหม้อแปลงแบบนี้มาต่อขดปฐมภูมิกับไฟตรงจากถ่าน 4 ก้อน (6 V) แทนไฟกระแสสลับ เมื่อกระแสในขดปฐมภูมิคงตัวแล้ว แรงดันที่ขดทุติยภูมิจะเป็นอย่างไร
-    <label class="opt"><input type="radio" name="pChoice" value="ก"> ก. แปลงตามอัตราส่วนจำนวนรอบ เหมือนตอนใช้ไฟกระแสสลับ</label>
+    <label class="opt"><input type="radio" name="pChoice" value="ก"> ก. แปลงแรงดันได้เหมือนตอนใช้ไฟกระแสสลับ เพราะขดทั้งสองอยู่บนแกนเดียวกัน</label>
     <label class="opt"><input type="radio" name="pChoice" value="ข"> ข. เท่ากับ 6 V เพราะไฟตรงผ่านแกนเหล็กไปถึงขดทุติยภูมิได้โดยตรง</label>
     <label class="opt"><input type="radio" name="pChoice" value="ค"> ค. มากกว่าตอนใช้ไฟกระแสสลับ เพราะไฟตรงไม่กลับทิศ</label>
     <label class="opt"><input type="radio" name="pChoice" value="ง"> ง. เป็นศูนย์ เพราะฟลักซ์ในแกนเหล็กคงตัว</label>
@@ -667,12 +674,11 @@ var AP = (function () {
   <div id="s1Box">
     <h3>ตาราง S1 จำนวนรอบกับแรงดันและกำลัง · หม้อแปลงในอุดมคติ V_p = 6.0 V (ค่ายังผล) 50 Hz ขดทุติยภูมิต่อตัวต้านทาน 30 Ω (ค่าสมมติ)</h3>
     <div class="scroll"><table><thead><tr><th>กรณี</th><th class="l">สถานการณ์</th><th>N_p (รอบ)</th><th>N_s (รอบ)</th><th>N_s/N_p</th><th>V_s (V)</th><th>V_s/V_p</th><th>I_s (A)</th><th>I_p (A)</th><th>P_p (W)</th><th>P_s (W)</th><th>ชนิด</th></tr></thead><tbody id="tbS1"></tbody></table></div>
-    <div class="si">ตรวจด้วยมือในใบกิจกรรม: (1) กรณี 2 หา V_s = V_p(N_s/N_p) I_s = V_s/R P_s = V_sI_s แล้วหา I_p จาก P_p = P_s</div>
   </div>
   <div id="s2Box" class="hide">
     <h3>ตาราง S2 ไฟกระแสสลับกับไฟตรง · ขดปฐมภูมิ 200 รอบ ขดทุติยภูมิ 100 รอบ แหล่งจ่าย 6.0 V ดูช่วง 0–60 ms (แบบจำลองเชิงคุณภาพ ค่าสมมติ)</h3>
     <div class="scroll"><table><thead><tr><th>กรณี</th><th class="l">สถานการณ์</th><th>ฟลักซ์ในแกน</th><th>ε_s สูงสุด (V)</th><th>ε_s ค่ายังผล (V)</th><th>ε_s ตอนท้ายช่วง (V)</th><th>หลอดที่ขดทุติยภูมิ</th></tr></thead><tbody id="tbS2"></tbody></table></div>
-    <div class="si">ตรวจด้วยมือในใบกิจกรรม: (2) กรณี 1 ค่ายังผล = 6.0 V × 100/200 = 3.0 V และค่าสูงสุด = 3.0√2 V (3) กรณี 3 ฟลักซ์คงตัว ΔΦ/Δt = 0 จึงได้ ε_s = 0</div>
+    <div class="si">ε_s สูงสุดคือค่าขณะที่อีเอ็มเอฟมีขนาดมากที่สุด เครื่องหมาย + และ − บอกทิศของอีเอ็มเอฟ</div>
   </div>
 
   <div class="q"><b>ข้อสรุปจากตาราง S1 และ S2 (P14.2)</b> <span class="si">เลือกคำตอบจากตารางของฉัน แล้วกดตรวจ (ต้องบันทึก S1 ครบ 5 กรณีและ S2 ครบ 5 กรณีก่อน)</span>
@@ -689,9 +695,10 @@ var AP = (function () {
     </div>
     <button id="btnCheckConcl" class="g" style="margin-top:6px">ตรวจ</button>
     <div id="conclInfo" class="si"></div>
+    <div class="si" id="handChk"><span class="fLock" hidden><b>ตรวจด้วยมือในใบกิจกรรม</b> (1) S1 กรณี 2 หา V_s = V_p(N_s/N_p) I_s = V_s/R P_s = V_sI_s แล้วหา I_p จาก P_p = P_s · (2) S2 กรณี 1 หาค่ายังผลของ ε_s จาก V_p(N_s/N_p) แล้วหาค่าสูงสุดโดยคูณ √2 · (3) S2 กรณี 3 หา ΔΦ/Δt ของฟลักซ์ที่คงตัว แล้วหา ε_s</span><span class="fHint">วิธีตรวจด้วยมือจะแสดงที่นี่หลังตรวจข้อสรุปตรงครบ 5 ข้อ</span></div>
   </div>
   <div class="grid2" style="margin-top:8px">
-    <div><label>ทำไมหม้อแปลงใช้กับไฟตรงที่คงตัวไม่ได้ ทั้งที่ขดปฐมภูมิมีกระแส (อ้าง S2 กรณี 2 3 และ 4: ฟลักซ์ในแกนและอีเอ็มเอฟ)</label><textarea id="sQ1"></textarea></div>
+    <div><label>ขดทุติยภูมิมีอีเอ็มเอฟในช่วงใดบ้าง และช่วงใดไม่มี เพราะเหตุใด (อ้าง S2 กรณี 1 ถึง 4)</label><textarea id="sQ1"></textarea></div>
     <div><label>ผลจำลองตรงกับคำทำนายของฉันหรือไม่ ต่างตรงไหน</label><textarea id="sQ2"></textarea></div>
   </div>
   <h3>ตารางเทียบคำทำนายกับผล (F3)</h3>
@@ -702,14 +709,14 @@ var AP = (function () {
 <section class="panel card" id="panelE">
   <h2>ขั้นที่ 3 ทดลองและอธิบาย: ชุดหม้อแปลงขดลวดถอดได้ (F4)</h2>
   <!--PSEAR-VIS-E--><canvas id="cvE" width="980" height="260" aria-label="ภาพชุดทดลอง"></canvas><div class="note">ภาพชุดทดลองเป็นภาพประกอบ ไม่ตามสัดส่วน ไม่แสดงผลการทดลอง</div><!--/PSEAR-VIS-E-->
-  <div class="warn">ใช้ไฟจากขั้ว AC 6 V ของหม้อแปลงโวลต์ต่ำ และถ่าน 4 ก้อนในรางเท่านั้น ห้ามต่อสายหรือวัดที่เต้ารับไฟบ้าน · ห้ามต่อขดลวดกับขั้ว 12 V · ต่อตัวต้านทานจำกัดกระแสอนุกรมกับถ่านทุกครั้ง (แถว (ง) และ (จ)) · ปิดสวิตช์ก่อนต่อหรือย้ายสาย และก่อนสวมหรือถอดขดลวดและแกนเหล็กทุกครั้ง · เปิดสวิตช์แต่ละครั้งไม่เกิน 30 วินาที แล้วปิดทันที · ตั้งมัลติมิเตอร์ย่าน AC V 20 V ก่อนวัด (ย่าน DC V 20 V เฉพาะแถว (ง)) ห้ามใช้ย่านวัดกระแส · ต่อแกลแวนอมิเตอร์กับขดลวดทุติยภูมิเท่านั้น ห้ามต่อกับถ่านหรือขั้ว AC (แถว (จ)) · ไม่จับขั้วขดลวดหรือปลายสายขณะเปิดหรือปิดสวิตช์ไฟตรง เพราะขณะปิดสวิตช์อาจเกิดแรงดันเหนี่ยวนำสูงชั่วขณะ · ระวังแกนเหล็กหนีบนิ้ว และปลายลวดขดลวดหักง่าย · ขดลวดและแกนอาจร้อน ไม่จับขณะมีกระแส ถ้าได้กลิ่นไหม้ให้ปิดสวิตช์ทันที</div>
-  <div class="si">ประกอบแกนเหล็กรูปตัวยูกับแกนตัวยูหรือตัวไอให้ประกบแน่นทุกกรณี · ทำตามลำดับ (ก) → (ง) → (จ) → (ข) → (ค) (ใช้ขดลวด 200 และ 100 รอบชุดเดิมใน (ก) (ง) (จ) และ (ข) ถอดเปลี่ยนขดลวดครั้งเดียวก่อน (ค)) · ใน (ง) ถ้าตัวเลขขึ้นชั่วขณะตอนเปิดสวิตช์ ให้จดไว้ในช่องรายละเอียด ใช้เป็นหลักฐานเสริมของ (จ) · ก่อนทำแต่ละกรณีบอกผลที่คาดลงช่อง "ฉันคาดไว้ก่อนทำ" · ทำกรณีละ 2 ครั้ง บันทึกครั้งแรกในช่องผลจริง และครั้งที่สองในช่องผลซ้ำ (ถ้าเวลาไม่พอ ทำซ้ำ (ก) (ข) และ (ง) ก่อน) · ครั้งที่ 2 ให้สมาชิกอีกคนอ่านมัลติมิเตอร์</div>
+  <div class="warn"><b>ข้อปฏิบัติความปลอดภัย</b> ใช้ไฟจากขั้ว AC 6 V ของหม้อแปลงโวลต์ต่ำและถ่าน AA 4 ก้อนเท่านั้น ไม่ต่อหรือวัดเต้ารับไฟบ้าน ไม่ต่อขดลวดกับขั้ว 12 V ต่อตัวต้านทานอนุกรมกับถ่านทุกครั้ง ปิดสวิตช์ก่อนต่อสาย ย้ายสาย และสวมหรือถอดขดลวดกับแกนเหล็ก เปิดสวิตช์ครั้งละไม่เกิน 30 วินาที ตั้งย่านมัลติมิเตอร์ก่อนวัด ต่อแกลแวนอมิเตอร์กับขดทุติยภูมิในวงจรถ่านเท่านั้น ไม่จับขั้วขดลวดหรือปลายสายขณะเปิดหรือปิดสวิตช์ ระวังแกนเหล็กหนีบนิ้ว ไม่จับขดลวดและแกนขณะมีกระแส ถ้าได้กลิ่นไหม้ให้ปิดสวิตช์ทันที</div>
+  <div class="si">ประกบแกนเหล็กให้แน่นทุกกรณี · ทำตามลำดับ (ก) → (ง) → (จ) → (ข) → (ค) เพราะ (ก) (ง) (จ) และ (ข) ใช้ขดลวด 200 รอบกับ 100 รอบชุดเดิม · ก่อนทำแต่ละกรณีบอกผลที่คาดลงช่อง "ฉันคาดไว้ก่อนทำ" · ทำกรณีละ 2 ครั้ง ครั้งที่ 1 ของ (ก) ถึง (ง) อ่านทั้ง V_p และ V_s ครั้งที่ 2 อ่านเฉพาะ V_s โดยให้สมาชิกอีกคนอ่าน (ถ้าเวลาไม่พอ ทำซ้ำ (ก) (ข) และ (ง) ก่อน) · การเลือกผล: "ประมาณ" คือ V_s/V_p ต่างจากค่านั้นไม่เกินร้อยละ 20 "ใกล้ 0 V" คือไม่เกิน 0.10 V เมื่อตัวเลขนิ่งแล้ว</div>
   <div class="scroll"><table>
-    <thead><tr><th class="l">การทดลอง</th><th>ฉันคาดไว้ก่อนทำ</th><th>ผลจริง (ครั้งที่ 1)</th><th>ผลซ้ำ (ครั้งที่ 2)</th><th class="l">การจำลองบอกว่า</th><th>ตรงหรือไม่ (สื่อตรวจจากรูปแบบ)</th><th>สาเหตุที่ต่าง (ถ้ามี)</th></tr></thead>
+    <thead><tr><th class="l">การทดลอง</th><th>ฉันคาดไว้ก่อนทำ</th><th>ผลจริง (ครั้งที่ 1)</th><th>ผลซ้ำ (ครั้งที่ 2)</th><th class="l" style="min-width:170px">การจำลองบอกว่า</th><th style="min-width:104px">ตรงหรือไม่ (สื่อตรวจจากรูปแบบ)</th><th>สาเหตุที่ต่าง (ถ้ามี)</th></tr></thead>
     <tbody id="tbE"></tbody></table></div>
-  <div class="row" style="margin-top:6px"><b>ค่าที่อ่านได้ (ครั้งที่ 1):</b> <label>(ก) V_p <input id="e_vpA" style="width:52px"> V V_s <input id="e_vsA" style="width:52px"> V</label> <label>(ข) V_p <input id="e_vpB" style="width:52px"> V V_s <input id="e_vsB" style="width:52px"> V</label> <label>(ค) V_p <input id="e_vpC" style="width:52px"> V V_s <input id="e_vsC" style="width:52px"> V</label> <label>(ง) V_s ขณะไฟตรงคงตัว (ย่าน AC V) <input id="e_vsD" style="width:52px"> V (ย่าน DC V) <input id="e_vsDd" style="width:52px"> V</label></div>
+  <div class="row" style="margin-top:6px"><b>ค่าที่อ่านได้ (ครั้งที่ 1):</b> <label>(ก) V_p <input id="e_vpA" style="width:52px"> V V_s <input id="e_vsA" style="width:52px"> V</label> <label>(ข) V_p <input id="e_vpB" style="width:52px"> V V_s <input id="e_vsB" style="width:52px"> V</label> <label>(ค) V_p <input id="e_vpC" style="width:52px"> V V_s <input id="e_vsC" style="width:52px"> V</label> <label>(ง) V_p <input id="e_vpD" style="width:52px"> V V_s <input id="e_vsDd" style="width:52px"> V (ย่าน DC V)</label></div>
   <div class="si" id="eCalc" style="margin-top:4px"></div>
-  <div class="si">สื่อตรวจ "ตรงหรือไม่" จากผลครั้งที่ 1<span class="eAll" hidden>: (ก) V_s ประมาณครึ่งหนึ่งของ V_p · (ข) ประมาณ 2 เท่า · (ค) ประมาณ 1/4 · (ง) ใกล้ 0 V ขณะไฟตรงคงตัว · (จ) เข็มแกลแวนอมิเตอร์เบนชั่วขณะตอนเปิดและตอนปิดสวิตช์คนละทิศ ขณะไฟคงตัวอยู่ที่ 0 · ชุดจริงมักได้ V_s/V_p น้อยกว่า N_s/N_p เล็กน้อย (ฟลักซ์รั่วและการสูญเสียในแกน)</span><span class="eAllH"> เกณฑ์ที่ใช้เทียบจะแสดงหลังเลือกผลจริงครบทุกกรณี</span> ครูดูตัวเลขในใบกิจกรรม</div>
+  <div class="si">สื่อตรวจ "ตรงหรือไม่" จากผลครั้งที่ 1<span class="eAll" hidden>: (ก) V_s ประมาณครึ่งหนึ่งของ V_p · (ข) ประมาณ 2 เท่า · (ค) ประมาณ 1/4 · (ง) ใกล้ 0 V ขณะไฟตรงคงตัว · (จ) เข็มแกลแวนอมิเตอร์เบนชั่วขณะตอนเปิดและตอนปิดสวิตช์คนละทาง ขณะไฟคงตัวอยู่ที่ 0 · ชุดจริงมักได้ V_s/V_p น้อยกว่า N_s/N_p เล็กน้อย (ฟลักซ์รั่วและการสูญเสียในแกน)</span><span class="eAllH"> เกณฑ์ที่ใช้เทียบจะแสดงหลังเลือกผลจริงครบทุกกรณี</span> ครูดูตัวเลขในใบกิจกรรม</div>
   <div class="row" style="margin-top:6px"><label><input type="checkbox" id="eOther"> ใช้ข้อมูลของกลุ่มอื่น (ระบุกลุ่ม)</label> <input id="eOtherGroup" style="width:80px"></div>
   <div class="q"><b>ตรวจการทดลองของฉัน (P14.1)</b>
     <label class="opt"><input type="checkbox" class="chk" data-i="0"> บอกผลที่คาดก่อนทำทุกกรณี</label>
@@ -726,7 +733,7 @@ var AP = (function () {
   <h3>ตรวจคำตอบ AI</h3>
   <p class="si">คำถามที่ถาม AI: "หม้อแปลงทำงานอย่างไร และอะแดปเตอร์แกนเหล็กใช้กับแบตเตอรี่ได้หรือไม่" · ทำเครื่องหมายประโยคที่ผิด แล้วเขียนหลักฐานจากการจำลองและจากการทดลอง</p>
   <div id="aiBox"></div>
-  <h3>คำอธิบายของฉัน (4–6 ประโยค) สำหรับผู้ปกครองหรือคนในชุมชน: ถังบนเสาไฟรอบโรงเรียนทำหน้าที่อะไร ทำไมระบบไฟฟ้าจึงใช้ไฟกระแสสลับ และทำไมอะแดปเตอร์แกนเหล็กจึงใช้กับแบตเตอรี่ไม่ได้ (อ้างหลักฐานจากการทดลองหรือการจำลอง)</h3>
+  <h3>คำอธิบายของฉัน (4–6 ประโยค) สำหรับผู้ปกครองหรือคนในชุมชน: ถังบนเสาไฟรอบโรงเรียนทำหน้าที่อะไร ระบบไฟฟ้าใช้ไฟกระแสสลับเพราะเหตุใด และอะแดปเตอร์แกนเหล็กใช้กับแบตเตอรี่ได้หรือไม่ เพราะเหตุใด (อ้างหลักฐานจากการทดลองหรือการจำลอง)</h3>
   <textarea id="eExpl" style="min-height:110px"></textarea>
   <div class="svbar" id="svE2" data-sv="E2" role="group" aria-label="บันทึกคำอธิบาย">
     <div class="svb"><button type="button" class="svs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 2v5h8V5H7zm0 9v5h10v-5H7z"/></svg>บันทึกคำอธิบาย</button><button type="button" class="svd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9zm4 2v8h1.6v-8H10zm2.6 0v8h1.6v-8h-1.6z"/></svg>ลบคำอธิบาย</button><button type="button" class="svu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 9.5 9 15v-3.6h5a3.8 3.8 0 0 1 0 7.6H8v2.4h6a6.2 6.2 0 0 0 0-12.4H9V4z"/></svg>เลิกทำ</button></div>
@@ -781,12 +788,12 @@ var AP = (function () {
 
   <h3>ประเมินตนเองด้านเจตคติ (ไม่มีผลต่อคะแนน)</h3>
   <div class="scroll"><table><thead><tr><th>ข้อ</th><th class="l">สิ่งที่ฉันทำ</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead><tbody id="tbSelf"></tbody></table></div>
-  <label>สิ่งที่ฉันจะทำให้ดีขึ้นในงานรวบยอดและการสอบหลังเรียน</label><textarea id="rImprove"></textarea>
+  <label>สิ่งที่ฉันจะทำให้ดีขึ้นในงานรวบยอดของหน่วย</label><textarea id="rImprove"></textarea>
 
   <h3>เป้าหมายทั้งหน่วยของฉัน (ตั้งไว้ในแผนที่ 1)</h3>
   <div id="goalShow" class="note"></div>
   <h3>เป้าหมายและงานหลังคาบ</h3>
-  <label>ครบ 14 แผนแล้ว ฉันเข้าใกล้เป้าหมายทั้งหน่วยแค่ไหน (เทียบกับคะแนนเป้าหมายและเรื่องที่อยากเข้าใจ) และจะเตรียมตัวสอบหลังเรียนและส่งงานรวบยอดอย่างไร</label><textarea id="rGoal"></textarea>
+  <label>ครบ 14 แผนแล้ว ฉันเข้าใกล้เป้าหมายทั้งหน่วยแค่ไหน (เทียบกับคะแนนเป้าหมายและเรื่องที่อยากเข้าใจ) เรื่องใดที่ต้องทบทวนก่อนสอบหลังเรียน และจะส่งงานรวบยอดอย่างไร</label><textarea id="rGoal"></textarea>
   <div class="row" style="margin-top:6px"><b>งานหลังคาบที่เลือก (ทุกคนเลือกปริศนาแคมของ งานอื่นทำเพิ่มได้):</b>
     <label><input type="radio" name="rTask" value="AI Prompt"> AI Prompt</label>
     <label><input type="radio" name="rTask" value="ปริศนาแคมของ"> ปริศนาแคมของ</label>
@@ -822,7 +829,7 @@ var AP = (function () {
 
 <!-- ===== M ===== -->
 <section class="panel card" id="panelM">
-  <h2>งานหลังคาบ (ทุกคนทำปริศนาแคมของ ส่งก่อนวันสอบหลังเรียน)</h2>
+  <h2>งานหลังคาบ (ทุกคนทำปริศนาแคมของ ส่งตามวันที่ครูกำหนด)</h2>
   <div class="note">วิธีส่ง: ทำงานที่เลือกในแท็บนี้ → ไปที่แท็บ "ส่งไฟล์ (CSV)" กดดาวน์โหลดอีกครั้ง → ส่งในงาน <b>"งานหลังคาบ แผนที่ 14"</b> ของ Google Classroom · ถ้าทำที่บ้านด้วยเครื่องอื่น ให้ลงชื่อด้วยห้อง เลขที่ และกลุ่มเดิม · ปริศนาแคมของได้คะแนนการนำไปใช้ 5 คะแนน ส่วนงานอื่นไม่นับคะแนน</div>
   <h3>AI Prompt: ให้ AI อธิบายการทำงานของหม้อแปลง แล้วตรวจด้วยหลักฐานจากคาบนี้</h3>
   <div class="row"><button id="btnPrompt">สร้าง Prompt จากข้อมูลของฉัน</button><button id="btnCopyPrompt" class="d">คัดลอก</button></div>
@@ -830,8 +837,8 @@ var AP = (function () {
   <label>สิ่งที่ AI ตอบถูก / ผิด และหลักฐานที่ใช้ตรวจ (ดูเป็นพิเศษว่า AI บอกว่าหม้อแปลงใช้กับไฟตรงได้หรือไม่ และบอกว่าหม้อแปลงขึ้นทำให้กำลังเพิ่มขึ้นหรือไม่)</label><textarea id="mPromptCheck"></textarea>
   <h3>ปริศนาแคมของ</h3>
   <div class="mq" style="font-size:1.06rem;margin:2px 0 8px"><b>สองขดลวดส่งต่อไฟ:</b> พันกี่รอบ อะแดปเตอร์จึงให้ 12 V แก่ไฟประดับร้านริมโขงใกล้สะพานมิตรภาพโดยแกนไม่ร้อนเกิน</div>
-  <div class="note"><b>ฮู้บ่ หนองคายบ้านเฮา:</b> สะพานมิตรภาพไทย–ลาว แห่งที่ 1 เปิดใช้เมื่อ 8 เมษายน พ.ศ. 2537 ยาว 1 170 เมตร เชื่อมหนองคายกับนครหลวงเวียงจันทน์ มีทางรถไฟอยู่กลางสะพาน<br><b>สถานการณ์:</b> ร้านของฝากริมโขงที่มองเห็นสะพานอยากติดไฟประดับ 12 V หน้าร้านยามเย็น จึงต้องมีอะแดปเตอร์หม้อแปลงแกนเหล็กแปลงไฟบ้าน 230 V ให้เหลือ 12 V · ทำในสื่อเท่านั้น ห้ามทดลองกับไฟบ้าน<br><span class="si">"ฮู้บ่ หนองคายบ้านเฮา" แปลว่า รู้ไหม หนองคายบ้านเรา เป็นเรื่องจริงของจังหวัดหนองคาย ส่วนสถานการณ์เป็นเรื่องสมมติ</span></div>
-  <div class="si">ในกรอบ "ไขปริศนาแคมของ" เลือกจำนวนรอบ ภายใต้เงื่อนไข (ค่าสมมติ): ขดปฐมภูมิต่อไฟบ้านกระแสสลับ 230 V · N_p 100–3 000 รอบ (ปรับทีละ 10) · N_s 10–300 รอบ · ต้องได้ V_s 11.5–12.5 V · แรงดันต่อรอบของขดปฐมภูมิ V_p/N_p ไม่เกิน 0.25 V (ถ้าเกินแกนจะร้อนเกิน) · ลวดพอสำหรับ N_p + N_s ไม่เกิน 2 500 รอบ · กด "บันทึกแบบปัจจุบัน" ทุกครั้งที่ลอง อย่างน้อย 3 แบบ</div>
+  <div class="note pz"><div class="pa"><b>ฮู้บ่ หนองคายบ้านเฮา:</b> สะพานมิตรภาพไทย–ลาว แห่งที่ 1 ที่จังหวัดหนองคายเปิดใช้เมื่อวันที่ 8 เมษายน พ.ศ. 2537 ยาว 1 170 เมตร เป็นสะพานข้ามแม่น้ำโขงแห่งแรกที่เชื่อมไทยกับ สปป. ลาว (ฐานเศรษฐกิจ, 2567)</div><div class="pb"><b>สถานการณ์ในภารกิจ:</b> ร้านของฝากริมโขงที่มองเห็นสะพานอยากติดไฟประดับ 12 V หน้าร้านยามเย็น จึงต้องมีอะแดปเตอร์หม้อแปลงแกนเหล็กแปลงไฟบ้าน 230 V เป็น 12 V นักเรียนจึงช่วยเลือกจำนวนรอบของขดลวดทั้งสอง (สถานการณ์สมมติ)</div><div class="pzf" role="button" tabindex="0" aria-label="ขยายหรือย่อภาพสถานการณ์" onclick="this.closest('.pz').classList.toggle('big')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.closest('.pz').classList.toggle('big')}"><div class="pzs"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ร้านของฝากริมแม่น้ำโขงยามเย็น มองเห็นสะพานมิตรภาพ เจ้าของร้านอยากติดไฟประดับ 12 โวลต์หน้าร้านซึ่งยังไม่ติด นักเรียนถามว่าต้องพันขดลวดในอะแดปเตอร์กี่รอบโดยแกนไม่ร้อนเกิน กรอบขยายแสดงแกนเหล็กมีขดลวดสองขด ด้านหนึ่งต่อไฟบ้าน 230 โวลต์ อีกด้านต้องได้ 12 โวลต์" viewBox="0 0 700 350"><style>@keyframes pzdrift{from{transform:translateX(-8px)}to{transform:translateX(8px)}}.pzdrift{animation:pzdrift 5s ease-in-out infinite alternate}@media (prefers-reduced-motion:reduce){.pzdrift{animation:none}}</style><defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f6" /><stop offset=".45" stop-color="#c3ccd6" /><stop offset="1" stop-color="#7f8b99" /></linearGradient><linearGradient id="mh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8995a3" /><stop offset=".25" stop-color="#eef2f6" /><stop offset=".55" stop-color="#bcc5cf" /><stop offset=".8" stop-color="#f1f4f7" /><stop offset="1" stop-color="#7f8b99" /></linearGradient><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a566" /><stop offset="1" stop-color="#b5803f" /></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#ffd84d" stop-opacity=".95" /><stop offset="1" stop-color="#ffd84d" stop-opacity="0" /></radialGradient><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5" /><stop offset="1" stop-color="#dff1fb" /></linearGradient><clipPath id="pz-clip"><rect width="700" height="350" rx="14"/></clipPath><linearGradient id="pz-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8fd0"/><stop offset=".28" stop-color="#f4b48c"/><stop offset=".45" stop-color="#ffd9a0"/></linearGradient><linearGradient id="pz-riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a7c"/><stop offset="1" stop-color="#5b86a8"/></linearGradient></defs><g clip-path="url(#pz-clip)"><rect width="700" height="350" fill="url(#pz-sky)"/><circle cx="468" cy="112" r="30" fill="#ffb648"/><circle cx="468" cy="112" r="44" fill="#ffcf7a" opacity=".35"/><g class="pzdrift"><path d="M560,52 a13,13 0 0 1 8,-19 a17,17 0 0 1 31,-6 a13,13 0 0 1 20,10 a9,9 0 0 1 1,15 Z" fill="#fff" opacity=".75"/><path d="M372,44 a10,10 0 0 1 6,-14 a13,13 0 0 1 24,-5 a10,10 0 0 1 15,8 a7,7 0 0 1 1,11 Z" fill="#fff" opacity=".7"/></g><path d="M250,150 Q330,118 420,138 T590,130 T700,136 V160 H250 Z" fill="#7d86a8" opacity=".75"/><rect x="0" y="150" width="700" height="60" fill="url(#pz-riv)"/><g class="pzdrift"><path d="M470,186 q10,-5 20,0 t20,0 M560,194 q10,-5 20,0 t20,0 M610,178 q10,-5 20,0 t20,0" fill="none" stroke="#ffe3bd" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></g><path d="M286,128 H700 V138 H286 Z" fill="#8d93a6" stroke="#27364a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M286,122 H700" fill="none" stroke="#e8ebf2" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M300,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M320,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M340,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M360,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M380,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M400,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M420,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M440,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M460,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M480,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M500,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M520,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M540,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M560,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M580,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M600,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M620,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M640,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M660,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M680,122 V128" fill="none" stroke="#e8ebf2" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M312,138 H324 L326,172 H310 Z" fill="#a4aabb" stroke="#27364a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M460,138 H472 L474,172 H458 Z" fill="#a4aabb" stroke="#27364a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M528,138 H540 L542,172 H526 Z" fill="#a4aabb" stroke="#27364a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M596,138 H608 L610,172 H594 Z" fill="#a4aabb" stroke="#27364a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M664,138 H676 L678,172 H662 Z" fill="#a4aabb" stroke="#27364a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="500" y="96" width="128" height="22" rx="5" fill="#fff" stroke="#5a6a80" stroke-width="1.4"/><text x="564" y="112" font-size="13.5" text-anchor="middle" font-weight="600" fill="#33475b">สะพานมิตรภาพ</text><text x="660" y="203" font-size="14" text-anchor="middle" font-weight="600" fill="#fff" stroke="#274a63" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke">แม่น้ำโขง</text><path d="M0,206 Q180,200 350,206 T700,204 V350 H0 Z" fill="#d9bf94"/><path d="M0,206 Q180,200 350,206 T700,204" fill="none" stroke="#b99a69" stroke-width="2"/><rect x="20" y="64" width="270" height="220" rx="3" fill="#fdebcb" stroke="#27364a" stroke-width="2"/><path d="M8,52 h37 v24 q-18.5,16 -37,0 Z" fill="#e2574c" stroke="#27364a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M45,52 h37 v24 q-18.5,16 -37,0 Z" fill="#fff" stroke="#27364a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M82,52 h37 v24 q-18.5,16 -37,0 Z" fill="#e2574c" stroke="#27364a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M119,52 h37 v24 q-18.5,16 -37,0 Z" fill="#fff" stroke="#27364a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M156,52 h37 v24 q-18.5,16 -37,0 Z" fill="#e2574c" stroke="#27364a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M193,52 h37 v24 q-18.5,16 -37,0 Z" fill="#fff" stroke="#27364a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M230,52 h37 v24 q-18.5,16 -37,0 Z" fill="#e2574c" stroke="#27364a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M267,52 h37 v24 q-18.5,16 -37,0 Z" fill="#fff" stroke="#27364a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="76" y="10" width="158" height="34" rx="7" fill="#fff" stroke="#27364a" stroke-width="2"/><text x="155" y="33" font-size="18" text-anchor="middle" font-weight="600" fill="#27364a">ของฝากริมโขง</text><path d="M20,104 Q57,126 88,108 T156,108 T224,108 T290,104" fill="none" stroke="#3f4d5f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M40,113 v5" fill="none" stroke="#3f4d5f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="40" cy="125" r="7.5" fill="#e3e8ee" stroke="#27364a" stroke-width="1.5"/><path d="M72,115 v5" fill="none" stroke="#3f4d5f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="72" cy="127" r="7.5" fill="#e3e8ee" stroke="#27364a" stroke-width="1.5"/><path d="M108,106 v5" fill="none" stroke="#3f4d5f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="108" cy="118" r="7.5" fill="#e3e8ee" stroke="#27364a" stroke-width="1.5"/><path d="M140,112 v5" fill="none" stroke="#3f4d5f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="140" cy="124" r="7.5" fill="#e3e8ee" stroke="#27364a" stroke-width="1.5"/><path d="M176,112 v5" fill="none" stroke="#3f4d5f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="176" cy="124" r="7.5" fill="#e3e8ee" stroke="#27364a" stroke-width="1.5"/><path d="M206,112 v5" fill="none" stroke="#3f4d5f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="206" cy="124" r="7.5" fill="#e3e8ee" stroke="#27364a" stroke-width="1.5"/><path d="M244,106 v5" fill="none" stroke="#3f4d5f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="244" cy="118" r="7.5" fill="#e3e8ee" stroke="#27364a" stroke-width="1.5"/><path d="M272,110 v5" fill="none" stroke="#3f4d5f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="272" cy="122" r="7.5" fill="#e3e8ee" stroke="#27364a" stroke-width="1.5"/><rect x="188" y="134" width="92" height="40" rx="6" fill="#fff" stroke="#27364a" stroke-width="1.6"/><text x="234" y="151" font-size="13.5" text-anchor="middle" font-weight="600" fill="#27364a">ไฟประดับ</text><text x="234" y="168" font-size="13.5" text-anchor="middle" font-weight="700" fill="#c2410c">ใช้ไฟ 12 V</text><path d="M30,252 H280 V266 H30 Z" fill="url(#wd)" stroke="#27364a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M42,266 H268 V318 H42 Z" fill="#c68a45" stroke="#27364a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M98,266 V318" fill="none" stroke="#9a6a32" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M155,266 V318" fill="none" stroke="#9a6a32" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M212,266 V318" fill="none" stroke="#9a6a32" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M186,252 l8,-28 h52 l8,28 Z" fill="#d9a05b" stroke="#27364a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M190,238 h60 M196,226 q24,-34 48,0" fill="none" stroke="#27364a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="40" y="240" width="52" height="11" rx="3" fill="#7c3aed" stroke="#27364a" stroke-width="1.4"/><path d="M46,245.5 h40" fill="none" stroke="#ffe08a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="40" y="229" width="52" height="11" rx="3" fill="#0d9488" stroke="#27364a" stroke-width="1.4"/><path d="M46,234.5 h40" fill="none" stroke="#ffe08a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="40" y="218" width="52" height="11" rx="3" fill="#e2574c" stroke="#27364a" stroke-width="1.4"/><path d="M46,223.5 h40" fill="none" stroke="#ffe08a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(132 342) scale(1.06 1.06)"><g><g><ellipse cx="0.0" cy="1.0" rx="24.0" ry="5.0" fill="#0b1a2b" opacity="0.18" /><path d="M-7,-14 L-7,-3 M7,-14 L7,-3" fill="none" stroke="#27364a" stroke-width="9.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M-7,-14 L-7,-3 M7,-14 L7,-3" fill="none" stroke="#f4c79c" stroke-width="6.8" stroke-linejoin="round" stroke-linecap="round" /><path d="M-13,-37 L-18,-8 Q0,-3 18,-8 L13,-37 Z" fill="#6b4f8a" stroke="#27364a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-17,-14 Q0,-9 17,-14 M-16,-19 Q0,-14 16,-19" fill="none" stroke="#f6d365" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="-9.0" cy="0.0" rx="8.0" ry="4.0" fill="#3a2f2a" stroke="#27364a" stroke-width="1.2" /><ellipse cx="10.0" cy="0.0" rx="8.0" ry="4.0" fill="#3a2f2a" stroke="#27364a" stroke-width="1.2" /><path d="M-13.5,-59 L-22,-46 L-10,-36" fill="none" stroke="#27364a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-13.5,-59 L-22,-46 L-10,-36" fill="none" stroke="#f4c79c" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-13.5,-59 L-20.3,-48.6" fill="none" stroke="#27364a" stroke-width="13.9" stroke-linejoin="round" stroke-linecap="round" /><path d="M-13.5,-59 L-20.3,-48.6" fill="none" stroke="#5aa9a0" stroke-width="11.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="-10.0" cy="-36.0" r="5.3" fill="#f4c79c" stroke="#27364a" stroke-width="1.4" /><path d="M-15,-64 Q0,-70 15,-64 L16,-35 Q0,-31 -16,-35 Z" fill="#5aa9a0" stroke="#27364a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M-10,-62 L-10,-52 L-15,-46 L-14,-20 Q0,-15 14,-20 L15,-46 L10,-52 L10,-62" fill="#fff3e0" stroke="#27364a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" /><circle cx="-18.5" cy="-81.0" r="4.6" fill="#f4c79c" stroke="#27364a" stroke-width="1.4" /><circle cx="0.0" cy="-84.0" r="19.0" fill="#f4c79c" stroke="#27364a" stroke-width="1.6" /><circle cx="-9.0" cy="-105.0" r="8.0" fill="#3a2f2a" stroke="#27364a" stroke-width="1.5" /><path d="M-19,-82 C-22,-110 22,-110 19,-82 C15,-93 5,-96 0,-96 C-6,-96 -15,-93 -19,-82 Z" fill="#3a2f2a" stroke="#27364a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="-2.0" cy="-81.0" rx="2.6" ry="3.5" fill="#1d2733" /><circle cx="-1.1" cy="-82.3" r="1.0" fill="#fff" /><ellipse cx="10.5" cy="-81.0" rx="2.6" ry="3.5" fill="#1d2733" /><circle cx="11.4" cy="-82.3" r="1.0" fill="#fff" /><ellipse cx="-7.0" cy="-75.0" rx="3.6" ry="2.2" fill="#f08a7a" opacity="0.55" /><ellipse cx="15.0" cy="-75.0" rx="2.8" ry="2.2" fill="#f08a7a" opacity="0.55" /><path d="M0.8999999999999999,-71.5 q3.6,-4 7.2,0" fill="none" stroke="#8a3b2c" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" /><path d="M-5.6,-87.6 l6.4,-2.2 M8.1,-89.6 l5.6,2.4" fill="none" stroke="#1d2733" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" /><path d="M13.5,-59 L20,-48 L12,-70" fill="none" stroke="#27364a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M13.5,-59 L20,-48 L12,-70" fill="none" stroke="#f4c79c" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M13.5,-59 L18.7,-50.2" fill="none" stroke="#27364a" stroke-width="13.9" stroke-linejoin="round" stroke-linecap="round" /><path d="M13.5,-59 L18.7,-50.2" fill="none" stroke="#5aa9a0" stroke-width="11.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="12.0" cy="-70.0" r="5.3" fill="#f4c79c" stroke="#27364a" stroke-width="1.4" /></g></g></g><g transform="translate(368 342) scale(1.08 1.08)"><g><g><ellipse cx="0.0" cy="1.0" rx="24.0" ry="5.0" fill="#0b1a2b" opacity="0.18" /><path d="M-7,-14 L-7,-3 M7,-14 L7,-3" fill="none" stroke="#27364a" stroke-width="9.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M-7,-14 L-7,-3 M7,-14 L7,-3" fill="none" stroke="#f4c79c" stroke-width="6.8" stroke-linejoin="round" stroke-linecap="round" /><path d="M-13,-37 L-18,-12 Q0,-6 18,-12 L13,-37 Z" fill="#2b3f73" stroke="#27364a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="-9.0" cy="0.0" rx="8.0" ry="4.0" fill="#3a2f2a" stroke="#27364a" stroke-width="1.2" /><ellipse cx="10.0" cy="0.0" rx="8.0" ry="4.0" fill="#3a2f2a" stroke="#27364a" stroke-width="1.2" /><path d="M13.5,-59 L20,-46 L18,-30" fill="none" stroke="#27364a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M13.5,-59 L20,-46 L18,-30" fill="none" stroke="#f4c79c" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M13.5,-59 L18.7,-48.6" fill="none" stroke="#27364a" stroke-width="13.9" stroke-linejoin="round" stroke-linecap="round" /><path d="M13.5,-59 L18.7,-48.6" fill="none" stroke="#fff" stroke-width="11.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="18.0" cy="-30.0" r="5.3" fill="#f4c79c" stroke="#27364a" stroke-width="1.4" /><path d="M-15,-64 Q0,-70 15,-64 L16,-35 Q0,-31 -16,-35 Z" fill="#fff" stroke="#27364a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M-6,-67 L0,-59 L6,-67" fill="none" stroke="#93a4b8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /><path d="M0,-58 L0,-36" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" /><path d="M-19,-88 C-25,-72 -21,-60 -13,-61 L13,-61 C21,-60 25,-72 19,-88 Z" fill="#2f2622" stroke="#27364a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="18.5" cy="-81.0" r="4.6" fill="#f4c79c" stroke="#27364a" stroke-width="1.4" /><circle cx="0.0" cy="-84.0" r="19.0" fill="#f4c79c" stroke="#27364a" stroke-width="1.6" /><g transform="translate(0 -84) scale(-1 1)"><path d="M-19,3 C-23,-26 23,-26 19,2 C18,-5 13,-9 8,-10 C2,-4 -8,-3 -15,-4 C-17,-2 -18,0 -19,3 Z" fill="#2f2622" stroke="#27364a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-12,-15 l-9,-5 l1,10 Z M-12,-15 l7,-7 l3,8 Z" fill="#f0566a" stroke="#27364a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" /><circle cx="-12.0" cy="-15.0" r="2.4" fill="#f0566a" stroke="#27364a" stroke-width="1.1" /></g><ellipse cx="2.0" cy="-81.0" rx="2.6" ry="3.5" fill="#1d2733" /><circle cx="2.9" cy="-82.3" r="1.0" fill="#fff" /><ellipse cx="-10.5" cy="-81.0" rx="2.6" ry="3.5" fill="#1d2733" /><circle cx="-9.6" cy="-82.3" r="1.0" fill="#fff" /><ellipse cx="7.0" cy="-75.0" rx="3.6" ry="2.2" fill="#f08a7a" opacity="0.55" /><ellipse cx="-15.0" cy="-75.0" rx="2.8" ry="2.2" fill="#f08a7a" opacity="0.55" /><path d="M-9.1,-74.5 q4.6,1.4 9.2,0 q-.8,7.4 -4.6,7.4 q-3.8,0 -4.6,-7.4 Z" fill="#9b2f2f" stroke="#6d2222" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" /><path d="M-7.1,-68.9 q2.6,-2 5.2,0 q-1,1.6 -2.6,1.6 q-1.8,0 -2.6,-1.6 Z" fill="#f28b82" /><path d="M-13.5,-59 L-26,-58 L-46,-66" fill="none" stroke="#27364a" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-13.5,-59 L-26,-58 L-46,-66" fill="none" stroke="#f4c79c" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M-13.5,-59 L-23.5,-58.2" fill="none" stroke="#27364a" stroke-width="13.9" stroke-linejoin="round" stroke-linecap="round" /><path d="M-13.5,-59 L-23.5,-58.2" fill="none" stroke="#fff" stroke-width="11.1" stroke-linejoin="round" stroke-linecap="round" /><circle cx="-46.0" cy="-66.0" r="5.3" fill="#f4c79c" stroke="#27364a" stroke-width="1.4" /></g></g></g><path d="M37,134 H165 Q174,134 174,143 V175 Q174,184 165,184 H141 L132,232 L123,184 H37 Q28,184 28,175 V143 Q28,134 37,134 Z" fill="#fff" stroke="#27364a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="101.0" y="154.35999999999999" font-size="14.5" text-anchor="middle" font-weight="600" fill="#27364a">อยากติดไฟประดับ</text><text x="101.0" y="174.08" font-size="14.5" text-anchor="middle" font-weight="600" fill="#27364a">ให้ร้านสวยยามเย็น</text><path d="M315,152 H439 Q448,152 448,161 V189 Q448,198 439,198 H385 L376,226 L367,198 H315 Q306,198 306,189 V161 Q306,152 315,152 Z" fill="#fff" stroke="#27364a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="377.0" y="170.35999999999999" font-size="14.5" text-anchor="middle" font-weight="600" fill="#27364a">พันกี่รอบดี</text><text x="377.0" y="190.08" font-size="14.5" text-anchor="middle" font-weight="600" fill="#27364a">แกนไม่ร้อนเกิน</text><path d="M402,306 L446,290" fill="none" stroke="#6d28d9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/><rect x="446" y="214" width="244" height="128" rx="10" fill="#fff" stroke="#6d28d9" stroke-width="2.4"/><text x="568" y="233" font-size="14" text-anchor="middle" font-weight="700" fill="#6d28d9">ข้างในอะแดปเตอร์</text><path d="M522,246 h92 v66 h-92 Z M539,261 v36 h58 v-36 Z" fill="#c3cad4" stroke="#27364a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill-rule="evenodd"/><path d="M518,267 L543,263" fill="none" stroke="#8a2c0d" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M518,267 L543,263" fill="none" stroke="#d1451b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M518,274 L543,270" fill="none" stroke="#8a2c0d" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M518,274 L543,270" fill="none" stroke="#d1451b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M518,281 L543,277" fill="none" stroke="#8a2c0d" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M518,281 L543,277" fill="none" stroke="#d1451b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M518,288 L543,284" fill="none" stroke="#8a2c0d" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M518,288 L543,284" fill="none" stroke="#d1451b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M518,295 L543,291" fill="none" stroke="#8a2c0d" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M518,295 L543,291" fill="none" stroke="#d1451b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M593,267 L618,263" fill="none" stroke="#134e4a" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M593,267 L618,263" fill="none" stroke="#0d9488" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M593,274 L618,270" fill="none" stroke="#134e4a" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M593,274 L618,270" fill="none" stroke="#0d9488" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M593,281 L618,277" fill="none" stroke="#134e4a" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M593,281 L618,277" fill="none" stroke="#0d9488" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M593,288 L618,284" fill="none" stroke="#134e4a" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M593,288 L618,284" fill="none" stroke="#0d9488" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M593,295 L618,291" fill="none" stroke="#134e4a" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M593,295 L618,291" fill="none" stroke="#0d9488" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M518,267 H502 M518,295 H502" fill="none" stroke="#8a2c0d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M618,263 H634 M618,291 H634" fill="none" stroke="#134e4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="474" y="277" font-size="13.5" text-anchor="middle" font-weight="600" fill="#27364a">ไฟบ้าน</text><text x="474" y="295" font-size="14.5" text-anchor="middle" font-weight="700" fill="#b91c1c">230 V</text><text x="661" y="277" font-size="13.5" text-anchor="middle" font-weight="600" fill="#27364a">ต้องได้</text><text x="661" y="295" font-size="14.5" text-anchor="middle" font-weight="700" fill="#c2410c">12 V</text><text x="530" y="331" font-size="15" text-anchor="middle" font-weight="700" fill="#6d28d9">? รอบ</text><text x="606" y="331" font-size="15" text-anchor="middle" font-weight="700" fill="#6d28d9">? รอบ</text><text x="568.0" y="275" font-size="12.5" text-anchor="middle" font-weight="600" fill="#475569">แกน</text><text x="568.0" y="290" font-size="12.5" text-anchor="middle" font-weight="600" fill="#475569">เหล็ก</text></g></svg></div><span class="si">ร้านของฝากริมโขงใกล้สะพานมิตรภาพและขดลวดในอะแดปเตอร์ (สถานการณ์สมมติ ภาพไม่ตามมาตราส่วน) แตะภาพเพื่อขยาย</span></div><div class="pc"><span class="si">"ฮู้บ่ หนองคายบ้านเฮา" แปลว่า รู้ไหม หนองคายบ้านเรา เป็นเรื่องจริงของจังหวัดหนองคาย ส่วนสถานการณ์เป็นเรื่องสมมติ</span></div></div>
+  <div class="pzc" style="margin:8px 0;line-height:1.7"><b>สิ่งที่ทำในสื่อ:</b> ในแท็บงานหลังคาบ เลือกจำนวนรอบของขดปฐมภูมิ N_p จำนวนรอบของขดทุติยภูมิ N_s และแหล่งจ่ายในกรอบ "ไขปริศนาแคมของ" กด "ดูผล" แล้วกด "บันทึกแบบปัจจุบัน" ทุกครั้งที่ลอง อย่างน้อย 3 แบบ ระบบในสื่อตรวจเงื่อนไขให้<br><b>เงื่อนไข (ค่าสมมติ):</b> ขดปฐมภูมิต่อไฟบ้านกระแสสลับ 230 V เลือก N_p ได้ 100–3 000 รอบ ปรับทีละ 10 รอบ และ N_s ได้ 10–300 รอบ ปรับทีละ 1 รอบ ทำภารกิจนี้ในสื่อเท่านั้น ห้ามพันหรือต่อขดลวดกับไฟบ้านจริง<br><b>ผ่านเมื่อ:</b> V_s อยู่ระหว่าง 11.8 V ถึง 12.2 V แรงดันต่อรอบของขดปฐมภูมิ V_p/N_p ไม่เกิน 0.25 V และใช้ลวดรวม N_p + N_s ไม่เกิน 1 000 รอบ ถ้าแรงดันต่อรอบเกินแกนจะร้อนเกิน ถ้าใช้ลวดเกินลวดที่ร้านมีจะไม่พอ</div>
   <div class="pzbox">
     <div class="pzhd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5a3 3 0 1 1 4 0h5v4a3 3 0 1 1 0 4v5H3z"/></svg>ไขปริศนาแคมของ<span class="pzst"><i><b>1</b>ปรับค่า</i><i><b>2</b>ดูผล</i><i><b>3</b>กดบันทึก</i></span></div>
     <div class="pzbd">
@@ -839,11 +846,11 @@ var AP = (function () {
       <div id="simPz"></div>
       <div id="pzRec">
         <div class="row"><button id="btnStem" class="g">บันทึกแบบปัจจุบัน</button><button id="btnStemClear" class="chip">ล้างรายการ</button><button type="button" id="btnStemUndo" class="pzu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 9.5 9 15v-3.6h5a3.8 3.8 0 0 1 0 7.6H8v2.4h6a6.2 6.2 0 0 0 0-12.4H9V4z"/></svg>เลิกทำ</button><span class="pzn" id="pzN"></span></div>
-        <div class="scroll"><table><thead><tr><th>ครั้ง</th><th>แหล่งจ่าย</th><th>N_p (รอบ)</th><th>N_s (รอบ)</th><th>V_s (V)</th><th>V_p/N_p (V ต่อรอบ)</th><th>รวม (รอบ)</th><th>ผล</th><th>ลบ</th></tr></thead><tbody id="tbStem"></tbody></table></div>
+        <div class="scroll"><table><thead><tr><th>แบบที่</th><th>แหล่งจ่าย</th><th>N_p (รอบ)</th><th>N_s (รอบ)</th><th>V_s (V)</th><th>V_p/N_p (V ต่อรอบ)</th><th>ลวดรวม (รอบ)</th><th>ผ่านหรือไม่</th><th>ลบ</th></tr></thead><tbody id="tbStem"></tbody></table></div>
       </div>
     </div>
   </div>
-  <label>ข้อสรุปของฉัน: N_p น้อยที่สุดที่ผ่านคือเท่าใด เพราะเงื่อนไขใด ฉันเลือกแบบใดเพราะอะไร (คิดถึงลวดที่ใช้และความร้อนในแกน) และถ้าเปลี่ยนแหล่งจ่ายเป็นไฟตรง 230 V จะเกิดอะไรขึ้น</label><textarea id="mStem"></textarea>
+  <label>ข้อสรุปของฉัน: N_p ที่ผ่านอยู่ในช่วงใด เงื่อนไขใดกำหนดค่าน้อยที่สุดและค่ามากที่สุด ฉันเลือกแบบใดเพราะอะไร และถ้าเปลี่ยนแหล่งจ่ายเป็นไฟตรง 230 V ที่คงตัวจะได้แรงดันเท่าใด เพราะเหตุใด (อ้างตัวเลขจากตารางอย่างน้อย 2 แบบ)</label><textarea id="mStem"></textarea>
   <h3>บันทึกความรู้ช่วยชุมชน (F11)</h3>
   <label>อธิบายให้ผู้ปกครองหรือคนในชุมชนเข้าใจว่า ถังบนเสาไฟคือหม้อแปลงที่ลดแรงดันจากสายแรงสูงก่อนจ่ายให้บ้าน และทำไมห้ามนำอะแดปเตอร์แกนเหล็กไปต่อกับแบตเตอรี่หรือใช้ผิดแรงดัน (สังเกตหม้อแปลงบนเสาไฟจากระยะไกลเท่านั้น ห้ามเข้าใกล้ ปีนเสา หรือแตะต้องสายไฟฟ้าและหม้อแปลง)</label><textarea id="mF11"></textarea>
   <div class="svbar" id="svM" data-sv="M" role="group" aria-label="บันทึกงานหลังคาบ">
@@ -870,17 +877,18 @@ function xfCalc(k) {
   return { Np: k.Np, Ns: k.Ns, ratio, Vs, vr: Vs / VP, Is, Ip, Pp: VP * Ip, Ps, type: ratio > 1 + 1e-9 ? 'ขึ้น' : ratio < 1 - 1e-9 ? 'ลง' : 'เท่าเดิม' };
 }
 // S2 what happens in the core and in the secondary coil (qualitative model, fictional values) · Np 200 Ns 100 · source 6.0 V
+// signs follow εs ∝ −dΦ/dt in every case
 // AC: Φ = Φ0 cos ωt, εs = (Ns/Np)·√2·V·sin ωt (rms 3.0 V)
-// DC switched on at t0: primary as an RL circuit with τ = 5 ms, voltage across the coil inductance V·e^(−t/τ), εs = (Ns/Np)·V·e^(−(t−t0)/τ), Φ rises to a constant value
+// DC switched on at t0: primary as an RL circuit with τ = 5 ms, voltage across the coil inductance V·e^(−t/τ), εs = −(Ns/Np)·V·e^(−(t−t0)/τ), Φ rises to a constant value
 // DC steady: Φ constant, εs = 0
-// DC switched off at t0: the current falls faster (τ_off = 1 ms) so εs = −(Ns/Np)·V·(τ/τ_off)·e^(−(t−t0)/τ_off) (short and larger, opposite sign)
+// DC switched off at t0: the current falls faster (τ_off = 1 ms) so εs = +(Ns/Np)·V·(τ/τ_off)·e^(−(t−t0)/τ_off) (short and larger, opposite sign)
 // AC with an open core (I-core removed): only a fraction KOPEN = 0.30 of the flux reaches the secondary (fictional model value)
 const S2V = 6.0, S2NP = 200, S2NS = 100, TAU = 5, TAUOFF = 1, T0 = 10, TWIN = 60, KOPEN = 0.30;
 function s2Fn(k) {
   const n = S2NS / S2NP, w = 2 * Math.PI * F50 / 1000;   // ω in rad/ms
   if (k.src === 'ac') { const kk = k.open ? KOPEN : 1; return { phi: t => Math.cos(w * t), es: t => kk * n * SQ2 * S2V * Math.sin(w * t) }; }
-  if (k.ev === 'on') return { phi: t => t < T0 ? 0 : 1 - Math.exp(-(t - T0) / TAU), es: t => t < T0 ? 0 : n * S2V * Math.exp(-(t - T0) / TAU) };
-  if (k.ev === 'off') return { phi: t => t < T0 ? 1 : Math.exp(-(t - T0) / TAUOFF), es: t => t < T0 ? 0 : -n * S2V * (TAU / TAUOFF) * Math.exp(-(t - T0) / TAUOFF) };
+  if (k.ev === 'on') return { phi: t => t < T0 ? 0 : 1 - Math.exp(-(t - T0) / TAU), es: t => t < T0 ? 0 : -n * S2V * Math.exp(-(t - T0) / TAU) };
+  if (k.ev === 'off') return { phi: t => t < T0 ? 1 : Math.exp(-(t - T0) / TAUOFF), es: t => t < T0 ? 0 : n * S2V * (TAU / TAUOFF) * Math.exp(-(t - T0) / TAUOFF) };
   return { phi: () => 1, es: () => 0 };
 }
 const NS2 = 1200;   // 1 200 points in 60 ms
@@ -892,16 +900,16 @@ function s2Calc(k) {
   return { peak: clean(mx), peakAbs: Math.abs(clean(mx)), at, rms: k.src === 'ac' ? Math.sqrt(ss / NS2) : null, end: clean(f.es(TWIN)), src: k.src, ev: k.ev || '', open: !!k.open, lamp: k.lamp, flux: k.flux };
 }
 // design mission (fictional): an iron-core adapter that changes 230 V AC into 12 V for a lamp
-// choose Np 100–3 000 (step 10) and Ns 10–300 (step 1) · pass when 11.5 V ≤ Vs ≤ 12.5 V, volts per turn of the primary Vp/Np ≤ 0.25 V (the core does not overheat),
-// total turns Np + Ns ≤ 2 500 (wire available) and the source is AC
-const ADP = { Vp: 230, lo: 11.5, hi: 12.5, vpt: 0.25, total: 2500, NpMin: 100, NpMax: 3000, NsMin: 10, NsMax: 300 };
+// choose Np 100–3 000 (step 10) and Ns 10–300 (step 1) · pass when 11.8 V ≤ Vs ≤ 12.2 V, volts per turn of the primary Vp/Np ≤ 0.25 V (the core does not overheat),
+// total turns Np + Ns ≤ 1 000 (wire available) and the source is AC
+const ADP = { Vp: 230, lo: 11.8, hi: 12.2, vpt: 0.25, total: 1000, NpMin: 100, NpMax: 3000, NsMin: 10, NsMax: 300 };
 function stemCheck(Np, Ns, src = 'ac') {
   const Vs = src === 'ac' ? ADP.Vp * Ns / Np : 0, vpt = ADP.Vp / Np, why = [];
   if (Np < ADP.NpMin || Np > ADP.NpMax || Ns < ADP.NsMin || Ns > ADP.NsMax) why.push('จำนวนรอบอยู่นอกช่วงที่กำหนด');
   if (src !== 'ac') why.push('ไฟตรงที่คงตัวไม่ทำให้ฟลักซ์เปลี่ยน ขดทุติยภูมิได้ 0 V');
-  else if (Vs < ADP.lo - 1e-9 || Vs > ADP.hi + 1e-9) why.push(`ได้ ${Vs.toFixed(2)} V ไม่อยู่ในช่วง 11.5–12.5 V`);
+  else if (Vs < ADP.lo - 1e-9 || Vs > ADP.hi + 1e-9) why.push(`ได้ ${Vs.toFixed(2)} V ไม่อยู่ในช่วง 11.8–12.2 V`);
   if (vpt > ADP.vpt + 1e-9) why.push(`แรงดันต่อรอบ ${vpt.toFixed(3)} V เกิน 0.25 V แกนร้อนเกิน`);
-  if (Np + Ns > ADP.total) why.push(`ใช้ลวดรวม ${Np + Ns} รอบ เกิน 2 500 รอบ`);
+  if (Np + Ns > ADP.total) why.push(`ใช้ลวดรวม ${Np + Ns} รอบ เกิน 1 000 รอบ`);
   return { Np, Ns, src, Vs, vpt, total: Np + Ns, pass: why.length === 0, why: why.length ? why.join(' · ') : 'ผ่านทุกเงื่อนไข' };
 }
 // S1 cases · Np Ns in turns (coils of 100, 200 and 400 turns as in the school kit)
@@ -955,7 +963,7 @@ function blank() {
     rv: { a: '', b: '' },
     pred: { choice: '', reason: '', conf: '', lockedAt: '' },
     s1: {}, s2: {}, concl: { ratio: '', power: '', current: '', dc: '', sw: '', result: '' }, sQ1: '', sQ2: '',
-    exp: { a: row(), b: row(), c: row(), d: row(), e: row(), v: { vpA: '', vsA: '', vpB: '', vsB: '', vpC: '', vsC: '', vsD: '', vsDd: '' }, chk: [false, false, false, false], other: false, otherGroup: '' },
+    exp: { a: row(), b: row(), c: row(), d: row(), e: row(), v: { vpA: '', vsA: '', vpB: '', vsB: '', vpC: '', vsC: '', vsD: '', vsDd: '', vpD: '' }, chk: [false, false, false, false], other: false, otherGroup: '' },
     ai: { flags: [false, false, false, false], sim: ['', '', '', ''], real: ['', '', '', ''] }, eExpl: '',
     quiz: { ans: Array(10).fill(''), submittedAt: '', correct: 0 },
     refl: { t1: '', t2: '', conf: '', lockedAt: '', before: '', now: '', evidence: '', goal: '', task: '', improve: '', self: ['', '', '', '', ''] },
@@ -968,6 +976,11 @@ function load() {
     const s = localStorage.getItem(STORE); if (!s) return; const o = JSON.parse(s), b = blank(); D = Object.assign(b, o);
     ['rv', 'concl', 'refl', 'after', 'ai', 'quiz', 'pred'].forEach(k => D[k] = Object.assign(blank()[k], o[k] || {}));
     D.exp = Object.assign(blank().exp, o.exp || {}); ['a', 'b', 'c', 'd', 'e', 'v'].forEach(k => D.exp[k] = Object.assign(blank().exp[k], (o.exp || {})[k] || {}));
+    // files saved by earlier versions: signs of S2, option wording of stage E and the puzzle limits are brought up to date
+    S2C.forEach(k => { if (D.s2[k.id]) D.s2[k.id] = s2Calc(k); });
+    const OLD = { a: { 'V_s ประมาณครึ่งหนึ่งของ V_p (น้อยกว่าเล็กน้อยได้)': EOK.a }, b: { 'V_s ประมาณ 2 เท่าของ V_p (น้อยกว่าเล็กน้อยได้)': EOK.b }, c: { 'V_s ประมาณ 1/4 ของ V_p (น้อยกว่าเล็กน้อยได้)': EOK.c }, d: { 'V_s ใกล้ 0 V ขณะไฟตรงคงตัว': EOK.d, 'V_s ประมาณครึ่งหนึ่งของแรงดันถ่าน เหมือน (ก)': D_OPTS[1], 'V_s เท่ากับแรงดันถ่าน': D_OPTS[4] }, e: { 'เบนชั่วขณะตอนเปิดและตอนปิดสวิตช์ คนละทิศ ขณะไฟคงตัวอยู่ที่ 0': EOK.e, 'เข็มเบนค้างไปทางเดียวตลอดเวลาที่เปิดสวิตช์ แล้วกลับ 0 เมื่อปิด': E_OPTS[1] } };
+    EKEYS.forEach(k => ['rule', 'res', 'rep'].forEach(f => { const v = D.exp[k][f]; if (OLD[k][v]) D.exp[k][f] = OLD[k][v]; }));
+    D.after.stemLog = (D.after.stemLog || []).map(r => { const n = stemCheck(r.Np, r.Ns, r.src); return Object.assign({}, r, { pass: n.pass, why: n.why }); });
   } catch (e) { }
 }
 function save() { try { localStorage.setItem(STORE, JSON.stringify(D)); } catch (e) { } }
@@ -1012,13 +1025,13 @@ function renderStatus() {
 /* ---------- P: review + locked two-tier prediction (F2) ---------- */
 function radioVal(name) { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ''; }
 function setRadio(name, v) { qsa(`input[name="${name}"]`).forEach(r => r.checked = (r.value === String(v))); }
-const PRED_TXT = { 'ก': 'ก. แปลงตามอัตราส่วนจำนวนรอบ เหมือนตอนใช้ไฟกระแสสลับ', 'ข': 'ข. เท่ากับ 6 V เพราะไฟตรงผ่านแกนเหล็กไปถึงขดทุติยภูมิได้โดยตรง', 'ค': 'ค. มากกว่าตอนใช้ไฟกระแสสลับ เพราะไฟตรงไม่กลับทิศ', 'ง': 'ง. เป็นศูนย์ เพราะฟลักซ์ในแกนเหล็กคงตัว' };
-const RV_KEY = { a: '1.5 V (ε = NΔΦ/Δt)', b: 'เป็นศูนย์ เพราะ ΔΦ/Δt = 0' };
-function rvOk() { return D.rv.a === RV_KEY.a && D.rv.b === RV_KEY.b; }
+const PRED_TXT = { 'ก': 'ก. แปลงแรงดันได้เหมือนตอนใช้ไฟกระแสสลับ เพราะขดทั้งสองอยู่บนแกนเดียวกัน', 'ข': 'ข. เท่ากับ 6 V เพราะไฟตรงผ่านแกนเหล็กไปถึงขดทุติยภูมิได้โดยตรง', 'ค': 'ค. มากกว่าตอนใช้ไฟกระแสสลับ เพราะไฟตรงไม่กลับทิศ', 'ง': 'ง. เป็นศูนย์ เพราะฟลักซ์ในแกนเหล็กคงตัว' };
+const RV_KEY = { a: '1.5 V (ε = NΔΦ/Δt)', b: '2 เท่า' }, RV_OLD = 'เป็นศูนย์ เพราะ ΔΦ/Δt = 0';   // RV_OLD: the right answer to question 2 of earlier files
+function rvOk() { return D.rv.a === RV_KEY.a && (D.rv.b === RV_KEY.b || D.rv.b === RV_OLD); }
 function renderRv() {
   $('rvA').value = D.rv.a; $('rvB').value = D.rv.b;
   $('rvAinfo').innerHTML = D.rv.a ? (D.rv.a === RV_KEY.a ? '<b style="color:var(--green)">ถูก</b> |ε| = NΔΦ/Δt = (100)(3.0 × 10⁻³ Wb)/(0.20 s) = 1.5 V' : '<b style="color:var(--red)">ยังไม่ถูก</b> อีเอ็มเอฟขึ้นกับจำนวนรอบและอัตราการเปลี่ยนฟลักซ์ ลองเลือกใหม่') : '';
-  $('rvBinfo').innerHTML = D.rv.b ? (D.rv.b === RV_KEY.b ? '<b style="color:var(--green)">ถูก</b> อีเอ็มเอฟเหนี่ยวนำขึ้นกับการเปลี่ยนฟลักซ์ ไม่ใช่ขนาดของฟลักซ์ (แผนที่ 9)' : '<b style="color:var(--red)">ยังไม่ถูก</b> ε = −NΔΦ/Δt ถ้าฟลักซ์ไม่เปลี่ยน ΔΦ = ? ลองเลือกใหม่') : '';
+  $('rvBinfo').innerHTML = D.rv.b && D.rv.b !== RV_OLD ? (D.rv.b === RV_KEY.b ? '<b style="color:var(--green)">ถูก</b> เวลาเหลือครึ่งหนึ่ง อัตราการเปลี่ยนฟลักซ์ ΔΦ/Δt เป็น 2 เท่า อีเอ็มเอฟจึงเป็น 2 เท่า = 3.0 V' : '<b style="color:var(--red)">ยังไม่ถูก</b> แทนค่าใน |ε| = NΔΦ/Δt อีกครั้งโดยใช้เวลา 0.10 s แล้วเทียบกับข้อ (1)') : '';
 }
 $('rvA').onchange = () => { D.rv.a = $('rvA').value.trim(); save(); renderRv(); };
 $('rvB').onchange = () => { D.rv.b = $('rvB').value.trim(); save(); renderRv(); };
@@ -1026,7 +1039,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
-  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
+  $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1122,7 +1135,7 @@ const NOTES = {
 const CTRL = {
   s1: 'ภาพแผนผัง แกนเหล็กรูปตัวยูกับตัวไอ ขดปฐมภูมิต่อแหล่งจ่ายกระแสสลับ 6.0 V (ค่ายังผล) 50 Hz ขดทุติยภูมิต่อตัวต้านทาน 30 Ω · หม้อแปลงในอุดมคติ · ค่าสมมติ',
   s2: 'ภาพแผนผัง ขดปฐมภูมิ 200 รอบ ขดทุติยภูมิ 100 รอบ ต่อหลอด · แหล่งจ่าย 6.0 V แบบกระแสสลับหรือไฟตรง · กรณี 2 และ 4 เปิดหรือปิดสวิตช์ที่ t = 10 ms · แบบจำลองเชิงคุณภาพ ค่าสมมติ',
-  free: 'อะแดปเตอร์ 12 V สำหรับไฟประดับ · ขดปฐมภูมิต่อไฟบ้าน 230 V · ผ่านเมื่อ V_s 11.5–12.5 V, V_p/N_p ≤ 0.25 V ต่อรอบ และ N_p + N_s ≤ 2 500 รอบ (ค่าสมมติ)'
+  free: 'อะแดปเตอร์ 12 V สำหรับไฟประดับ · ขดปฐมภูมิต่อไฟบ้าน 230 V · ผ่านเมื่อ V_s 11.8–12.2 V แรงดันต่อรอบ V_p/N_p ไม่เกิน 0.25 V และลวดรวม N_p + N_s ไม่เกิน 1 000 รอบ (ค่าสมมติ)'
 };
 function setMode(m) {
   sim.mode = m; qsa('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
@@ -1210,8 +1223,9 @@ function drawXf(c, k, done) {
     const ch = stemCheck(k.Np, k.Ns, k.src);
     L = [[ac ? `V_s = 230 × ${k.Ns}/${k.Np} = ${ch.Vs.toFixed(2)} V` : 'ไฟตรงที่คงตัว ฟลักซ์ไม่เปลี่ยน V_s = 0 V', '#1d4ed8'], [`แรงดันต่อรอบ V_p/N_p = ${ch.vpt.toFixed(3)} V`, '#334155'], [`ลวดรวม N_p + N_s = ${ch.total} รอบ`, '#334155'], [ch.pass ? 'ผ่านทุกเงื่อนไข' : 'ไม่ผ่าน', ch.pass ? '#0f766e' : '#c62828']];
   } else {
-    const r = xfCalc(k);
-    L = [[`V_s = V_p(N_s/N_p) = 6.0 × ${k.Ns}/${k.Np} = ${fmtV(r.Vs)} V`, '#1d4ed8'], [`I_s = V_s/R = ${fmtV(r.Vs)} ÷ 30 = ${fmtA(r.Is)} A`, '#1d4ed8'], [`P_s = V_sI_s = ${fmtW(r.Ps)} W`, '#1d4ed8'], [`P_p = P_s → I_p = P_s/V_p = ${fmtA(r.Ip)} A`, '#c62828'], [`หม้อแปลง${r.type === 'เท่าเดิม' ? 'ที่แรงดันเท่าเดิม' : r.type}`, '#334155']];
+    const r = xfCalc(k), kind = [`หม้อแปลง${r.type === 'เท่าเดิม' ? 'ที่แรงดันเท่าเดิม' : r.type}`, '#334155'];
+    L = seen5() ? [[`V_s = V_p(N_s/N_p) = 6.0 × ${k.Ns}/${k.Np} = ${fmtV(r.Vs)} V`, '#1d4ed8'], [`I_s = V_s/R = ${fmtV(r.Vs)} ÷ 30 = ${fmtA(r.Is)} A`, '#1d4ed8'], [`P_s = V_sI_s = ${fmtW(r.Ps)} W`, '#1d4ed8'], [`P_p = P_s → I_p = P_s/V_p = ${fmtA(r.Ip)} A`, '#c62828'], kind]
+      : [[`V_p = 6.0 V   V_s = ${fmtV(r.Vs)} V`, '#1d4ed8'], [`I_s = ${fmtA(r.Is)} A`, '#1d4ed8'], [`P_s = ${fmtW(r.Ps)} W`, '#1d4ed8'], [`I_p = ${fmtA(r.Ip)} A   P_p = ${fmtW(r.Pp)} W`, '#c62828'], kind];   // the substitutions appear after the five conclusions are correct
   }
   L.forEach(([s, col], i) => txt(c, s, ox + 12, oy + 22 + i * 34, col, 13, 'left', i === 0));
 }
@@ -1245,6 +1259,8 @@ function drawFlux(c, k, done) {
   [[`ฟลักซ์ในแกน: ${k.flux}`, '#6d28d9'], [`ε_s สูงสุด ${fmtV(r.peak)} V`, '#1d4ed8'], [r.rms == null ? `ε_s ตอนท้ายช่วง ${fmtV(Math.abs(r.end) < 0.005 ? 0 : r.end)} V` : `ε_s ค่ายังผล ${fmtV(r.rms)} V`, '#1d4ed8'], [`หลอด: ${k.lamp}`, '#b45309']]
     .forEach(([s, col], i) => txt(c, s, ox + 12, oy + 22 + i * 36, col, 13, 'left', i === 0));
 }
+const seen5 = () => D.concl.result === 'ตรง';
+const AFTER5 = '<span class="si">คำอธิบายและการแทนค่าของกรณีนี้จะแสดงหลังตรวจข้อสรุปตรงครบ 5 ข้อ ให้หาแนวโน้มจากกราฟและตารางเองก่อน</span>';
 function drawSim(done) {
   const cv = $('cv1'), c = cv.getContext('2d'); clear(c, cv.width, cv.height);
   if (done === undefined) done = !sim.anim && !!sim.shown;
@@ -1254,7 +1270,7 @@ function drawSim(done) {
     $('roL2').textContent = 'V_s'; $('ro2').textContent = done ? `${fmtV(r.Vs)} V` : '…';
     $('roL3').textContent = 'I_s · I_p'; $('ro3').textContent = done ? `${fmtA(r.Is)} A · ${fmtA(r.Ip)} A` : '…';
     $('roL4').textContent = 'P_p · P_s'; $('ro4').textContent = done ? `${fmtW(r.Pp)} W · ${fmtW(r.Ps)} W` : '…';
-    $('roCalc').innerHTML = !done ? '' : `V_s = V_p(N_s/N_p) = (6.0 V)(${k.Ns}/${k.Np}) = ${fmtV(r.Vs)} V · I_s = V_s/R = ${fmtV(r.Vs)} V ÷ 30 Ω = ${fmtA(r.Is)} A · P_s = V_sI_s = ${fmtW(r.Ps)} W · หม้อแปลงในอุดมคติ P_p = P_s จึงได้ I_p = P_s/V_p = ${fmtW(r.Ps)} W ÷ 6.0 V = ${fmtA(r.Ip)} A · ${r.type === 'ขึ้น' ? 'หม้อแปลงขึ้น: แรงดันเพิ่ม แต่ I_s น้อยกว่า I_p กำลังไม่เพิ่มขึ้นเอง' : r.type === 'ลง' ? 'หม้อแปลงลง: แรงดันลด แต่ I_s มากกว่า I_p กำลังไม่ลดลง' : 'จำนวนรอบเท่ากัน แรงดันและกระแสเท่าเดิม'}`;
+    $('roCalc').innerHTML = !done ? '' : !seen5() ? AFTER5 : `V_s = V_p(N_s/N_p) = (6.0 V)(${k.Ns}/${k.Np}) = ${fmtV(r.Vs)} V · I_s = V_s/R = ${fmtV(r.Vs)} V ÷ 30 Ω = ${fmtA(r.Is)} A · P_s = V_sI_s = ${fmtW(r.Ps)} W · หม้อแปลงในอุดมคติ P_p = P_s จึงได้ I_p = P_s/V_p = ${fmtW(r.Ps)} W ÷ 6.0 V = ${fmtA(r.Ip)} A · ${r.type === 'ขึ้น' ? 'หม้อแปลงขึ้น: แรงดันเพิ่ม แต่ I_s น้อยกว่า I_p กำลังไม่เพิ่มขึ้นเอง' : r.type === 'ลง' ? 'หม้อแปลงลง: แรงดันลด แต่ I_s มากกว่า I_p กำลังไม่ลดลง' : 'จำนวนรอบเท่ากัน แรงดันและกระแสเท่าเดิม'}`;
     return;
   }
   if (sim.mode === 's2') {
@@ -1263,7 +1279,7 @@ function drawSim(done) {
     $('roL2').textContent = 'ฟลักซ์ในแกน'; $('ro2').textContent = done ? k.flux : '…';
     $('roL3').textContent = 'ε_s สูงสุด'; $('ro3').textContent = done ? `${fmtV(r.peak)} V` : '…';
     $('roL4').textContent = 'หลอด'; $('ro4').textContent = done ? k.lamp : '…';
-    $('roCalc').innerHTML = !done ? '' : (k.id === 1 ? 'ไฟกระแสสลับทำให้ฟลักซ์ในแกนเปลี่ยนตลอดเวลา ε_s เป็นไซน์ ค่ายังผล = 6.0 V × 100/200 = 3.0 V ค่าสูงสุด = 3.0√2 = 4.24 V · ε_s มากที่สุดขณะฟลักซ์เปลี่ยนเร็วที่สุด (ขณะฟลักซ์เป็นศูนย์) ไม่ใช่ขณะฟลักซ์มากที่สุด' : k.id === 2 ? 'ขณะเปิดสวิตช์ กระแสในขดปฐมภูมิเพิ่มจาก 0 ฟลักซ์ในแกนเพิ่มขึ้น ขดทุติยภูมิจึงมีอีเอ็มเอฟชั่วขณะ (สูงสุด 3.0 V ในแบบจำลอง) แล้วลดเป็นศูนย์เมื่อกระแสคงตัว (คู่มือครู ชวนคิดหน้า 91)' : k.id === 3 ? 'ไฟตรงที่คงตัวทำให้ฟลักซ์ในแกนมีค่ามากแต่คงตัว ΔΦ/Δt = 0 ตามกฎของฟาราเดย์ ε_s = −N_sΔΦ/Δt = 0 ขดทุติยภูมิจึงไม่มีแรงดัน แม้ขดปฐมภูมิมีกระแส' : k.id === 4 ? 'ขณะปิดสวิตช์ กระแสในขดปฐมภูมิลดเป็นศูนย์อย่างรวดเร็ว ฟลักซ์ลดลง ขดทุติยภูมิมีอีเอ็มเอฟชั่วขณะในทิศตรงข้ามกับตอนเปิดสวิตช์ (แบบจำลองได้สูงสุด 15 V แต่เกิดสั้นมาก)' : 'ถอดแกนตัวไอออก แกนไม่ครบวง ฟลักซ์ที่ผ่านขดทุติยภูมิเหลือน้อย (แบบจำลองให้ร้อยละ 30) ε_s ค่ายังผลเหลือ 0.90 V แกนเหล็กร่วมกันจึงช่วยพาฟลักซ์ที่เปลี่ยนไปถึงขดทุติยภูมิ (คำถามตรวจสอบ 15.5 ข้อ 3)');
+    $('roCalc').innerHTML = !done ? '' : !seen5() ? AFTER5 : (k.id === 1 ? 'ไฟกระแสสลับทำให้ฟลักซ์ในแกนเปลี่ยนตลอดเวลา ε_s เป็นไซน์ ค่ายังผล = 6.0 V × 100/200 = 3.0 V ค่าสูงสุด = 3.0√2 = 4.24 V · ε_s มากที่สุดขณะฟลักซ์เปลี่ยนเร็วที่สุด (ขณะฟลักซ์เป็นศูนย์) ไม่ใช่ขณะฟลักซ์มากที่สุด' : k.id === 2 ? 'ขณะเปิดสวิตช์ กระแสในขดปฐมภูมิเพิ่มจาก 0 ฟลักซ์ในแกนเพิ่มขึ้น ขดทุติยภูมิจึงมีอีเอ็มเอฟชั่วขณะ (ขนาดสูงสุด 3.0 V ในแบบจำลอง) แล้วลดเป็นศูนย์เมื่อกระแสคงตัว เครื่องหมายลบบอกทิศที่ต้านการเพิ่มของฟลักซ์' : k.id === 3 ? 'ไฟตรงที่คงตัวทำให้ฟลักซ์ในแกนมีค่ามากแต่คงตัว ΔΦ/Δt = 0 ตามกฎของฟาราเดย์ ε_s = −N_sΔΦ/Δt = 0 ขดทุติยภูมิจึงไม่มีแรงดัน แม้ขดปฐมภูมิมีกระแส' : k.id === 4 ? 'ขณะปิดสวิตช์ กระแสในขดปฐมภูมิลดเป็นศูนย์อย่างรวดเร็ว ฟลักซ์ลดลง ขดทุติยภูมิมีอีเอ็มเอฟชั่วขณะในทิศตรงข้ามกับตอนเปิดสวิตช์ (แบบจำลองได้ขนาดสูงสุด 15 V แต่เกิดสั้นมาก)' : 'ถอดแกนตัวไอออก แกนไม่ครบวง ฟลักซ์ที่ผ่านขดทุติยภูมิเหลือน้อย (แบบจำลองให้ร้อยละ 30) ε_s ค่ายังผลเหลือ 0.90 V แกนเหล็กร่วมกันจึงช่วยพาฟลักซ์ที่เปลี่ยนไปถึงขดทุติยภูมิ (คำถามตรวจสอบ 15.5 ข้อ 3)');
     return;
   }
   const k = freeK(), ch = stemCheck(k.Np, k.Ns, k.src); drawXf(c, k, done);
@@ -1279,12 +1295,13 @@ const CONCL = {
   dc: ['cDC', 'ε_s = 0 เพราะฟลักซ์ในแกนคงตัว'], sw: ['cSwitch', 'มีอีเอ็มเอฟชั่วขณะ เพราะฟลักซ์เปลี่ยน']
 };
 function conclReady() { return S1C.every(k => D.s1[k.id]) && S2C.every(k => D.s2[k.id]); }
-Object.keys(CONCL).forEach(key => $(CONCL[key][0]).onchange = () => { D.concl[key] = $(CONCL[key][0]).value; D.concl.result = ''; save(); renderConcl(); });
+Object.keys(CONCL).forEach(key => $(CONCL[key][0]).onchange = () => { D.concl[key] = $(CONCL[key][0]).value; D.concl.result = ''; save(); renderConcl(); renderF3(); });
 $('btnCheckConcl').onclick = () => {
   if (!conclReady()) { alert('บันทึก S1 ให้ครบ 5 กรณี และ S2 ให้ครบ 5 กรณีก่อน'); return; }
-  const ok = Object.keys(CONCL).every(key => D.concl[key] === CONCL[key][1]); D.concl.result = ok ? 'ตรง' : 'ยังไม่ตรง'; save(); renderConcl();
+  const ok = Object.keys(CONCL).every(key => D.concl[key] === CONCL[key][1]); D.concl.result = ok ? 'ตรง' : 'ยังไม่ตรง'; save(); renderConcl(); renderF3();
 };
 function renderConcl() {
+  const on5 = seen5(); qsa('.fLock').forEach(e => e.hidden = !on5); qsa('.fHint').forEach(e => e.hidden = on5); if (!sim.anim && sim.mode !== 'free' && $('panelS').classList.contains('active')) drawSim();
   Object.keys(CONCL).forEach(key => $(CONCL[key][0]).value = D.concl[key] || '');
   $('conclInfo').innerHTML = D.concl.result ? (D.concl.result === 'ตรง' ? '<b style="color:var(--green)">ตรงกับตารางของฉันทุกข้อ</b>' : '<b style="color:var(--red)">ยังมีข้อที่ไม่ตรงกับตาราง</b> ดูตาราง S1 S2 และกราฟอีกครั้ง') : '';
 }
@@ -1295,7 +1312,7 @@ function renderS() {
   $('tbS2').innerHTML = S2C.map(k => { const r = D.s2[k.id]; return `<tr><td>${k.id}</td><td class="l">${k.lab}</td><td>${r ? k.flux : ''}</td><td>${r ? fmtV(r.peak) : ''}</td><td>${r ? (r.rms == null ? '-' : fmtV(r.rms)) : ''}</td><td>${r ? endTxt(r) : ''}</td><td>${r ? k.lamp : ''}</td></tr>`; }).join('');
   $('sQ1').value = D.sQ1; $('sQ2').value = D.sQ2; renderConcl();
 }
-function simResultTxt() { const a = D.s2[1], b = D.s2[3]; return a && b ? `S2 กรณี 1 ไฟกระแสสลับ ε_s ค่ายังผล ${fmtV(a.rms)} V · กรณี 3 ไฟตรงที่คงตัว ε_s = ${fmtV(b.peakAbs)} V → ไฟตรงที่คงตัวทำให้ฟลักซ์คงตัว ขดทุติยภูมิจึงไม่มีแรงดัน` : ''; }
+function simResultTxt() { const a = D.s2[1], b = D.s2[3]; return a && b ? `S2 กรณี 1 ไฟกระแสสลับ ε_s ค่ายังผล ${fmtV(a.rms)} V · กรณี 3 ไฟตรงที่คงตัว ε_s = ${fmtV(b.peakAbs)} V${seen5() ? ' → ไฟตรงที่คงตัวทำให้ฟลักซ์คงตัว ขดทุติยภูมิจึงไม่มีแรงดัน' : ''}` : ''; }
 function renderF3() {
   const pr = D.pred.lockedAt ? `${PRED_TXT[D.pred.choice]} (ความมั่นใจ ${D.pred.conf})<br><span class="si">เหตุผล: ${esc(D.pred.reason)}</span>` : '<span class="si">ยังไม่ได้ล็อกคำทำนาย</span>';
   const rs = simResultTxt() || '<span class="si">ยังไม่มีผล: ทำภารกิจ S2 กรณี 1 และ 3</span>';
@@ -1304,21 +1321,21 @@ function renderF3() {
 }
 
 /* ---------- E: demountable transformer kit (coils 100 200 400 turns, U-core), AC 6 V tap, 4 cells 6 V, multimeter, galvanometer from activity 15.3 (F4) and AI check ---------- */
-const A_OPTS = ['', 'V_s ประมาณครึ่งหนึ่งของ V_p (น้อยกว่าเล็กน้อยได้)', 'V_s ประมาณ 2 เท่าของ V_p', 'V_s ใกล้ 0 V'];
-const B_OPTS = ['', 'V_s ประมาณ 2 เท่าของ V_p (น้อยกว่าเล็กน้อยได้)', 'V_s ประมาณครึ่งหนึ่งของ V_p', 'V_s ใกล้ 0 V'];
-const C_OPTS = ['', 'V_s ประมาณ 1/4 ของ V_p (น้อยกว่าเล็กน้อยได้)', 'V_s ประมาณ 4 เท่าของ V_p', 'V_s เท่ากับ V_p'];
-const D_OPTS = ['', 'V_s ใกล้ 0 V ขณะไฟตรงคงตัว', 'V_s ประมาณครึ่งหนึ่งของแรงดันถ่าน เหมือน (ก)', 'V_s เท่ากับแรงดันถ่าน'];
-const E_OPTS = ['', 'เบนชั่วขณะตอนเปิดและตอนปิดสวิตช์ คนละทิศ ขณะไฟคงตัวอยู่ที่ 0', 'เข็มเบนค้างไปทางเดียวตลอดเวลาที่เปิดสวิตช์ แล้วกลับ 0 เมื่อปิด', 'เข็มอยู่ที่ 0 ตลอด ทั้งตอนเปิด ขณะไฟคงตัว และตอนปิดสวิตช์'];
+const A_OPTS = ['', 'V_s ใกล้ 0 V', 'V_s น้อยกว่าครึ่งหนึ่งของ V_p ชัดเจน', 'V_s ประมาณครึ่งหนึ่งของ V_p', 'V_s ประมาณ 2 เท่าของ V_p'];
+const B_OPTS = ['', 'V_s ประมาณครึ่งหนึ่งของ V_p', 'V_s มากกว่า V_p แต่ไม่ถึง 2 เท่าชัดเจน', 'V_s ประมาณ 2 เท่าของ V_p', 'V_s ใกล้ 0 V'];
+const C_OPTS = ['', 'V_s ประมาณ 4 เท่าของ V_p', 'V_s เท่ากับ V_p', 'V_s น้อยกว่า 1/4 ของ V_p ชัดเจน', 'V_s ประมาณ 1/4 ของ V_p'];
+const D_OPTS = ['', 'V_s ประมาณครึ่งหนึ่งของ V_p', 'V_s ใกล้ 0 V', 'V_s มากกว่า 0 V ชัดเจน แต่น้อยกว่าครึ่งหนึ่งของ V_p', 'V_s เท่ากับ V_p'];
+const E_OPTS = ['', 'เข็มเบนค้างทางเดียวตลอดเวลาที่เปิดสวิตช์ แล้วกลับ 0 เมื่อปิด', 'เข็มอยู่ที่ 0 ตลอด ทั้งตอนเปิด ขณะไฟคงตัว และตอนปิดสวิตช์', 'เข็มเบนชั่วขณะตอนเปิดและตอนปิดสวิตช์ ไปทางเดียวกัน', 'เข็มเบนชั่วขณะตอนเปิดและตอนปิดสวิตช์ คนละทาง ขณะไฟคงตัวอยู่ที่ 0'];
 const EROWS = {
-  a: ['(ก) ปิดสวิตช์ ต่อขดลวด 200 รอบ (ปฐมภูมิ) กับขั้ว AC 6 V ต่อมัลติมิเตอร์กับขดลวด 100 รอบ (ทุติยภูมิ) เปิดสวิตช์ อ่าน V_p และ V_s แล้วปิดสวิตช์', A_OPTS],
-  b: ['(ข) ปิดสวิตช์ สลับขด: ขดลวด 100 รอบเป็นปฐมภูมิ ขดลวด 200 รอบเป็นทุติยภูมิ เปิดสวิตช์ อ่าน V_p และ V_s แล้วปิดสวิตช์', B_OPTS],
-  c: ['(ค) ปิดสวิตช์ เปลี่ยนขดลวด 400 รอบเป็นปฐมภูมิ ขดลวด 100 รอบเป็นทุติยภูมิ เปิดสวิตช์ อ่าน V_p และ V_s แล้วปิดสวิตช์', C_OPTS],
-  d: ['(ง) ปิดสวิตช์ ต่อขดเหมือน (ก) แต่เปลี่ยนแหล่งจ่ายเป็นถ่าน 4 ก้อน (6 V) ต่ออนุกรมกับตัวต้านทานจำกัดกระแส เปิดสวิตช์ครั้งละประมาณ 5 วินาที รอให้ตัวเลขนิ่ง 2–3 วินาทีแล้วอ่าน V_s ย่าน DC V ปิดสวิตช์ เปลี่ยนเป็นย่าน AC V แล้วเปิดอ่านอีกครั้ง', D_OPTS],
-  e: ['(จ) ปิดสวิตช์ ขดลวดเหมือน (ง) (200 รอบเป็นปฐมภูมิต่อถ่าน 4 ก้อนผ่านสวิตช์และตัวต้านทานจำกัดกระแส) เปลี่ยนมัลติมิเตอร์ที่ขดลวด 100 รอบเป็นแกลแวนอมิเตอร์จากชุดกิจกรรม 15.3 เปิดสวิตช์ประมาณ 5 วินาทีแล้วปิด ทำ 3 ครั้ง ดูทิศที่เข็มเบนขณะเปิด ขณะไฟคงตัว และขณะปิดสวิตช์', E_OPTS]
+  a: ['(ก) วงจรที่ 1 ขดลวด 200 รอบเป็นขดปฐมภูมิต่อกับขั้ว AC 6 V ขดลวด 100 รอบเป็นขดทุติยภูมิ อ่าน V_p และ V_s ย่าน AC V', A_OPTS],
+  b: ['(ข) วงจรที่ 1 สลับขดจาก (ก) ขดลวด 100 รอบเป็นขดปฐมภูมิ ขดลวด 200 รอบเป็นขดทุติยภูมิ อ่าน V_p และ V_s ย่าน AC V', B_OPTS],
+  c: ['(ค) วงจรที่ 1 ขดลวด 400 รอบเป็นขดปฐมภูมิ ขดลวด 100 รอบเป็นขดทุติยภูมิ อ่าน V_p และ V_s ย่าน AC V', C_OPTS],
+  d: ['(ง) วงจรที่ 2 ขดลวด 200 รอบเป็นขดปฐมภูมิต่อกับถ่าน AA 4 ก้อนผ่านสวิตช์และตัวต้านทาน ขดลวด 100 รอบเป็นขดทุติยภูมิ เปิดสวิตช์ครั้งละประมาณ 5 วินาที รอให้ตัวเลขนิ่งแล้วอ่าน V_p และ V_s ย่าน DC V', D_OPTS],
+  e: ['(จ) วงจรที่ 2 เหมือน (ง) แต่ต่อแกลแวนอมิเตอร์กับขดทุติยภูมิแทนมัลติมิเตอร์ เปิดสวิตช์ประมาณ 5 วินาทีแล้วปิด ดูเข็มขณะเปิด ขณะไฟคงตัว และขณะปิดสวิตช์', E_OPTS]
 };
 const ESIM = {
   a: 'หม้อแปลงลง V_s = 6.0 × 100/200 = 3.0 V (S1 กรณี 1)', b: 'หม้อแปลงขึ้น V_s = 6.0 × 200/100 = 12.0 V (S1 กรณี 2)', c: 'หม้อแปลงลง V_s = 6.0 × 100/400 = 1.5 V (S1 กรณี 3)',
-  d: 'ฟลักซ์ในแกนคงตัว ε_s = 0 (S2 กรณี 3)', e: 'มีอีเอ็มเอฟชั่วขณะตอนเปิดและตอนปิดสวิตช์ ทิศตรงข้ามกัน ขณะไฟคงตัวเป็นศูนย์ (S2 กรณี 2 3 4)'
+  d: 'ไฟตรงคงตัว ฟลักซ์ในแกนคงตัว ε_s = 0 (S2 กรณี 3)', e: 'มีอีเอ็มเอฟชั่วขณะตอนเปิดและตอนปิดสวิตช์ เครื่องหมายตรงข้ามกัน ขณะไฟคงตัวเป็นศูนย์ (S2 กรณี 2 3 4)'
 };
 const CAUSES = ['', 'ไม่มี (ผลตรงกัน)', 'ตั้งมัลติมิเตอร์ผิดย่าน', 'แกนเหล็กประกบไม่แน่น', 'ต่อผิดขด (สลับปฐมภูมิกับทุติยภูมิ)', 'แรงดันจริงของหม้อแปลงโวลต์ต่ำต่างจากป้าย', 'สายต่อหลวม', 'อื่น ๆ (เขียนรายละเอียด)'];
 const opts = arr => arr.map(v => `<option value="${v}">${v || 'เลือก'}</option>`).join('');
@@ -1330,27 +1347,27 @@ function renderESim() {      // the simulation's result for a row appears after 
 $('tbE').addEventListener('change', renderESim);
 const EFIELDS = ['rule', 'res', 'rep', 'cause', 'note'];
 EKEYS.forEach(k => EFIELDS.forEach(f => { const el = $(`e_${k}_${f}`); if (el) el.addEventListener('change', () => { D.exp[k][f] = el.value; save(); renderE(); renderStatus(); }); }));
-const VKEYS = ['vpA', 'vsA', 'vpB', 'vsB', 'vpC', 'vsC', 'vsD', 'vsDd'];
-VKEYS.forEach(v => $('e_' + v).addEventListener('change', () => { D.exp.v[v] = $('e_' + v).value.trim(); save(); renderECalc(); }));
+const VKEYS = ['vpA', 'vsA', 'vpB', 'vsB', 'vpC', 'vsC', 'vsD', 'vsDd', 'vpD'], VIN = VKEYS.filter(v => v !== 'vsD');   // vsD (AC range of earlier files) stays in the CSV only
+VIN.forEach(v => $('e_' + v).addEventListener('change', () => { D.exp.v[v] = $('e_' + v).value.trim(); save(); renderECalc(); }));
 qsa('.chk').forEach(c => c.onchange = () => { D.exp.chk[+c.dataset.i] = c.checked; save(); });
 const ENS = { a: 0.5, b: 2, c: 0.25 };   // Ns/Np of rows (ก) (ข) (ค)
 function eCalc(v) {   // values read by the group → Vs/Vp of (ก) (ข) (ค) and the percentage of the ideal ratio Ns/Np
-  const n = x => parseNum(x), r = { a: n(v.vsA) / n(v.vpA), b: n(v.vsB) / n(v.vpB), c: n(v.vsC) / n(v.vpC) };
-  return { ra: r.a, rb: r.b, rc: r.c, pa: 100 * r.a / ENS.a, pb: 100 * r.b / ENS.b, pc: 100 * r.c / ENS.c };
+  const n = x => parseNum(x), r = { a: n(v.vsA) / n(v.vpA), b: n(v.vsB) / n(v.vpB), c: n(v.vsC) / n(v.vpC), d: Math.abs(n(v.vsDd)) / Math.abs(n(v.vpD)) };
+  return { ra: r.a, rb: r.b, rc: r.c, rd: r.d, pa: 100 * r.a / ENS.a, pb: 100 * r.b / ENS.b, pc: 100 * r.c / ENS.c };
 }
 function renderECalc() {
   const r = eCalc(D.exp.v), ok = x => isFinite(x) && x >= 0;
-  $('eCalc').innerHTML = [['ก', r.ra, r.pa, '0.50'], ['ข', r.rb, r.pb, '2.0'], ['ค', r.rc, r.pc, '0.25']].map(([l, x, p, id]) => ok(x) ? `(${l}) V_s/V_p = ${x.toFixed(2)} (N_s/N_p = ${id}) ได้ร้อยละ ${p.toFixed(0)} ของค่าในอุดมคติ` : `(${l}) กรอก V_p และ V_s`).join(' · ');
+  $('eCalc').innerHTML = [['ก', r.ra, r.pa, '0.50'], ['ข', r.rb, r.pb, '2.0'], ['ค', r.rc, r.pc, '0.25']].map(([l, x, p, id]) => ok(x) ? `(${l}) V_s/V_p = ${x.toFixed(2)} (N_s/N_p = ${id}) ได้ร้อยละ ${p.toFixed(0)} ของค่าในอุดมคติ` : `(${l}) กรอก V_p และ V_s`).join(' · ') + ' · ' + (ok(r.rd) ? `(ง) V_s/V_p = ${r.rd.toFixed(2)}` : '(ง) กรอก V_p และ V_s');
 }
 $('eOther').onchange = () => { D.exp.other = $('eOther').checked; save(); }; $('eOtherGroup').onchange = () => { D.exp.otherGroup = $('eOtherGroup').value; save(); };
 // pattern check from the first result: (ก) about half · (ข) about twice · (ค) about a quarter · (ง) near 0 V with steady DC · (จ) galvanometer kicks at switch-on and switch-off in opposite directions, 0 with steady DC
-const EOK = { a: A_OPTS[1], b: B_OPTS[1], c: C_OPTS[1], d: D_OPTS[1], e: E_OPTS[1] };
+const EOK = { a: A_OPTS[3], b: B_OPTS[3], c: C_OPTS[4], d: D_OPTS[2], e: E_OPTS[4] };
 function eCheck(get) {      // get(k) → the first result of row k · returns { k: 'ตรง' | 'ไม่ตรง' | '' }
   const out = {}; EKEYS.forEach(k => { const v = get(k); out[k] = !v ? '' : (v === EOK[k] ? 'ตรง' : 'ไม่ตรง'); }); return out;
 }
 function renderE() {
   EKEYS.forEach(k => EFIELDS.forEach(f => { const el = $(`e_${k}_${f}`); if (el) el.value = D.exp[k][f] ?? ''; }));
-  VKEYS.forEach(v => $('e_' + v).value = D.exp.v[v] || '');
+  VIN.forEach(v => $('e_' + v).value = D.exp.v[v] || '');
   const m = eCheck(k => D.exp[k].res); EKEYS.forEach(k => { $(`e_${k}_match`).innerHTML = m[k] ? `<b style="color:var(--${m[k] === 'ตรง' ? 'green' : 'red'})">${m[k]}</b>` : '-'; });
   qsa('.chk').forEach(c => c.checked = !!D.exp.chk[+c.dataset.i]); $('eOther').checked = !!D.exp.other; $('eOtherGroup').value = D.exp.otherGroup || '';
   $('eExpl').value = D.eExpl; renderECalc();
@@ -1367,16 +1384,16 @@ AI_SENT.forEach((s, i) => {
 $('eExpl').onchange = () => { D.eExpl = $('eExpl').value; save(); };
 /* ---------- A: quiz (F5) · pole transformers around the school and adapters in shops at Tha Sadet market, all values fictional ---------- */
 const QUIZ = [
-  ['หม้อแปลงในข้อใดเป็นหม้อแปลงขึ้น', ['N_p 500 รอบ N_s 250 รอบ', 'N_p 300 รอบ N_s 900 รอบ', 'N_p 800 รอบ N_s 200 รอบ', 'N_p 600 รอบ N_s 600 รอบ (เท่ากัน)'], 'ข', 'หม้อแปลงขึ้นมีจำนวนรอบขดทุติยภูมิมากกว่าขดปฐมภูมิ N_s > N_p จึงได้ V_s > V_p (ข: N_s/N_p = 3) · ก และ ค เป็นหม้อแปลงลง · ง แรงดันเท่าเดิม (S1 กรณี 2 4 กับ 1 3 5)'],
-  ['ทำไมขดปฐมภูมิและขดทุติยภูมิของหม้อแปลงบนเสาไฟจึงพันอยู่บนแกนเหล็กเดียวกัน', ['ให้ฟลักซ์ที่เปลี่ยนจากขดปฐมภูมิผ่านไปถึงขดทุติยภูมิได้มาก', 'ให้กระแสไฟฟ้าไหลผ่านแกนเหล็กจากขดหนึ่งไปอีกขดหนึ่งได้สะดวก', 'ให้แกนเหล็กเก็บพลังงานไฟฟ้าไว้ แล้วปล่อยออกเมื่อมีผู้ใช้ไฟมากขึ้น', 'ให้แกนเหล็กเปลี่ยนไฟกระแสตรงจากโรงไฟฟ้าให้เป็นไฟกระแสสลับ'], 'ก', 'แกนเหล็กพาฟลักซ์ที่เปลี่ยนจากขดปฐมภูมิไปผ่านขดทุติยภูมิ ลดฟลักซ์ที่รั่วออกไป (คำถามตรวจสอบ 15.5 ข้อ 3 และ S2 กรณี 5 ที่ถอดแกนตัวไอแล้ว ε_s เหลือน้อย) · ข แกนเหล็กไม่ได้นำกระแสจากขดหนึ่งไปอีกขด ขดทั้งสองเป็นวงจรแยกกัน'],
-  ['ร้านค้าในตลาดท่าเสด็จมีอะแดปเตอร์แกนเหล็ก ถ้านำขดปฐมภูมิไปต่อกับไฟตรงจากถ่านที่คงตัว ข้อใดถูกต้องเกี่ยวกับขดทุติยภูมิ', ['ได้แรงดันตามอัตราส่วนจำนวนรอบ เพราะขดทั้งสองอยู่บนแกนเดียวกัน', 'ได้แรงดันเท่ากับถ่าน เพราะไฟตรงผ่านแกนเหล็กไปถึงขดทุติยภูมิได้', 'ได้แรงดันมากกว่าตอนใช้ไฟกระแสสลับ เพราะไฟตรงไม่กลับทิศไปมา', 'ไม่มีแรงดัน เพราะฟลักซ์ในแกนคงตัว'], 'ง', 'ไฟตรงที่คงตัวทำให้ฟลักซ์ในแกนคงตัว ΔΦ/Δt = 0 ขดทุติยภูมิจึงไม่มีอีเอ็มเอฟ (S2 กรณี 3 และการทดลอง (ง)) · ก คือความเข้าใจว่าหม้อแปลงใช้กับไฟตรงได้'],
-  ['ต่อขดปฐมภูมิกับถ่านผ่านสวิตช์ และต่อหลอดไฟฉายกับขดทุติยภูมิ กดสวิตช์ปิดวงจรค้างไว้ 10 วินาทีแล้วตัดวงจร ข้อใดถูกต้องตามหลักการ', ['หลอดสว่างตลอด 10 วินาที แล้วดับเมื่อตัดวงจร', 'หลอดไม่สว่างเลยตลอดการทดลอง เพราะไฟตรงเหนี่ยวนำไม่ได้ในทุกกรณี', 'มีกระแสชั่วขณะตอนต่อและตอนตัดวงจร', 'หลอดสว่างขึ้นเรื่อย ๆ ตลอด 10 วินาทีที่กดสวิตช์'], 'ค', 'ขณะต่อและตัดวงจร กระแสในขดปฐมภูมิเปลี่ยน ฟลักซ์ในแกนเปลี่ยน ขดทุติยภูมิจึงมีอีเอ็มเอฟชั่วขณะ ระหว่างกดค้างฟลักซ์คงตัวจึงไม่มี (S2 กรณี 2 3 4 คู่มือครู ชวนคิดหน้า 91) · ข คือความเข้าใจว่าไฟตรงเหนี่ยวนำไม่ได้แม้ขณะเปิดปิดสวิตช์ (คู่มือครูหน้า 87)'],
+  ['หม้อแปลงในข้อใดเป็นหม้อแปลงขึ้น', ['N_p 500 รอบ N_s 250 รอบ', 'N_p 300 รอบ N_s 900 รอบ', 'N_p 800 รอบ N_s 200 รอบ', 'N_p 600 รอบ N_s 600 รอบ'], 'ข', 'หม้อแปลงขึ้นมีจำนวนรอบขดทุติยภูมิมากกว่าขดปฐมภูมิ N_s > N_p จึงได้ V_s > V_p (ข: N_s/N_p = 3) · ก และ ค เป็นหม้อแปลงลง · ง แรงดันเท่าเดิม (S1 กรณี 2 4 กับ 1 3 5)'],
+  ['ทำไมขดปฐมภูมิและขดทุติยภูมิของหม้อแปลงบนเสาไฟจึงพันอยู่บนแกนเหล็กเดียวกัน', ['ให้ฟลักซ์แม่เหล็กจากขดปฐมภูมิผ่านไปถึงขดทุติยภูมิได้มาก', 'ให้กระแสไฟฟ้าไหลผ่านแกนเหล็กจากขดหนึ่งไปอีกขดหนึ่งได้สะดวก', 'ให้แกนเหล็กเก็บพลังงานไฟฟ้าไว้ แล้วปล่อยออกเมื่อมีผู้ใช้ไฟมากขึ้น', 'ให้แกนเหล็กเปลี่ยนไฟกระแสตรงจากโรงไฟฟ้าให้เป็นไฟกระแสสลับ'], 'ก', 'แกนเหล็กพาฟลักซ์ที่เปลี่ยนจากขดปฐมภูมิไปผ่านขดทุติยภูมิ ลดฟลักซ์ที่รั่วออกไป (คำถามตรวจสอบ 15.5 ข้อ 3 และ S2 กรณี 5 ที่ถอดแกนตัวไอแล้ว ε_s เหลือน้อย) · ข แกนเหล็กไม่ได้นำกระแสจากขดหนึ่งไปอีกขด ขดทั้งสองเป็นวงจรแยกกัน'],
+  ['ร้านค้าในตลาดท่าเสด็จมีอะแดปเตอร์แกนเหล็ก ถ้านำขดปฐมภูมิไปต่อกับไฟตรงจากถ่านที่คงตัว ข้อใดถูกต้องเกี่ยวกับขดทุติยภูมิ', ['ได้แรงดันเหมือนตอนใช้ไฟกระแสสลับ เพราะขดทั้งสองอยู่บนแกนเดียวกัน', 'ได้แรงดันเท่ากับถ่าน เพราะไฟตรงผ่านแกนเหล็กไปถึงขดทุติยภูมิได้', 'ได้แรงดันมากกว่าตอนใช้ไฟกระแสสลับ เพราะไฟตรงไม่กลับทิศไปมา', 'ไม่มีแรงดัน เพราะฟลักซ์ในแกนคงตัว'], 'ง', 'ไฟตรงที่คงตัวทำให้ฟลักซ์ในแกนคงตัว ΔΦ/Δt = 0 ขดทุติยภูมิจึงไม่มีอีเอ็มเอฟ (S2 กรณี 3 และการทดลอง (ง)) · ก คือความเข้าใจว่าหม้อแปลงใช้กับไฟตรงได้'],
+  ['ต่อขดปฐมภูมิกับถ่านผ่านสวิตช์ และต่อหลอดไฟฉายกับขดทุติยภูมิ กดสวิตช์ปิดวงจรค้างไว้ 10 วินาทีแล้วตัดวงจร ข้อใดถูกต้องตามหลักการ', ['หลอดสว่างตลอด 10 วินาที แล้วดับเมื่อตัดวงจร', 'หลอดไม่สว่างเลยตลอดการทดลอง เพราะไฟตรงเหนี่ยวนำไม่ได้ในทุกกรณี', 'มีกระแสชั่วขณะตอนต่อและตอนตัดวงจร', 'หลอดสว่างขึ้นเรื่อย ๆ ตลอด 10 วินาทีที่กดสวิตช์'], 'ค', 'ขณะต่อและตัดวงจร กระแสในขดปฐมภูมิเปลี่ยน ฟลักซ์ในแกนเปลี่ยน ขดทุติยภูมิจึงมีอีเอ็มเอฟชั่วขณะ ระหว่างกดค้างฟลักซ์คงตัวจึงไม่มี (S2 กรณี 2 3 4 และการทดลอง (จ)) · ข คือความเข้าใจว่าไฟตรงเหนี่ยวนำไม่ได้แม้ขณะเปิดปิดสวิตช์'],
   ['ทำไมระบบไฟฟ้าที่ส่งมาถึงโรงเรียนปทุมเทพวิทยาคารจึงใช้ไฟกระแสสลับ และมีหม้อแปลงบนเสาไฟรอบโรงเรียน', ['ไฟกระแสสลับไม่สูญเสียพลังงานในสายส่งเลย จึงไม่จำเป็นต้องเพิ่มแรงดันก่อนส่ง', 'แปลงแรงดันได้ จึงส่งด้วยแรงดันสูงกระแสน้อย แล้วลดแรงดันก่อนใช้', 'หม้อแปลงบนเสาไฟช่วยเพิ่มกำลังไฟฟ้าให้บ้านที่อยู่ปลายสายได้มากขึ้น', 'หม้อแปลงบนเสาไฟเปลี่ยนไฟกระแสตรงจากโรงไฟฟ้าให้เป็นไฟกระแสสลับ'], 'ข', 'หม้อแปลงเปลี่ยนแรงดันได้เฉพาะไฟกระแสสลับ ระบบจึงส่งด้วยแรงดันสูงให้กระแสน้อยและสูญเสีย I²R น้อย (แผนที่ 13) แล้วหม้อแปลงบนเสาไฟลดแรงดันลงก่อนจ่ายให้บ้านและโรงเรียน · ค หม้อแปลงไม่เพิ่มกำลัง · ง โรงไฟฟ้าผลิตไฟกระแสสลับอยู่แล้ว'],
   ['หม้อแปลงในอุดมคติของวิทยุมีขดปฐมภูมิ 920 รอบ ขดทุติยภูมิ 36 รอบ ต่อกับไฟบ้าน 230 V แรงดันที่ขดทุติยภูมิเป็นเท่าใด', ['9.0 V', '26 V', '230 V', '5 878 V'], 'ก', 'V_s = V_p(N_s/N_p) = 230 × 36/920 = 9.0 V · 26 V มาจาก 920 ÷ 36 (ไม่คูณแรงดัน) · 230 V คือคิดว่าแรงดันเท่าเดิม · 5 878 V มาจากกลับอัตราส่วน 230 × 920/36'],
   ['ต้องการแรงดัน 46 V จากไฟ 230 V ด้วยหม้อแปลงที่มีขดปฐมภูมิ 500 รอบ ขดทุติยภูมิต้องมีกี่รอบ', ['2 500 รอบ', '46 รอบ', '100 รอบ', '5 รอบ'], 'ค', 'N_s = N_p(V_s/V_p) = 500 × 46/230 = 100 รอบ · 2 500 รอบ มาจากกลับอัตราส่วน · 46 รอบ คือใช้แรงดันเป็นจำนวนรอบ · 5 รอบ มาจาก 230 ÷ 46'],
   ['อะแดปเตอร์ (หม้อแปลงในอุดมคติ) จ่ายแรงดัน 9.2 V ให้เครื่องเล่นที่ใช้กระแส 2.5 A โดยรับไฟบ้าน 230 V กระแสในขดปฐมภูมิเป็นเท่าใด', ['2.5 A', '62.5 A', '0.040 A', '0.10 A'], 'ง', 'P_s = V_sI_s = (9.2 V)(2.5 A) = 23 W · หม้อแปลงในอุดมคติ P_p = P_s จึงได้ I_p = 23 W ÷ 230 V = 0.10 A · 2.5 A คือคิดว่ากระแสเท่ากัน · 62.5 A คือคูณอัตราส่วนผิดทาง · 0.040 A มาจาก 9.2 ÷ 230 (ไม่คิดกระแส)'],
   ['หม้อแปลงในอุดมคติแปลงขึ้นจาก 120 V เป็น 600 V มีกระแสในขดปฐมภูมิ 0.40 A ข้อใดถูกต้องเกี่ยวกับขดทุติยภูมิ', ['กระแส 0.080 A กำลัง 48 W', 'กระแส 2.0 A กำลัง 1 200 W', 'กระแส 0.40 A กำลัง 240 W', 'กระแส 0.080 A กำลัง 9.6 W'], 'ก', 'P_p = (120 V)(0.40 A) = 48 W = P_s · I_s = 48 W ÷ 600 V = 0.080 A (แรงดันเพิ่ม 5 เท่า กระแสลด 5 เท่า) · ข และ ค คือคิดว่าหม้อแปลงขึ้นทำให้กำลังเพิ่ม · ง หารกำลังด้วย 5 ผิด'],
-  ['กลุ่มหนึ่งใช้ขดลวด 200 รอบเป็นปฐมภูมิ 100 รอบเป็นทุติยภูมิ วัดได้ V_p = 6.4 V และ V_s = 2.9 V ข้อสรุปใดถูกต้องที่สุด', ['ผลผิดหลักการ เพราะ V_s ต้องได้ 3.0 V พอดีตามป้ายขั้ว 6 V ของแหล่งจ่าย', 'หม้อแปลงทำงานเป็นหม้อแปลงขึ้น เพราะ V_s/V_p มากกว่า N_s/N_p', 'ได้ราวร้อยละ 91 ของค่าอุดมคติ 3.2 V เพราะฟลักซ์รั่วและแกนสูญเสีย', 'กำลังด้านทุติยภูมิมากกว่าด้านปฐมภูมิ เพราะแรงดันลดลงแต่กระแสเพิ่มขึ้นมาก'], 'ค', 'ค่าในอุดมคติ V_s = 6.4 × 100/200 = 3.2 V วัดได้ 2.9 V = ร้อยละ 91 ชุดจริงมีฟลักซ์รั่วและสูญเสียในแกนและขดลวด V_s/V_p จึงน้อยกว่า N_s/N_p เล็กน้อย · ก ต้องใช้ V_p ที่วัดได้ ไม่ใช่ค่าบนป้าย · ข V_s/V_p = 0.45 น้อยกว่า 0.5 และน้อยกว่า 1 จึงเป็นหม้อแปลงลง · ง หม้อแปลงไม่ให้กำลังมากกว่าที่รับเข้า']
+  ['กลุ่มหนึ่งใช้ขดลวด 200 รอบเป็นปฐมภูมิ 100 รอบเป็นทุติยภูมิ วัดได้ V_p = 6.4 V และ V_s = 2.9 V ข้อสรุปใดถูกต้องที่สุด', ['ผลผิดหลักการ เพราะหม้อแปลงทุกตัวต้องได้แรงดันเท่าค่าในอุดมคติพอดี', 'ทำงานเป็นหม้อแปลงขึ้น เพราะขดปฐมภูมิมีจำนวนรอบมากกว่าขดทุติยภูมิ', 'ได้ราวร้อยละ 91 ของค่าในอุดมคติ เพราะฟลักซ์รั่วและแกนสูญเสีย', 'กำลังด้านทุติยภูมิมากกว่าด้านปฐมภูมิ เพราะแรงดันลดลงแต่กระแสเพิ่มขึ้นมาก'], 'ค', 'ค่าในอุดมคติ V_s = 6.4 × 100/200 = 3.2 V วัดได้ 2.9 V = ร้อยละ 91 ชุดจริงมีฟลักซ์รั่วและสูญเสียในแกนและขดลวด V_s/V_p จึงน้อยกว่า N_s/N_p เล็กน้อย · ก หม้อแปลงจริงได้แรงดันน้อยกว่าค่าในอุดมคติเล็กน้อย ไม่ได้ผิดหลักการ · ข ขดปฐมภูมิมีจำนวนรอบมากกว่า V_s จึงน้อยกว่า V_p เป็นหม้อแปลงลง · ง หม้อแปลงไม่ให้กำลังมากกว่าที่รับเข้า']
 ];
 const LET = ['ก', 'ข', 'ค', 'ง'];
 $('quizBox').innerHTML = QUIZ.map((q, i) => `<div class="q" id="qq${i}"><b>${i + 1}.</b> ${q[0]}${q[1].map((o, j) => `<label class="opt"><input type="radio" name="qz${i}" value="${LET[j]}"> ${LET[j]}. ${o}</label>`).join('')}<div class="expl hide" id="qe${i}"></div></div>`).join('');
@@ -1406,7 +1423,7 @@ function drawScene() {
   txt(c, 'หม้อแปลงบนเสาไฟรอบโรงเรียนปทุมเทพวิทยาคาร (สถานการณ์สมมติ ค่าทุกค่าเป็นค่าสมมติ)', 490, 22, '#0f3d5e', 16, 'center', true);
   // high-voltage line arriving from the left
   [64, 74, 84].forEach(y => SC.wire(c, 0, y, 300, y, 14, 'rgba(55,65,81,0.85)', 1.6));
-  tag(c, 'สายแรงสูงจากสถานีไฟฟ้า', 140, 46, '#334155', 12, 'center');
+  tag(c, 'สายไฟฟ้าจากสถานีไฟฟ้า', 140, 46, '#334155', 12, 'center');
   // concrete pole with insulators, fuse cut-outs and the pole-mounted transformer
   SC.shadowEllipse(c, 310, 216, 22, 3, 0.25);
   c.fillStyle = SC.lin(c, 304, 0, 316, 0, [[0, '#8d8f93'], [0.45, '#dcdee2'], [1, '#77797e']]); c.beginPath(); c.moveTo(306, 54); c.lineTo(314, 54); c.lineTo(316, 216); c.lineTo(304, 216); c.closePath(); c.fill();
@@ -1419,10 +1436,10 @@ function drawScene() {
   [112, 124, 136, 148].forEach(y => SC.box(c, 374, y - 2, 9, 4, 1, '#8a939e'));
   for (let k = 0; k < 5; k++) SC.box(c, 326 + k * 9, 112, 4, 48, 1.5, 'rgba(60,70,85,0.28)');
   [[332, 98], [346, 98], [360, 98]].forEach(([x, y]) => SC.box(c, x - 2.5, y - 8, 5, 9, 2, '#a1764a'));
-  txt(c, 'หม้อแปลงลง', 400, 116, '#334155', 12, 'left', true); txt(c, '("ถังบนเสาไฟ")', 400, 136, '#334155', 11, 'left');
+  txt(c, 'หม้อแปลง', 400, 116, '#334155', 12, 'left', true); txt(c, '("ถังบนเสาไฟ")', 400, 136, '#334155', 11, 'left');
   // low-voltage lines to the school and houses
   [180, 186, 192, 198].forEach(y => SC.wire(c, 316, y - 20, 640, y - 30, 14, 'rgba(40,46,58,0.85)', 1.4));
-  tag(c, 'สายแรงต่ำ 230/400 V', 480, 150, '#334155', 11, 'center');
+  tag(c, 'สายไฟฟ้าไปโรงเรียนและบ้าน', 566, 134, '#334155', 11, 'center');
   // school building
   SC.shadowEllipse(c, 725, 216, 96, 5, 0.22);
   c.save(); c.shadowColor = 'rgba(0,0,0,0.25)'; c.shadowBlur = 8; c.shadowOffsetY = 3; SC.box(c, 640, 126, 170, 88, 3, SC.lin(c, 0, 126, 0, 214, [[0, '#eef2ff'], [1, '#d6dcf5']])); c.restore();
@@ -1454,7 +1471,7 @@ function drawR() {
   txt(c, 'กดค้าง 5 วินาทีแล้วปล่อย LED เป็นอย่างไร ?', 230, 262, '#6d28d9', 13, 'center', true);
   txt(c, 'สถานการณ์สมมติ · ภาพแผนผัง ไม่ตามสัดส่วน', 230, 300, '#64748b', 11, 'center');
 }
-const SELF = ['ฉันตรวจคำตอบของ AI โดยอ้างผลการทดลองหรือการจำลอง', 'ฉันปฏิบัติตามข้อปฏิบัติความปลอดภัย (ใช้ไฟจากขั้ว AC 6 V ของหม้อแปลงโวลต์ต่ำและถ่าน 4 ก้อนเท่านั้น ไม่ต่อหรือวัดเต้ารับไฟบ้าน ไม่ต่อขดลวดกับขั้ว 12 V ต่อตัวต้านทานจำกัดกระแสกับถ่านทุกครั้ง ปิดสวิตช์ก่อนต่อหรือย้ายสายและก่อนสวมหรือถอดขดลวดและแกน เปิดสวิตช์ไม่เกิน 30 วินาที ตั้งย่าน AC V หรือ DC V ก่อนวัด ต่อแกลแวนอมิเตอร์กับขดลวดทุติยภูมิเท่านั้น ไม่จับขั้วขดลวดหรือปลายสายขณะเปิดหรือปิดสวิตช์ไฟตรง ระวังแกนหนีบนิ้ว ไม่จับขดลวดและแกนขณะมีกระแส)', 'เมื่อผลไม่ตรงกับที่ทำนาย ฉันยอมรับและปรับความคิดตามหลักฐาน', 'ฉันทำหน้าที่ของตนในกลุ่มครบและตรงเวลา', 'ฉันรับฟังเพื่อนและเสนอความคิดพร้อมเหตุผล'];
+const SELF = ['ฉันตรวจคำตอบของ AI โดยอ้างผลการทดลองหรือการจำลอง', 'ฉันปฏิบัติตามข้อปฏิบัติความปลอดภัยไฟฟ้า (ใช้ไฟจากขั้ว AC 6 V ของหม้อแปลงโวลต์ต่ำและถ่าน AA 4 ก้อนเท่านั้น ไม่ต่อหรือวัดเต้ารับไฟบ้าน ไม่ต่อขดลวดกับขั้ว 12 V ต่อตัวต้านทานอนุกรมกับถ่านทุกครั้ง ปิดสวิตช์ก่อนต่อสาย ย้ายสาย และสวมหรือถอดขดลวดกับแกนเหล็ก เปิดสวิตช์ครั้งละไม่เกิน 30 วินาที ตั้งย่านมัลติมิเตอร์ก่อนวัด ต่อแกลแวนอมิเตอร์กับขดทุติยภูมิในวงจรถ่านเท่านั้น ไม่จับขั้วขดลวดหรือปลายสายขณะเปิดหรือปิดสวิตช์ ระวังแกนเหล็กหนีบนิ้ว ไม่จับขดลวดและแกนขณะมีกระแส)', 'เมื่อผลไม่ตรงกับที่ทำนาย ฉันยอมรับและปรับความคิดตามหลักฐาน', 'ฉันทำหน้าที่ของตนในกลุ่มครบและตรงเวลา', 'ฉันรับฟังเพื่อนและเสนอความคิดพร้อมเหตุผล'];
 const R_EXPLAIN = 'คำตอบที่ตรงกับหลักฐาน: ข-2 ตอนกดสวิตช์ กระแสในขดปฐมภูมิเพิ่มจาก 0 ฟลักซ์ในแกนเพิ่ม ขดทุติยภูมิมีอีเอ็มเอฟชั่วขณะ LED ดวงหนึ่งกะพริบ (S2 กรณี 2) · ระหว่างกดค้าง กระแสคงตัว ฟลักซ์คงตัว ไม่มีอีเอ็มเอฟ LED ไม่ติด (S2 กรณี 3 และการทดลอง (ง)) · ตอนปล่อย กระแสลดเป็นศูนย์ ฟลักซ์ลดลง อีเอ็มเอฟมีทิศตรงข้าม LED อีกดวงกะพริบ (S2 กรณี 4 และการทดลอง (จ) ที่เข็มแกลแวนอมิเตอร์เบนคนละทิศตอนเปิดกับตอนปิดสวิตช์) · อีเอ็มเอฟเหนี่ยวนำขึ้นกับการเปลี่ยนฟลักซ์ ไม่ใช่ขนาดของฟลักซ์ (กฎของฟาราเดย์ แผนที่ 9)';
 const R_HINT = 'ลองดู S2 กรณี 2 3 และ 4 และการทดลอง (ง) (จ) อีกครั้ง อีเอ็มเอฟที่ขดทุติยภูมิเกิดขึ้นช่วงใดบ้าง ช่วงที่ฟลักซ์คงตัวหรือช่วงที่ฟลักซ์เปลี่ยน และทิศตอนกดกับตอนปล่อยเหมือนกันหรือไม่';
 
@@ -1513,7 +1530,7 @@ $('btnPrompt').onclick = () => {
   const s1 = S1C.filter(k => D.s1[k.id]).map(k => { const r = D.s1[k.id]; return `N_p ${k.Np} N_s ${k.Ns}: V_s ${fmtV(r.Vs)} V I_s ${fmtA(r.Is)} A I_p ${fmtA(r.Ip)} A P_p ${fmtW(r.Pp)} W P_s ${fmtW(r.Ps)} W`; }).join(' · ') || '-';
   const s2 = S2C.filter(k => D.s2[k.id]).map(k => { const r = D.s2[k.id]; return `${k.lab}: ε_s สูงสุด ${fmtV(r.peak)} V${r.rms == null ? '' : ' ค่ายังผล ' + fmtV(r.rms) + ' V'}`; }).join(' · ') || '-';
   const v = D.exp.v, e = eCalc(v), ok = x => isFinite(x) && x >= 0;
-  $('mPrompt').value = `ช่วยอธิบายว่าหม้อแปลงทำงานอย่างไร หม้อแปลงบนเสาไฟทำหน้าที่อะไร หม้อแปลงใช้กับไฟตรงจากแบตเตอรี่ได้หรือไม่ และหม้อแปลงขึ้นทำให้กำลังไฟฟ้าเพิ่มขึ้นหรือไม่ (ใช้หน่วย SI และอ้างกฎของฟาราเดย์)\nข้อมูลจากการจำลองของฉัน S1 (V_p 6.0 V ตัวต้านทาน 30 Ω): ${s1}\nS2 (ขดลวด 200 รอบ → 100 รอบ แหล่งจ่าย 6.0 V): ${s2}\nข้อมูลจากการทดลองของกลุ่มฉัน (ชุดหม้อแปลงขดลวดถอดได้ ขั้ว AC 6 V และถ่าน 4 ก้อน): (ก) 200 → 100 รอบ V_p ${v.vpA || '-'} V V_s ${v.vsA || '-'} V (${ok(e.ra) ? 'V_s/V_p = ' + e.ra.toFixed(2) : '-'}) · (ข) 100 → 200 รอบ V_p ${v.vpB || '-'} V V_s ${v.vsB || '-'} V · (ค) 400 → 100 รอบ V_p ${v.vpC || '-'} V V_s ${v.vsC || '-'} V · (ง) ไฟตรงคงตัว V_s ${v.vsD || '-'} V · (จ) ${eTxt('e')}\nให้ตรวจว่าคำอธิบายสอดคล้องกับข้อมูลเหล่านี้หรือไม่`;
+  $('mPrompt').value = `ช่วยอธิบายว่าหม้อแปลงทำงานอย่างไร หม้อแปลงบนเสาไฟทำหน้าที่อะไร หม้อแปลงใช้กับไฟตรงจากแบตเตอรี่ได้หรือไม่ และหม้อแปลงขึ้นทำให้กำลังไฟฟ้าเพิ่มขึ้นหรือไม่ (ใช้หน่วย SI และอ้างกฎของฟาราเดย์)\nข้อมูลจากการจำลองของฉัน S1 (V_p 6.0 V ตัวต้านทาน 30 Ω): ${s1}\nS2 (ขดลวด 200 รอบ → 100 รอบ แหล่งจ่าย 6.0 V): ${s2}\nข้อมูลจากการทดลองของกลุ่มฉัน (ชุดหม้อแปลงขดลวดถอดได้ ขั้ว AC 6 V และถ่าน AA 4 ก้อน): (ก) 200 → 100 รอบ V_p ${v.vpA || '-'} V V_s ${v.vsA || '-'} V (${ok(e.ra) ? 'V_s/V_p = ' + e.ra.toFixed(2) : '-'}) · (ข) 100 → 200 รอบ V_p ${v.vpB || '-'} V V_s ${v.vsB || '-'} V · (ค) 400 → 100 รอบ V_p ${v.vpC || '-'} V V_s ${v.vsC || '-'} V · (ง) ไฟตรงคงตัว V_p ${v.vpD || '-'} V V_s ${v.vsDd || v.vsD || '-'} V · (จ) ${eTxt('e')}\nให้ตรวจว่าคำอธิบายสอดคล้องกับข้อมูลเหล่านี้หรือไม่`;
   D.after.prompt = $('mPrompt').value; save();
 };
 $('btnCopyPrompt').onclick = async () => { try { await navigator.clipboard.writeText($('mPrompt').value); alert('คัดลอกแล้ว'); } catch (e) { $('mPrompt').select(); alert('กด Ctrl+C เพื่อคัดลอก'); } };
@@ -1537,7 +1554,7 @@ function studentRows() {
   const R = []; const add = (sec, key, val) => R.push([sec, key, val]);
   add('meta', 'plan', PLAN); add('meta', 'room', D.user.room); add('meta', 'no', D.user.no); add('meta', 'group', D.user.group); add('meta', 'exported_at', nowISO()); add('meta', 'sim_version', SIM_VERSION); add('meta', 'file', FILE);
   'PSEAR'.split('').forEach(s => add('time', 'open_' + s, D.times[s] || ''));
-  add('P', 'review_faraday', D.rv.a); add('P', 'review_const_flux', D.rv.b); add('P', 'review_ok', D.rv.a ? (rvOk() ? 'ถูก' : 'ผิด') : '');
+  add('P', 'review_faraday', D.rv.a); add('P', 'review_const_flux', D.rv.b === RV_OLD ? D.rv.b : ''); add('P', 'review_half_time', D.rv.b === RV_OLD ? '' : D.rv.b); add('P', 'review_ok', D.rv.a ? (rvOk() ? 'ถูก' : 'ผิด') : '');
   add('P', 'choice', D.pred.choice); add('P', 'reason', D.pred.reason); add('P', 'conf', D.pred.conf); add('P', 'locked_at', D.pred.lockedAt);
   S1C.forEach(k => { const r = D.s1[k.id]; add('S1', `c${k.id}_Vs_V`, r ? fmtV(r.Vs) : ''); add('S1', `c${k.id}_Is_A`, r ? fmtA(r.Is) : ''); add('S1', `c${k.id}_Ip_A`, r ? fmtA(r.Ip) : ''); add('S1', `c${k.id}_Pp_W`, r ? fmtW(r.Pp) : ''); add('S1', `c${k.id}_Ps_W`, r ? fmtW(r.Ps) : ''); });
   S2C.forEach(k => { const r = D.s2[k.id]; add('S2', `c${k.id}_peak_V`, r ? fmtV(r.peak) : ''); add('S2', `c${k.id}_rms_V`, r ? (r.rms == null ? '-' : fmtV(r.rms)) : ''); add('S2', `c${k.id}_end_V`, r ? endTxt(r) : ''); });
@@ -1825,18 +1842,31 @@ var EQ = (function () {
 
 function drawE() {
   const c = $('cvE').getContext('2d'), W = 980, H = 260; c.clearRect(0, 0, W, H);
-  EQ.bench(c, W, H, 214); EQ.title(c, 'ภาพชุดทดลอง: ชุดหม้อแปลงขดลวดถอดได้');
-  EQ.supply(c, 20, 110, 170, 104, ['AC 6 V']);
-  coreDraw(c, 280, 70, 190, 144, false); coilDraw(c, 280, 104, 84, 200, '#c62828', 'ขด 200 รอบ', 232); coilDraw(c, 444, 104, 84, 100, '#1d4ed8', 'ขด 100 รอบ', 232);
-  EQ.lab(c, 'แกนเหล็กรูปตัวยู + ตัวไอ ประกบแน่น', 375, 48);
-  EQ.multimeter(c, 540, 90, 96, 118, 'AC V 20 V'); EQ.lab(c, 'มัลติมิเตอร์คร่อมขดทุติยภูมิ', 588, 70);
-  EQ.lead(c, [[82, 198], [272, 160]], '#dc2626'); EQ.lead(c, [[102, 198], [272, 190]], '#1f2937'); EQ.lead(c, [[492, 160], [570, 202]], '#1f2937'); EQ.lead(c, [[492, 190], [606, 202]], '#dc2626');
-  // DC kit used in rows (ง) and (จ)
-  c.save(); c.setLineDash([5, 4]); c.strokeStyle = 'rgba(71,85,105,0.5)'; SC.rr(c, 680, 70, 284, 140, 10); c.stroke(); c.restore();
-  EQ.lab(c, 'ชุดไฟตรง แถว (ง) (จ)', 822, 58);
-  for (let i = 0; i < 4; i++) AP.cell(c, 700, 90 + i * 17, 70, 14, { cap: '#16a34a' }); EQ.lab(c, 'ถ่าน 4 ก้อนในราง', 742, 176);
-  EQ.resistor(c, 800, 110, 44); EQ.lab(c, 'ตัวต้านทานจำกัดกระแส', 848, 86); EQ.pushSwitch(c, 900, 120);
-  EQ.meterBox(c, 820, 140, 80, 62, true, 'G'); EQ.lab(c, 'แกลแวนอมิเตอร์ (ต่อกับขดทุติยภูมิ)', 822, 226, 'center', '#334155');
+  EQ.bench(c, W, H, 226); EQ.title(c, 'ภาพชุดทดลอง: ชุดหม้อแปลงขดลวดถอดได้ 2 วงจร');
+  const frame = (x, w, s, col) => { c.save(); c.fillStyle = 'rgba(255,255,255,0.72)'; SC.rr(c, x, 34, w, 200, 10); c.fill(); c.setLineDash([6, 4]); c.strokeStyle = col; c.lineWidth = 1.6; SC.rr(c, x, 34, w, 200, 10); c.stroke(); c.restore(); tag(c, s, x + w / 2, 36, col, 13, 'center'); };
+  const wire = (pts, col) => { [[4.4, 'rgba(15,23,42,0.55)'], [3, col]].forEach(([lw, s]) => { c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; c.lineWidth = lw; c.strokeStyle = s; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); c.restore(); }); };
+  const point = (x, y, s) => { c.save(); c.fillStyle = '#6d28d9'; c.beginPath(); c.arc(x, y, 9, 0, 6.283); c.fill(); c.restore(); txt(c, s, x, y + 0.5, '#ffffff', 12, 'center', true); };
+  const RED = '#dc2626', BLK = '#1f2937';
+  // circuit 1: AC 6 V tap (ก) (ข) (ค)
+  frame(10, 470, 'วงจรที่ 1 ไฟกระแสสลับ ใช้ใน (ก) (ข) (ค)', '#0f3d5e');
+  EQ.supply(c, 20, 84, 116, 104, ['AC 6 V']);
+  wire([[84, 172], [84, 200], [150, 200], [150, 112], [198, 112]], RED); wire([[104, 172], [104, 190], [170, 190], [170, 158], [198, 158]], BLK);
+  coreDraw(c, 205, 72, 130, 120, false); coilDraw(c, 205, 100, 68, 200, '#c62828', 'ขดปฐมภูมิ', 206); coilDraw(c, 309, 100, 68, 100, '#1d4ed8', 'ขดทุติยภูมิ', 206);
+  txt(c, 'แกนเหล็ก', 270, 134, '#334155', 11, 'center');
+  EQ.multimeter(c, 394, 78, 76, 112, 'AC V 20 V'); wire([[342, 112], [366, 112], [366, 214], [446, 214], [446, 180]], RED); wire([[342, 158], [354, 158], [354, 222], [418, 222], [418, 180]], BLK);
+  point(184, 135, '1'); point(356, 96, '2');
+  // circuit 2: four AA cells (ง) (จ)
+  frame(490, 480, 'วงจรที่ 2 ไฟตรงจากถ่าน ใช้ใน (ง) (จ)', '#7a4b06');
+  c.save(); c.fillStyle = '#334155'; SC.rr(c, 500, 82, 84, 82, 6); c.fill(); c.restore(); for (let i = 0; i < 4; i++) AP.cell(c, 505, 87 + i * 18, 72, 15, { cap: '#16a34a' });
+  txt(c, 'ถ่าน AA 4 ก้อน', 542, 178, '#334155', 11, 'center', true);
+  wire([[584, 94], [600, 94], [600, 66], [612, 66]], RED); EQ.knife(c, 612, 70, 56); txt(c, 'สวิตช์', 640, 88, '#334155', 11, 'center', true);
+  wire([[668, 66], [676, 66], [676, 112], [668, 112]], RED); EQ.powerResistor(c, 616, 104, 44, 16); txt(c, 'ตัวต้านทาน', 636, 134, '#334155', 11, 'center', true);
+  wire([[608, 112], [600, 112], [600, 146], [690, 146], [690, 112], [704, 112]], RED); wire([[584, 156], [592, 156], [592, 164], [704, 164]], BLK);
+  coreDraw(c, 711, 72, 110, 120, false); coilDraw(c, 711, 100, 74, 200, '#c62828', 'ขด 200 รอบ', 206); coilDraw(c, 795, 100, 74, 100, '#1d4ed8', 'ขด 100 รอบ', 206);
+  EQ.meterBox(c, 862, 66, 96, 74, true, 'G'); wire([[828, 112], [846, 112], [846, 152], [946, 152], [946, 131]], RED); wire([[828, 164], [874, 164], [874, 131]], BLK);
+  txt(c, '(ง) มัลติมิเตอร์', 908, 182, '#334155', 11, 'center', true); txt(c, '(จ) แกลแวนอมิเตอร์', 908, 200, '#334155', 11, 'center', true);
+  point(692, 184, '1'); point(836, 96, '2');
+  txt(c, 'จุดวัด 1 คือขั้วของขดปฐมภูมิ (V_p)   จุดวัด 2 คือขั้วของขดทุติยภูมิ (V_s)', 16, 247, '#4c1d95', 12, 'left', true);
   EQ.note(c, null, W, H);
 }
 
