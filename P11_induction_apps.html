@@ -597,7 +597,7 @@ var AP = (function () {
     <span id="signinStatus" class="status"></span>
     <button id="btnNewUser" class="d" style="margin-left:auto">ผู้ใช้คนใหม่ (ล้างข้อมูลเครื่องนี้)</button>
   </div>
-  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: กฎการเหนี่ยวนำของฟาราเดย์ <b>ε = −NΔΦ/Δt</b> อีเอ็มเอฟเหนี่ยวนำเกิดเมื่อฟลักซ์ที่ผ่านขดลวดเปลี่ยน (แผนที่ 9) · กระแสในลวดสร้างสนามแม่เหล็ก (แผนที่ 3) · ไฟฟ้าในบ้านเป็นไฟฟ้ากระแสสลับ 50 Hz กระแสกลับทิศ 100 ครั้งต่อวินาที<span class="fLock" hidden> · มอเตอร์ที่กำลังหมุนเป็นเครื่องกำเนิดไฟฟ้าไปด้วย (แผนที่ 10) จึงเกิด<b>อีเอ็มเอฟย้อนกลับ εb</b> ที่ต้านแรงดันที่จ่ายให้มอเตอร์ · กระแสผ่านมอเตอร์ <b>I = (V − εb)/R</b></span><span class="fHint"> · หลักของอีเอ็มเอฟย้อนกลับจะแสดงในกรอบนี้หลังล็อกคำทำนาย</span> · หน่วย SI: กระแส แอมแปร์ (A) 1 mA = 10⁻³ A · อีเอ็มเอฟและแรงดัน โวลต์ (V) 1 mV = 10⁻³ V · ความต้านทาน โอห์ม (Ω) · อัตราเร็วเชิงมุม ω เรเดียนต่อวินาที (rad/s) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
+  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: กฎการเหนี่ยวนำของฟาราเดย์ <b>ε = −NΔΦ/Δt</b> อีเอ็มเอฟเหนี่ยวนำเกิดเมื่อฟลักซ์ที่ผ่านขดลวดเปลี่ยน (แผนที่ 9) · กระแสในลวดสร้างสนามแม่เหล็ก (แผนที่ 3) · ไฟฟ้าในบ้านเป็นไฟฟ้ากระแสสลับ 50 Hz กระแสกลับทิศ 100 ครั้งต่อวินาที · มอเตอร์ที่กำลังหมุนเป็นเครื่องกำเนิดไฟฟ้าไปด้วย (แผนที่ 10) อีเอ็มเอฟที่มอเตอร์สร้างขึ้นเรียกว่า<b>อีเอ็มเอฟย้อนกลับ εb</b><span class="fLock" hidden> · εb ต้านแรงดันที่จ่ายให้มอเตอร์ และแปรผันตรงกับอัตราเร็วเชิงมุม <b>εb = kω</b> · กระแสผ่านมอเตอร์ <b>I = (V − εb)/R</b></span><span class="fHint"> · สูตรของอีเอ็มเอฟย้อนกลับและกระแสผ่านมอเตอร์จะแสดงในกรอบนี้หลังตรวจข้อสรุปในแท็บ S ตรงครบ 5 ข้อ</span> · หน่วย SI: กระแส แอมแปร์ (A) 1 mA = 10⁻³ A · อีเอ็มเอฟและแรงดัน โวลต์ (V) 1 mV = 10⁻³ V · ความต้านทาน โอห์ม (Ω) · อัตราเร็วเชิงมุม ω เรเดียนต่อวินาที (rad/s) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -677,12 +677,10 @@ var AP = (function () {
   <div id="s1Box">
     <h3>ตาราง S1 เครื่องตัดไฟรั่ว 230 V 50 Hz พิกัดกระแสรั่ว 30 mA (ชนิดที่ไม่มีเบรกเกอร์ในตัว) · ขดลวดตรวจจับให้อีเอ็มเอฟ 2.0 mV ต่อผลต่างกระแส 1 mA · ตัดไฟเมื่ออีเอ็มเอฟถึง 60 mV (ค่าสมมติ)</h3><div class="si">กระแสและอีเอ็มเอฟในตารางเป็นค่าสูงสุดในหนึ่งคาบของไฟสลับ ใช้เทียบขนาดกัน (ความหมายของค่ากระแสไฟบ้านหรือค่ายังผลเรียนในแผนที่ 12)</div>
     <div class="scroll"><table><thead><tr><th>กรณี</th><th class="l">สถานการณ์</th><th>กระแสสายไป (A)</th><th>กระแสสายกลับ (A)</th><th>ผลต่าง ΔI (mA)</th><th>ฟลักซ์ลัพธ์ในแกน</th><th>ε ขดลวดตรวจจับ (mV)</th><th>เครื่องตัดไฟรั่ว</th></tr></thead><tbody id="tbS1"></tbody></table></div>
-    <div class="si">ตรวจด้วยมือในใบกิจกรรม: (1) กรณี 4 และกรณี 6 หา ΔI = กระแสสายไป − กระแสสายกลับ แล้วหา ε = (2.0 mV/mA)(ΔI) เทียบกับเกณฑ์ 60 mV ว่าตัดหรือไม่ตัด</div>
   </div>
   <div id="s2Box" class="hide">
-    <h3>ตาราง S2 มอเตอร์ของเล่นต่ออนุกรมกับหลอดไฟฉายและถ่าน AA 2 ก้อน (V = 3.0 V) · มอเตอร์ 2.0 Ω หลอด 8.0 Ω รวม R = 10 Ω · εb = kω เมื่อ k = 0.0030 V·s/rad (ค่าสมมติ)</h3><div class="si">แบบจำลองถือว่าความต้านทานของหลอดคงตัว หลอดจริงมีความต้านทานมากขึ้นเมื่อไส้หลอดร้อน ค่าที่วัดได้จริงจึงต่างจากตารางนี้ได้</div>
+    <h3>ตาราง S2 มอเตอร์ของเล่นต่ออนุกรมกับหลอดไฟฉายและถ่าน AA 2 ก้อน (V = 3.0 V) · มอเตอร์ 2.0 Ω หลอด 8.0 Ω รวม R = 10 Ω<span class="fLock" hidden> · εb = kω เมื่อ k = 0.0030 V·s/rad</span> (ค่าสมมติ)</h3><div class="si">แบบจำลองถือว่าความต้านทานของหลอดคงตัว หลอดจริงมีความต้านทานมากขึ้นเมื่อไส้หลอดร้อน ค่าที่วัดได้จริงจึงต่างจากตารางนี้ได้</div>
     <div class="scroll"><table><thead><tr><th>กรณี</th><th class="l">สภาพ</th><th>อัตราการหมุน (รอบ/นาที)</th><th>ω (rad/s)</th><th>εb (V)</th><th>กระแส I (A)</th><th>V คร่อมหลอด (V)</th><th>V คร่อมมอเตอร์ (V)</th><th>หลอด</th></tr></thead><tbody id="tbS2"></tbody></table></div>
-    <div class="si">ตรวจด้วยมือในใบกิจกรรม: (2) กรณี 3 หา ω = 2π(6,000 รอบ)/(60 s) แล้วหา εb = kω และ I = (V − εb)/R เทียบกับตาราง · กรณี 6 ไม่มีถ่าน แรงดันที่ขั้วมอเตอร์คืออีเอ็มเอฟที่มอเตอร์สร้างขึ้นเอง เทียบกับ εb ของกรณี 3 ที่หมุนเร็วเท่ากัน</div>
   </div>
 
   <div class="q"><b>ข้อสรุปจากตาราง S1 และ S2 (P11.2)</b> <span class="si">เลือกคำตอบจากตารางของฉัน แล้วกดตรวจ (ต้องบันทึก S1 ครบ 6 กรณีและ S2 ครบ 6 กรณีก่อน)</span>
@@ -699,6 +697,7 @@ var AP = (function () {
     </div>
     <button id="btnCheckConcl" class="g" style="margin-top:6px">ตรวจ</button>
     <div id="conclInfo" class="si"></div>
+    <div class="si" id="handChk" style="margin-top:10px"><span class="fLock" hidden><b>ตรวจด้วยมือในใบกิจกรรม</b> (1) S1 กรณี 4 และ (2) S1 กรณี 6 หา ΔI = กระแสสายไป − กระแสสายกลับ แล้วหา ε = (2.0 mV/mA)(ΔI) เทียบกับเกณฑ์ 60 mV ว่าตัดหรือไม่ตัด · (3) S2 กรณี 3 หา ω = 2π(6,000 รอบ)/(60 s) แล้วหา εb = kω เมื่อ k = 0.0030 V·s/rad และ I = (V − εb)/R เทียบกับตาราง · ในตาราง S2 กรณี 6 ไม่มีถ่าน แรงดันที่ขั้วมอเตอร์คืออีเอ็มเอฟที่มอเตอร์สร้างขึ้นเอง ให้เทียบกับ εb ของกรณี 3 ที่หมุนเร็วเท่ากัน</span><span class="fHint">วิธีตรวจด้วยมือจะแสดงที่นี่หลังตรวจข้อสรุปตรงครบ 5 ข้อ</span></div>
   </div>
   <div class="grid2" style="margin-top:8px">
     <div><label>ขดลวดตรวจจับมีอีเอ็มเอฟในกรณีใดบ้าง เพราะเหตุใด (อ้างกรณีในตาราง S1 ฟลักซ์ลัพธ์ในแกน และกฎการเหนี่ยวนำของฟาราเดย์)</label><textarea id="sQ1"></textarea></div>
@@ -1042,7 +1041,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
-  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
+  $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1255,7 +1254,7 @@ function freeState() {
   return { ...r, stall, rpm: stall ? 0 : r.rpm, I: stall ? r.Istall : r.Ifree, ebNow: stall ? 0 : r.eb };
 }
 function drawMotor(c, k, done) {
-  const free = !k, fs = free ? freeState() : null, m = free ? null : motorCalc(k);
+  const free = !k, full = free || seen5(), fs = free ? freeState() : null, m = free ? null : motorCalc(k);
   const V = free ? fs.V : (k.batt ? MOT.V : 0), I = free ? fs.I : m.I, eb = free ? fs.ebNow : m.eb, rpm = free ? fs.rpm : m.rpm;
   const R2 = free ? fs.R - FAN.Rm : (k.lamp ? MOT.Rl : 0), batt = free ? true : k.batt, hasR = free ? true : k.lamp, held = rpm === 0 && batt;
   txt(c, free ? 'พัดลมมือถือ (ภาพแผนผัง) · ภาพการหมุนช้ากว่าจริง' : 'มอเตอร์ของเล่นต่ออนุกรมกับหลอดไฟฉาย (ภาพแผนผัง) · ภาพการหมุนช้ากว่าจริง', 16, 18, '#0f3d5e', 14, 'left', true);
@@ -1272,7 +1271,7 @@ function drawMotor(c, k, done) {
   AP.rod(c, 470 - 30 * Math.cos(sim.ang), 150 - 30 * Math.sin(sim.ang), 470 + 30 * Math.cos(sim.ang), 150 + 30 * Math.sin(sim.ang), 6);
   txt(c, 'M', 470, 150, '#0f3d5e', 16, 'center', true); txt(c, free ? 'มอเตอร์ 2.0 Ω + ใบพัด' : 'มอเตอร์ 2.0 Ω', 470, 210, '#334155', 12, 'center');
   if (held) tag(c, free ? 'ใบพัดติด' : 'จับแกนไว้', 470, 96, '#c62828', 12, 'center');
-  tag(c, `εb = ${eb.toFixed(2)} V`, 560, 130, '#6d28d9', 13, 'left'); txt(c, eb > 1e-9 ? (batt ? '(ต้านแรงดันของถ่าน)' : '(อีเอ็มเอฟที่มอเตอร์สร้างขึ้น)') : (held ? '(ไม่หมุน εb = 0)' : ''), 560, 152, '#6d28d9', 11, 'left');
+  tag(c, `εb = ${eb.toFixed(2)} V`, 560, 130, '#6d28d9', 13, 'left'); txt(c, !full ? '(อีเอ็มเอฟย้อนกลับ)' : eb > 1e-9 ? (batt ? '(ต้านแรงดันของถ่าน)' : '(อีเอ็มเอฟที่มอเตอร์สร้างขึ้น)') : (held ? '(ไม่หมุน εb = 0)' : ''), 560, 152, '#6d28d9', 11, 'left');
   const vR = I * R2, vM = V - vR;
   tag(c, batt ? `I = ${fmtA(I)} A` : 'I = 0 (วงจรเปิด)', 285, 252, '#c62828', 13, 'center');
   if (hasR) tag(c, `V ${free ? 'Rs' : 'หลอด'} = ${vR.toFixed(2)} V`, 340, 40, '#a16207', 12, 'left');
@@ -1287,11 +1286,11 @@ function drawMotor(c, k, done) {
   const gx = 70, gy = 300, gw = 820, gh = 100, Rt = free ? fs.R : MOT.Rm + R2, Vg = V;
   const xMax = Math.max(9000, Math.ceil(w2rpm((free ? 4.5 : 3.0) / MOT.k) / 3000) * 3000), yMax = Math.max(0.35, batt ? Vg / Rt : 0) * 1.08;
   c.save(); c.strokeStyle = '#cbd5e1'; c.strokeRect(gx, gy, gw, gh); c.restore();
-  txt(c, 'กระแส I (A) กับอัตราการหมุน (รอบ/นาที) ของวงจรนี้: I = (V − kω)/R', gx, gy - 10, '#334155', 12, 'left', true);
+  txt(c, full ? 'กระแส I (A) กับอัตราการหมุน (รอบ/นาที) ของวงจรนี้: I = (V − kω)/R' : 'กระแส I (A) กับอัตราการหมุน (รอบ/นาที) ของกรณีที่บันทึกแล้ว', gx, gy - 10, '#334155', 12, 'left', true);
   for (let q = 0; q <= xMax; q += 3000) txt(c, fmtN(q), gx + gw * q / xMax, gy + gh + 10, '#64748b', 10, 'center');
   txt(c, `${yMax.toFixed(2)} A`, gx - 4, gy + 6, '#64748b', 10, 'right'); txt(c, '0', gx - 4, gy + gh, '#64748b', 10, 'right');
   if (batt) {
-    c.save(); c.strokeStyle = '#94a3b8'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i <= 100; i++) { const q = xMax * i / 100, Ii = Math.max(0, (Vg - backEmf(q)) / Rt), X = gx + gw * q / xMax, Y = gy + gh - gh * Ii / yMax; i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); c.restore();
+    if (full) { c.save(); c.strokeStyle = '#94a3b8'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i <= 100; i++) { const q = xMax * i / 100, Ii = Math.max(0, (Vg - backEmf(q)) / Rt), X = gx + gw * q / xMax, Y = gy + gh - gh * Ii / yMax; i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); c.restore(); }
     if (!free) S2C.filter(s => s.batt && s.lamp === k.lamp && D.s2[s.id]).forEach(s => { const r = D.s2[s.id]; c.save(); c.fillStyle = '#1d4ed8'; c.beginPath(); c.arc(gx + gw * r.rpm / xMax, gy + gh - gh * r.I / yMax, 5, 0, 2 * Math.PI); c.fill(); c.restore(); txt(c, `กรณี ${s.id}`, gx + gw * r.rpm / xMax + 8, gy + gh - gh * r.I / yMax - 10, '#1d4ed8', 10, 'left'); });
     c.save(); c.fillStyle = '#c62828'; c.beginPath(); c.arc(gx + gw * rpm / xMax, gy + gh - gh * I / yMax, 6, 0, 2 * Math.PI); c.fill(); c.restore();
   } else txt(c, 'ไม่มีถ่าน ไม่มีกระแส', gx + gw / 2, gy + gh / 2, '#64748b', 13, 'center');
@@ -1338,7 +1337,9 @@ $('btnCheckConcl').onclick = () => {
   if (!conclReady()) { alert('บันทึก S1 ให้ครบ 6 กรณี และ S2 ให้ครบ 6 กรณีก่อน'); return; }
   const ok = Object.keys(CONCL).every(key => D.concl[key] === CONCL[key][1]); D.concl.result = ok ? 'ตรง' : 'ยังไม่ตรง'; save(); renderConcl(); renderF3(); drawSim();
 };
+const seen5 = () => D.concl.result === 'ตรง';   // แสดงสูตร เส้นกราฟ และวิธีตรวจด้วยมือ หลังตรวจข้อสรุปตรงครบ 5 ข้อ
 function renderConcl() {
+  const on5 = seen5(); qsa('.fLock').forEach(e => e.hidden = !on5); qsa('.fHint').forEach(e => e.hidden = on5);
   Object.keys(CONCL).forEach(key => $(CONCL[key][0]).value = D.concl[key] || '');
   $('conclInfo').innerHTML = D.concl.result ? (D.concl.result === 'ตรง' ? '<b style="color:var(--green)">ตรงกับตารางของฉันทุกข้อ</b>' : '<b style="color:var(--red)">ยังมีข้อที่ไม่ตรงกับตาราง</b> ดูตาราง S1 S2 และกราฟอีกครั้ง') : '';
 }
