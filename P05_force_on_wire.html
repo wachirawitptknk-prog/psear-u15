@@ -596,7 +596,7 @@ var AP = (function () {
     <span id="signinStatus" class="status"></span>
     <button id="btnNewUser" class="d" style="margin-left:auto">ผู้ใช้คนใหม่ (ล้างข้อมูลเครื่องนี้)</button>
   </div>
-  <div class="note" style="margin-bottom:0">ปริมาณที่ใช้ทั้งสื่อ: I คือกระแส L คือความยาวของลวดส่วนที่อยู่ในสนาม B คือขนาดของสนาม และ θ คือมุมระหว่างทิศของกระแสกับสนาม B<span class="fLock" hidden> · ขนาดของแรงที่กระทำต่อลวดตัวนำ <b>F = ILB sin θ</b> · ทิศของแรงหาด้วยกฎมือขวา (นิ้วทั้งสี่ชี้ตามทิศกระแส แล้ววนไปหา B นิ้วหัวแม่มือชี้ทิศแรง)</span><span class="fHint"> · สูตรและวิธีหาทิศของแรงจะแสดงในกรอบนี้หลังล็อกคำทำนาย</span> · ⊙ คือพุ่งออกจากจอเข้าหาผู้ดู ⊗ คือพุ่งเข้าไปข้างหลัง · หน่วย SI: F นิวตัน (N) · I แอมแปร์ (A) · L เมตร (m) · B เทสลา (T) · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
+  <div class="note" style="margin-bottom:0">ปริมาณที่ใช้ทั้งสื่อ: I คือกระแส L คือความยาวของลวดส่วนที่อยู่ในสนาม B คือขนาดของสนาม และ θ คือมุมระหว่างทิศของกระแสกับสนาม B<span class="fLock" hidden> · ทิศของแรงหาด้วยกฎมือขวา (นิ้วทั้งสี่ชี้ตามทิศกระแส แล้ววนไปหา B นิ้วหัวแม่มือชี้ทิศแรง)</span><span class="fHint"> · วิธีหาทิศของแรงจะแสดงในกรอบนี้หลังล็อกคำทำนาย</span><span class="cLock" hidden> · ขนาดของแรงที่กระทำต่อลวดตัวนำ <b>F = ILB sin θ</b></span><span class="cHint"> · สูตรขนาดของแรงจะแสดงในกรอบนี้หลังตรวจข้อสรุปในแท็บ S ตรงครบ 4 ข้อ</span> · ⊙ คือพุ่งออกจากจอเข้าหาผู้ดู ⊗ คือพุ่งเข้าไปข้างหลัง · หน่วย SI: F นิวตัน (N) · I แอมแปร์ (A) · L เมตร (m) · B เทสลา (T) · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -669,7 +669,7 @@ var AP = (function () {
       <div>
         <canvas id="cv1" width="960" height="430"></canvas>
         <div class="readout">
-          <div class="ro"><span>F = ILB sin θ</span><b id="roF">-</b></div>
+          <div class="ro"><span><span class="cHint">ขนาดของแรง </span>F<span class="cLock" hidden> = ILB sin θ</span></span><b id="roF">-</b></div>
           <div class="ro"><span>ทิศของแรง</span><b id="roFdir">-</b></div>
           <div class="ro"><span>ชิงช้าลวด</span><b id="roSw">-</b></div>
         </div>
@@ -700,7 +700,7 @@ var AP = (function () {
       <div>
         <canvas id="cv2" width="960" height="430"></canvas>
         <div class="readout">
-          <div class="ro"><span>F = ILB</span><b id="ro2F">-</b></div>
+          <div class="ro"><span><span class="cHint">ขนาดของแรง </span>F<span class="cLock" hidden> = ILB</span></span><b id="ro2F">-</b></div>
           <div class="ro"><span>ทิศของแรงต่อขดลวด</span><b id="ro2Dir">-</b></div>
           <div class="ro"><span>กรวยลำโพง</span><b id="ro2Cone">-</b></div>
         </div>
@@ -722,6 +722,7 @@ var AP = (function () {
     </div>
     <button id="btnCheckRatio" class="g" style="margin-top:6px">ตรวจ</button>
     <div id="ratioInfo" class="si"></div>
+    <div class="si" id="handChk" style="margin-top:10px"><span class="cLock" hidden>สูตรขนาดของแรง <b>F = ILB sin θ</b> แสดงในกรอบด้านบนแล้ว ให้ตอบในเล่มว่าข้อสรุปทั้ง 4 ข้อตรงกับสูตรนี้หรือไม่ เพราะอะไร</span><span class="cHint">สูตรขนาดของแรงจะแสดงหลังตรวจข้อสรุปตรงครบ 4 ข้อ</span></div>
   </div>
   <div class="grid2" style="margin-top:8px">
     <div><label>ทำไมลวดจึงแกว่งออกหรือเข้าในแนวที่ตั้งฉากกับสนาม ไม่ถูกดูดลงหาแม่เหล็ก</label><textarea id="sQ1"></textarea></div>
@@ -1237,7 +1238,7 @@ function drawS1() {
   $('roF').textContent = nice(s.F, 2) + ' N';
   $('roFdir').textContent = s.dir ? WDIRT[s.dir] : 'ไม่มีแรง (F = 0)';
   $('roSw').textContent = s.dir ? (s.dir === 'out' ? 'แกว่งออกมาหาผู้ดู' : 'แกว่งเข้าไปข้างหลัง') : 'ไม่แกว่ง';
-  $('roCalc').textContent = `F = ILB sin θ = (${sim.I.toFixed(1)} A)(${d3(s.L)} m)(${d3(s.B)} T)(sin ${sim.th}°) = ${nice(s.F, 2)} N · ทิศ: นิ้วทั้งสี่ชี้ตามกระแส (${iTxt(sim.iDir)}) วนไปหา B นิ้วหัวแม่มือชี้ทิศแรง`;
+  $('roCalc').textContent = (relOK() ? `F = ILB sin θ = (${sim.I.toFixed(1)} A)(${d3(s.L)} m)(${d3(s.B)} T)(sin ${sim.th}°) = ${nice(s.F, 2)} N` : 'สูตรและการแทนค่าจะแสดงหลังตรวจข้อสรุปจากตาราง S1 และ S2 ตรงครบ 4 ข้อ') + (D.pred.lockedAt ? ` · ทิศ: นิ้วทั้งสี่ชี้ตามกระแส (${iTxt(sim.iDir)}) วนไปหา B นิ้วหัวแม่มือชี้ทิศแรง` : '');
 }
 $('s1Btns').innerHTML = S1C.map(k => `<button class="chip" data-s1="${k.id}">${k.id}: I ${iTxt(k.iDir)} ${k.I.toFixed(1)} A · L ${d3(k.L)} m · B ${bTxt1(k)} ${d3(k.B)} T · θ ${k.th}°</button>`).join('');
 qsa('[data-s1]').forEach(b => b.onclick = () => {
@@ -1285,7 +1286,7 @@ function drawS2frame() {
   const lx = 620;
   c.save(); c.strokeStyle = '#e2e8f0'; c.beginPath(); c.moveTo(600, 10); c.lineTo(600, 420); c.stroke(); c.restore();
   txt(c, `I = ${s.I.toFixed(2)} A${sim.ac ? ' (กระแสสลับ)' : ''}`, lx, 60, '#b45309', 15, 'left', true);
-  txt(c, `F = ILB = ${Math.abs(s.F).toFixed(2)} N`, lx, 92, '#c62828', 15, 'left', true);
+  txt(c, `F = ${relOK() || sim.mode === 'free' ? 'ILB = ' : ''}${Math.abs(s.F).toFixed(2)} N`, lx, 92, '#c62828', 15, 'left', true);
   txt(c, spkDirTxt(s.F), lx, 122, '#c62828', 14, 'left');
   txt(c, 'ลวดด้านบนและด้านล่างได้แรงทิศเดียวกัน', lx, 160, '#132235', 13);
   txt(c, 'ตามแนวแกน ตั้งฉากกับทั้งกระแสและ B', lx, 182, '#132235', 13);
@@ -1295,7 +1296,7 @@ function drawS2frame() {
   $('ro2F').textContent = sim.ac ? `สูงสุด ${s.Fmax.toFixed(2)} N` : `${Math.abs(s.F).toFixed(2)} N`;
   $('ro2Dir').textContent = sim.ac ? 'สลับทิศไปมาตามกระแส' : spkDirTxt(s.F);
   $('ro2Cone').textContent = sim.ac ? 'สั่นไปมา เกิดเสียง' : (Math.abs(s.F) < 1e-9 ? 'อยู่นิ่ง' : s.F > 0 ? 'ขยับออก' : 'ขยับเข้า');
-  $('ro2Calc').textContent = `F = ILB = (${sim.ac ? Math.abs(sim.I2).toFixed(2) + ' A สูงสุด' : Math.abs(sim.I2).toFixed(2) + ' A'})(${sim.L2.toFixed(1)} m)(${sim.B2.toFixed(2)} T) = ${s.Fmax.toFixed(2)} N · ลวดทุกรอบตั้งฉากกับ B (θ = 90°)`;
+  $('ro2Calc').textContent = !relOK() && sim.mode !== 'free' ? 'ลวดทุกรอบตั้งฉากกับ B (θ = 90°) · สูตรและการแทนค่าจะแสดงหลังตรวจข้อสรุปจากตาราง S1 และ S2 ตรงครบ 4 ข้อ' : `F = ILB = (${sim.ac ? Math.abs(sim.I2).toFixed(2) + ' A สูงสุด' : Math.abs(sim.I2).toFixed(2) + ' A'})(${sim.L2.toFixed(1)} m)(${sim.B2.toFixed(2)} T) = ${s.Fmax.toFixed(2)} N · ลวดทุกรอบตั้งฉากกับ B (θ = 90°)`;
 }
 $('s2Btns').innerHTML = S2C.map(k => `<button class="chip" data-s2="${k.id}">${k.id}: I ${s2ITxt(k)} · B ${k.B.toFixed(2)} T</button>`).join('');
 qsa('[data-s2]').forEach(b => b.onclick = () => {
@@ -1315,9 +1316,11 @@ $('btnCheckRatio').onclick = () => {
   if (!ratioReady()) { alert('บันทึก S1 กรณี 1 4 6 7 และ S2 กรณี 1 4 ก่อน'); return; }
   Object.keys(RATIO).forEach(k => D.ratio[k] = $(RATIO[k][0]).value.trim());
   const all = Object.keys(RATIO).every(k => isFinite(parseNum(D.ratio[k])));
-  D.ratio.result = !all ? '' : (Object.keys(RATIO).every(k => near(parseNum(D.ratio[k]), RATIO[k][1], 2)) ? 'ตรง' : 'ไม่ตรง'); save(); renderRatio();
+  D.ratio.result = !all ? '' : (Object.keys(RATIO).every(k => near(parseNum(D.ratio[k]), RATIO[k][1], 2)) ? 'ตรง' : 'ไม่ตรง'); save(); renderRatio(); drawSim();
 };
+function relOK() { return D.ratio.result === 'ตรง'; }   // สูตรและการแทนค่าแสดงหลังตรวจข้อสรุปตรงครบ 4 ข้อ
 function renderRatio() {
+  const on4 = relOK(); qsa('.cLock').forEach(e => e.hidden = !on4); qsa('.cHint').forEach(e => e.hidden = on4);
   Object.keys(RATIO).forEach(k => $(RATIO[k][0]).value = D.ratio[k]);
   if (!D.ratio.result) { $('ratioInfo').innerHTML = 'พิมพ์เป็นทศนิยม เช่น 0.5 หรือ 3'; return; }
   const lab = { th: 'θ จาก 90° เป็น 30°', fi: 'I เป็น 2 เท่า', fl: 'L เหลือครึ่งหนึ่ง', fb: 'B เหลือครึ่งหนึ่ง' };
@@ -1867,7 +1870,7 @@ function drawE() {
 .pzbd{padding:12px 14px 14px}.pznote{margin:0 0 10px}
 #pzRec{margin-top:12px}#simPz #pzRec{padding-top:12px;border-top:1px dashed #b9d3d0}#pzRec .row{margin-bottom:8px}
 .pzn{font-size:.86rem;font-weight:600;color:#7a470b;background:#fff6dd;border:1px solid #f0d692;border-radius:999px;padding:3px 12px}.pzn.ok{color:#0b5e40;background:#e7f8ef;border-color:#a9dfc3}
-.ponly{display:none}#simPz .ponly{display:inline}#simPz .sonly,#simPz #missionNote,#simPz #ptsH,#simPz #s1PtsH,#simPz #s2PtsH,#simPz #ctrlMsg{display:none}
+.ponly{display:none}#simPz .ponly{display:inline}.ro .cLock{display:inline}.ro .cLock[hidden]{display:none}#simPz .ro .cLock[hidden]{display:inline}.ro .cHint{display:inline}.ro .cHint[hidden],#simPz .ro .cHint{display:none}#simPz .sonly,#simPz #missionNote,#simPz #ptsH,#simPz #s1PtsH,#simPz #s2PtsH,#simPz #ctrlMsg{display:none}
 #simPz .simwrap{grid-template-columns:330px minmax(0,1fr)}#simPz .simwrap>*{min-width:0}
 @media(max-width:980px){#simPz .simwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){#pzRec td.l{min-width:10em}.pzbd{padding:10px 8px 12px}.pzhd{padding:9px 12px}.pzst{margin-left:0}}

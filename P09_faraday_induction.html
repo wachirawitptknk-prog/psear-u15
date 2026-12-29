@@ -595,7 +595,7 @@ var AP = (function () {
     <span id="signinStatus" class="status"></span>
     <button id="btnNewUser" class="d" style="margin-left:auto">ผู้ใช้คนใหม่ (ล้างข้อมูลเครื่องนี้)</button>
   </div>
-  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: ฟลักซ์แม่เหล็ก Φ = BA sin θ (θ คือมุมระหว่าง B กับระนาบขดลวด แผนที่ 2)<span class="fLock" hidden> · <b>กฎการเหนี่ยวนำของฟาราเดย์ ε = −NΔΦ/Δt</b> (หนังสือเรียน สสวท. สมการ 15.7 เขียน ε = −ΔΦ/Δt สำหรับฟลักซ์ที่ผ่านขดลวด · ขดลวด N รอบที่ฟลักซ์ผ่านทุกรอบเท่ากันใช้ N คูณ) · เครื่องหมายลบคือกฎของเลนซ์: กระแสเหนี่ยวนำสร้างสนามแม่เหล็กต้านการเปลี่ยนแปลงของฟลักซ์</span><span class="fHint"> · หลักที่ใช้หาอีเอ็มเอฟจะแสดงในกรอบนี้หลังล็อกคำทำนาย</span> · หน่วย SI: Φ เวเบอร์ (Wb) t วินาที (s) ε โวลต์ (V) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
+  <div class="note" style="margin-bottom:0">หลักที่ใช้ทั้งสื่อ: ฟลักซ์แม่เหล็ก Φ = BA sin θ (θ คือมุมระหว่าง B กับระนาบขดลวด แผนที่ 2)<span class="fLock" hidden> · <b>กฎการเหนี่ยวนำของฟาราเดย์ ε = −NΔΦ/Δt</b> (หนังสือเรียน สสวท. สมการ 15.7 เขียน ε = −ΔΦ/Δt สำหรับฟลักซ์ที่ผ่านขดลวด · ขดลวด N รอบที่ฟลักซ์ผ่านทุกรอบเท่ากันใช้ N คูณ) · เครื่องหมายลบคือกฎของเลนซ์: กระแสเหนี่ยวนำสร้างสนามแม่เหล็กต้านการเปลี่ยนแปลงของฟลักซ์</span><span class="fHint"> · กฎที่ใช้หาอีเอ็มเอฟจะแสดงในกรอบนี้หลังตรวจข้อสรุปในแท็บ S ตรงครบ 5 ข้อ</span> · หน่วย SI: Φ เวเบอร์ (Wb) t วินาที (s) ε โวลต์ (V) · ค่าในสื่อเป็นค่าสมมติ · ใช้เลขที่แทนชื่อ ไม่ต้องกรอกชื่อ</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -677,7 +677,7 @@ var AP = (function () {
   <div id="s1Box">
     <h3>ตาราง S1 (ขดลวดรัศมี 2.0 cm · R รวม 100 Ω · ระยะไกล 10 cm · Φ เป็นฟลักซ์ต่อรอบ)</h3>
     <div class="scroll"><table><thead><tr><th>กรณี</th><th class="l">การเคลื่อนที่</th><th>N</th><th>Δt (s)</th><th>Φ ตอนเริ่ม (Wb)</th><th>Φ ตอนปลาย (Wb)</th><th>ΔΦ (Wb)</th><th>ε เฉลี่ย (mV)</th><th>เข็ม</th><th>เป็นกี่เท่าของกรณี 1</th></tr></thead><tbody id="tbS1"></tbody></table></div>
-    <div class="si">ตรวจกรณี 1 ด้วยมือในใบกิจกรรม: ε = −NΔΦ/Δt · เครื่องหมาย + คือกระแสตามเข็มนาฬิกา − คือทวนเข็มนาฬิกา เมื่อมองจากด้านแม่เหล็ก</div>
+    <div class="si">เครื่องหมาย + คือกระแสตามเข็มนาฬิกา − คือทวนเข็มนาฬิกา เมื่อมองจากด้านแม่เหล็ก</div>
   </div>
   <div id="s2Box" class="hide">
     <h3>ตาราง S2 กฎของเลนซ์ (ทิศ "ทางขวา" คือออกจากแม่เหล็กเข้าไปในขดลวด · มองจากด้านแม่เหล็ก)</h3>
@@ -698,6 +698,7 @@ var AP = (function () {
     </div>
     <button id="btnCheckConcl" class="g" style="margin-top:6px">ตรวจ</button>
     <div id="conclInfo" class="si"></div>
+    <div class="si" id="handChk" style="margin-top:10px"><span class="fLock" hidden><b>ตรวจกรณี 1 ด้วยการคำนวณในเล่ม</b> อ่าน ΔΦ ของกรณี 1 จากตาราง S1 แล้วหา ε = −NΔΦ/Δt เมื่อ N = 200 และ Δt = 0.50 s เทียบกับ ε เฉลี่ยในตาราง</span><span class="fHint">วิธีตรวจกรณี 1 ด้วยการคำนวณจะแสดงที่นี่หลังตรวจข้อสรุปตรงครบ 5 ข้อ</span></div>
   </div>
   <div class="grid2" style="margin-top:8px">
     <div><label>ทำไมกรณี 4 (แม่เหล็กอยู่นิ่ง ฟลักซ์มากแต่คงที่) ไม่มีอีเอ็มเอฟ</label><textarea id="sQ1"></textarea></div>
@@ -1029,7 +1030,7 @@ function renderP() {
   setRadio('pChoice', D.pred.choice); setRadio('pConf', D.pred.conf); $('pReason').value = D.pred.reason;
   const locked = !!D.pred.lockedAt;
   qsa('input[name="pChoice"],input[name="pConf"]').forEach(r => r.disabled = locked); $('pReason').disabled = locked; $('btnLockP').disabled = locked;
-  qsa('.fLock').forEach(e => e.hidden = !locked); qsa('.fHint').forEach(e => e.hidden = locked); $('sGate').hidden = locked;
+  $('sGate').hidden = locked;
   $('pLockInfo').textContent = locked ? `ล็อกแล้ว ${D.pred.lockedAt}` : '';
   renderRv(); drawP();
 }
@@ -1252,19 +1253,21 @@ function drawSim(s) {
   $('roPhi').textContent = `${sciU(phi, 3)} Wb`;
   $('roEmf').textContent = sim.lastK ? `${mV(sim.lastK.e)} mV` : '-';
   $('roI').textContent = sim.lastK ? (sim.lastK.i === 0 ? 'ไม่เบน' : `${needleTxt(sim.lastK.i)} ${(Math.abs(sim.lastK.i) * 1e3).toFixed(2)} mA`) : '-';
-  $('roCalc').innerHTML = sim.lastK ? `ε เฉลี่ย = −NΔΦ/Δt = −(${sim.lastK.N})(${sciU(sim.lastK.p2, 3)} − ${sciU(sim.lastK.p1, 3)} Wb)/(${sim.lastK.dt.toFixed(2)} s) = ${mV(sim.lastK.e)} mV · เครื่องหมาย + คือตามเข็มนาฬิกาเมื่อมองจากด้านแม่เหล็ก · กระแสเฉลี่ย I = |ε|/R (R รวม ${R_TOT} Ω ค่าสมมติ)` : (sim.mode === 'free' ? 'ปรับค่าแล้วกด "เลื่อนแม่เหล็ก"' : 'กดปุ่มกรณีเพื่อเลื่อนแม่เหล็ก');
+  $('roCalc').innerHTML = sim.lastK && !relOK() && sim.mode !== 'free' ? `เครื่องหมาย + คือตามเข็มนาฬิกาเมื่อมองจากด้านแม่เหล็ก · กระแสเฉลี่ย I = |ε|/R (R รวม ${R_TOT} Ω ค่าสมมติ) · การแทนค่าหาอีเอ็มเอฟจะแสดงหลังตรวจข้อสรุปจากตาราง S1 และ S2 ตรงครบ 5 ข้อ` : sim.lastK ? `ε เฉลี่ย = −NΔΦ/Δt = −(${sim.lastK.N})(${sciU(sim.lastK.p2, 3)} − ${sciU(sim.lastK.p1, 3)} Wb)/(${sim.lastK.dt.toFixed(2)} s) = ${mV(sim.lastK.e)} mV · เครื่องหมาย + คือตามเข็มนาฬิกาเมื่อมองจากด้านแม่เหล็ก · กระแสเฉลี่ย I = |ε|/R (R รวม ${R_TOT} Ω ค่าสมมติ)` : (sim.mode === 'free' ? 'ปรับค่าแล้วกด "เลื่อนแม่เหล็ก"' : 'กดปุ่มกรณีเพื่อเลื่อนแม่เหล็ก');
 }
 /* ---------- S tables, conclusions, F3 ---------- */
 const CONCL = {
   when: ['cWhen', 'ฟลักซ์ผ่านขดลวดเปลี่ยน'], fast: ['cFast', '2 เท่า'], turns: ['cTurns', '2 เท่า'], out: ['cOut', 'ขนาดเท่ากัน ทิศตรงข้าม'], lenz: ['cLenz', 'ต้านการเปลี่ยนแปลงของฟลักซ์']
 };
 function conclReady() { return S1C.every(k => D.s1[k.id]) && S2C.every(k => D.s2[k.id]); }
-Object.keys(CONCL).forEach(key => $(CONCL[key][0]).onchange = () => { D.concl[key] = $(CONCL[key][0]).value; D.concl.result = ''; save(); renderConcl(); });
+Object.keys(CONCL).forEach(key => $(CONCL[key][0]).onchange = () => { D.concl[key] = $(CONCL[key][0]).value; D.concl.result = ''; save(); renderConcl(); renderF3(); if (!sim.anim) drawSim(); });
 $('btnCheckConcl').onclick = () => {
   if (!conclReady()) { alert('บันทึก S1 ให้ครบ 6 กรณี และ S2 ให้ครบ 4 กรณีก่อน'); return; }
-  const ok = Object.keys(CONCL).every(key => D.concl[key] === CONCL[key][1]); D.concl.result = ok ? 'ตรง' : 'ยังไม่ตรง'; save(); renderConcl();
+  const ok = Object.keys(CONCL).every(key => D.concl[key] === CONCL[key][1]); D.concl.result = ok ? 'ตรง' : 'ยังไม่ตรง'; save(); renderConcl(); renderF3(); if (!sim.anim) drawSim();
 };
+function relOK() { return D.concl.result === 'ตรง'; }   // กฎ การแทนค่า และวิธีตรวจกรณี 1 แสดงหลังตรวจข้อสรุปตรงครบ 5 ข้อ
 function renderConcl() {
+  const on5 = relOK(); qsa('.fLock').forEach(e => e.hidden = !on5); qsa('.fHint').forEach(e => e.hidden = on5);
   Object.keys(CONCL).forEach(key => $(CONCL[key][0]).value = D.concl[key] || '');
   $('conclInfo').innerHTML = D.concl.result ? (D.concl.result === 'ตรง' ? '<b style="color:var(--green)">ตรงกับตารางของฉันทุกข้อ</b>' : '<b style="color:var(--red)">ยังมีข้อที่ไม่ตรงกับตาราง</b> ดูตาราง S1 S2 อีกครั้ง') : '';
 }
@@ -1275,7 +1278,7 @@ function renderS() {
   $('tbS2').innerHTML = S2C.map(k => { const r = D.s2[k.id]; return `<tr><td>${k.id}</td><td class="l">${k.lab}</td><td>${r ? r.change : ''}</td><td>${r ? r.bMag : ''}</td><td>${r ? r.bInd : ''}</td><td>${r ? r.face : ''}</td><td>${r ? r.force : ''}</td><td>${r ? r.cur : ''}</td><td>${r ? r.needle : ''}</td></tr>`; }).join('');
   $('sQ1').value = D.sQ1; $('sQ2').value = D.sQ2; renderConcl();
 }
-function simResultTxt() { return D.s1[1] && D.s1[4] ? `แม่เหล็กอยู่นิ่งกลางขดลวด (ฟลักซ์มากแต่คงที่) |ε| = ${mV(Math.abs(D.s1[4].e))} mV · เลื่อนแม่เหล็กเข้า (ฟลักซ์เปลี่ยน) |ε| = ${mV(Math.abs(D.s1[1].e))} mV → ไมค์ที่มีคนพูดมีสัญญาณ ไมค์ที่วางนิ่งไม่มีสัญญาณ` : ''; }
+function simResultTxt() { return D.s1[1] && D.s1[4] ? `กรณี 4 แม่เหล็กอยู่นิ่งกลางขดลวด |ε| = ${mV(Math.abs(D.s1[4].e))} mV · กรณี 1 เลื่อนแม่เหล็กเข้า |ε| = ${mV(Math.abs(D.s1[1].e))} mV${relOK() ? ' → อีเอ็มเอฟเกิดเมื่อฟลักซ์เปลี่ยน ไมค์ที่มีคนพูดจึงมีสัญญาณ ไมค์ที่วางนิ่งไม่มีสัญญาณ' : ''}` : ''; }
 function renderF3() {
   const pr = D.pred.lockedAt ? `${PRED_TXT[D.pred.choice]} (ความมั่นใจ ${D.pred.conf})<br><span class="si">เหตุผล: ${esc(D.pred.reason)}</span>` : '<span class="si">ยังไม่ได้ล็อกคำทำนาย</span>';
   const rs = simResultTxt() || '<span class="si">ยังไม่มีผล: ทำภารกิจ S1 กรณี 1 และกรณี 4</span>';
