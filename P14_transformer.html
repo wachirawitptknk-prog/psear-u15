@@ -1306,7 +1306,7 @@ function renderConcl() {
   $('conclInfo').innerHTML = D.concl.result ? (D.concl.result === 'ตรง' ? '<b style="color:var(--green)">ตรงกับตารางของฉันทุกข้อ</b>' : '<b style="color:var(--red)">ยังมีข้อที่ไม่ตรงกับตาราง</b> ดูตาราง S1 S2 และกราฟอีกครั้ง') : '';
 }
 $('sQ1').onchange = () => { D.sQ1 = $('sQ1').value; save(); }; $('sQ2').onchange = () => { D.sQ2 = $('sQ2').value; save(); };
-const endTxt = r => fmtV(Math.abs(r.end) < 0.005 ? 0 : r.end);
+const endTxt = r => r.rms != null ? 'ขึ้นลงตลอด' : fmtV(Math.abs(r.end) < 0.005 ? 0 : r.end);
 function renderS() {
   $('tbS1').innerHTML = S1C.map(k => { const r = D.s1[k.id]; return `<tr><td>${k.id}</td><td class="l">${k.lab}</td><td>${k.Np}</td><td>${k.Ns}</td><td>${Number((k.Ns / k.Np).toPrecision(3))}</td><td>${r ? fmtV(r.Vs) : ''}</td><td>${r ? Number(r.vr.toPrecision(3)) : ''}</td><td>${r ? fmtA(r.Is) : ''}</td><td>${r ? fmtA(r.Ip) : ''}</td><td>${r ? fmtW(r.Pp) : ''}</td><td>${r ? fmtW(r.Ps) : ''}</td><td>${r ? r.type : ''}</td></tr>`; }).join('');
   $('tbS2').innerHTML = S2C.map(k => { const r = D.s2[k.id]; return `<tr><td>${k.id}</td><td class="l">${k.lab}</td><td>${r ? k.flux : ''}</td><td>${r ? fmtV(r.peak) : ''}</td><td>${r ? (r.rms == null ? '-' : fmtV(r.rms)) : ''}</td><td>${r ? endTxt(r) : ''}</td><td>${r ? k.lamp : ''}</td></tr>`; }).join('');
