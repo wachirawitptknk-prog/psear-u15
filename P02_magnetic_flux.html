@@ -816,8 +816,8 @@ var AP = (function () {
   <div id="goalShow" class="note"></div>
   <h3>เป้าหมายและงานหลังคาบ</h3>
   <label>เป้าหมายของฉันในแผนที่ 3</label><textarea id="rGoal"></textarea>
-  <div class="row" style="margin-top:6px"><b>งานหลังคาบที่เลือก (ทุกคนเลือกปริศนาแคมของ งานอื่นทำเพิ่มได้):</b>
-    <label><input type="radio" name="rTask" value="AI Prompt"> AI Prompt</label>
+  <div class="row" style="margin-top:6px"><b>งานหลังคาบที่จะเริ่มทำก่อน (ทุกคนทำปริศนาแคมของและบันทึก F11):</b>
+    <label><input type="radio" name="rTask" value="AI Prompt"> AI Prompt (ทำเพิ่มได้)</label>
     <label><input type="radio" name="rTask" value="ปริศนาแคมของ"> ปริศนาแคมของ</label>
     <label><input type="radio" name="rTask" value="บันทึก F11"> บันทึกความรู้ช่วยชุมชน (F11)</label></div>
 
@@ -851,8 +851,8 @@ var AP = (function () {
 
 <!-- ===== M ===== -->
 <section class="panel card" id="panelM">
-  <h2>งานหลังคาบ (ทุกคนทำปริศนาแคมของ ส่งก่อนคาบแผนที่ 3)</h2>
-  <div class="note">วิธีส่ง: ทำงานที่เลือกในแท็บนี้ → ไปที่แท็บ "ส่งไฟล์ (CSV)" กดดาวน์โหลดอีกครั้ง → ส่งในงาน <b>"งานหลังคาบ แผนที่ 2"</b> ของ Google Classroom พร้อมภาพถ่ายหน้าปริศนาแคมของในชุดกิจกรรมเล่มที่ 2 · ถ้าทำที่บ้านด้วยเครื่องอื่น ให้ลงชื่อด้วยห้อง เลขที่ และกลุ่มเดิม ไม่ต้องทำขั้น P–R ซ้ำ ครูรวมข้อมูลจากไฟล์ในคาบและไฟล์งานหลังคาบให้เอง · ปริศนาแคมของได้คะแนนการนำไปใช้ 5 คะแนน ส่วนงานอื่นไม่นับคะแนน</div>
+  <h2>งานหลังคาบ (ทุกคนทำปริศนาแคมของและบันทึก F11 ส่งก่อนคาบแผนที่ 3)</h2>
+  <div class="note">วิธีส่ง: ทำปริศนาแคมของและบันทึก F11 ในแท็บนี้ → ไปที่แท็บ "ส่งไฟล์ (CSV)" กดดาวน์โหลดอีกครั้ง → ส่งในงาน <b>"งานหลังคาบ แผนที่ 2"</b> ของ Google Classroom พร้อมภาพถ่ายหน้าปริศนาแคมของในชุดกิจกรรมเล่มที่ 2 · ถ้าทำที่บ้านด้วยเครื่องอื่น ให้ลงชื่อด้วยห้อง เลขที่ และกลุ่มเดิม ไม่ต้องทำขั้น P–R ซ้ำ ครูรวมข้อมูลจากไฟล์ในคาบและไฟล์งานหลังคาบให้เอง · ปริศนาแคมของได้คะแนนการนำไปใช้ 5 คะแนน บันทึก F11 ได้ 2 คะแนน ส่วน AI Prompt ทำเพิ่มได้ ไม่นับคะแนน</div>
   <h3>AI Prompt: ให้ AI อธิบายฟลักซ์แม่เหล็ก แล้วตรวจด้วยหลักฐานจากคาบนี้</h3>
   <div class="row"><button id="btnPrompt">สร้าง Prompt จากข้อมูลของฉัน</button><button id="btnCopyPrompt" class="d">คัดลอก</button></div>
   <textarea id="mPrompt" style="min-height:130px"></textarea>
@@ -873,7 +873,8 @@ var AP = (function () {
     </div>
   </div>
   <label>ข้อสรุปของฉัน: ควรติดตั้งที่ระยะเท่าใด เพราะอะไร และถ้าติดเอียงต้องปรับระยะอย่างไร (อ้างตัวเลขจากตารางอย่างน้อย 2 แบบ)</label><textarea id="mStem"></textarea>
-  <h3>บันทึกความรู้ช่วยชุมชน (F11)</h3>
+  <h3>บันทึกความรู้ช่วยชุมชน (F11) 2 คะแนน</h3>
+  <div class="si" id="f11Crit">บอกว่าช่วยใคร เรื่องอะไร และใช้หลักฟิสิกส์ของเรื่องนี้อธิบาย · 2 คะแนน = ครบและหลักฟิสิกส์ถูกต้อง · 1 คะแนน = ทำแล้วแต่ไม่ครบหรือหลักฟิสิกส์ผิด · 0 คะแนน = ไม่ส่ง · เรียกคนที่ช่วยด้วยบทบาท เช่น แม่ค้า ช่าง ไม่เขียนชื่อจริง</div>
   <label>แนะนำร้านค้าว่าควรติดแม่เหล็กและรีดสวิตช์ที่ประตูตู้แช่อย่างไร ให้เตือนได้เมื่อประตูยังปิดไม่สนิท</label><textarea id="mF11"></textarea>
   <div class="svbar" id="svM" data-sv="M" role="group" aria-label="บันทึกงานหลังคาบ">
     <div class="svb"><button type="button" class="svs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 2v5h8V5H7zm0 9v5h10v-5H7z"/></svg>บันทึกงานหลังคาบ</button><button type="button" class="svd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9zm4 2v8h1.6v-8H10zm2.6 0v8h1.6v-8h-1.6z"/></svg>ลบช่องเขียน</button><button type="button" class="svu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 9.5 9 15v-3.6h5a3.8 3.8 0 0 1 0 7.6H8v2.4h6a6.2 6.2 0 0 0 0-12.4H9V4z"/></svg>เลิกทำ</button></div>
